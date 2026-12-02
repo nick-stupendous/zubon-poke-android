@@ -632,10 +632,12 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
         }
         mProgressUpdater?.let { App.getApp().threads().handler.post(it) }
         if (mCurrentPosition == mUtterances!!.utterances.size - 1) {
-            // We are completely finished speaking all text
-            mCompletions.onNext(Unit)
+            // Post completion onto the main UI thread so RxJava & UI observers never crash on a TTS binder thread
             setIsPlaying(false)
             saveProgress()
+            App.getApp().threads().handler.post {
+                mCompletions.onNext(Unit)
+            }
 
             /*
 			if (mAutoPlayNext) {
