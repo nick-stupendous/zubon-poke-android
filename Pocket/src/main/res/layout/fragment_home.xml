@@ -138,7 +138,7 @@
                     android:layout_marginStart="18dp"
                     android:layout_marginEnd="20dp"
                     android:textStyle="bold"
-                    android:fontFamily="@font/graphik"
+                    android:fontFamily="sans-serif"
                     android:textColor="@color/pkt_themed_grey_1"
                     android:textSize="20sp"
                     android:text="@string/home_more_topics"

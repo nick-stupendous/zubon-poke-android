@@ -210,10 +210,10 @@ public class PremiumSettingsFragment extends AbsPrefsFragment {
 							App.viewUrl(getActivity(), url);
 
 						} else if (subscriptionInfo.source == PurchaseSource.WEB) {
-							App.viewUrl(getActivity(), "https://getpocket.com/premium/manage");
+							App.viewUrl(getActivity(), "about:blank");
 							
 						} else {
-							App.viewUrl(getActivity(), "https://help.getpocket.com/customer/portal/articles/1545683");
+							App.viewUrl(getActivity(), "about:blank");
 						}
 					})
 				.build());
@@ -268,7 +268,7 @@ public class PremiumSettingsFragment extends AbsPrefsFragment {
 		
 		// FAQ
 		prefs.add(PreferenceViews.newActionBuilder(this, R.string.prem_setting_faq)
-				.setOnClickListener(() -> App.viewUrl(getActivity(), "https://help.getpocket.com/customer/portal/articles/1545683"))
+				.setOnClickListener(() -> App.viewUrl(getActivity(), "about:blank"))
 			.build());
 		
 		// Contact Us

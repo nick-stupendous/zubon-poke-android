@@ -244,7 +244,7 @@ private fun AppIconSettingsScreenPreview() {
                     true,
                 ),
                 AppIconUiState(
-                    AppCompatResources.getDrawable(context, R.drawable.ic_launcher_pride_background),
+                    AppCompatResources.getDrawable(context, R.drawable.ic_launcher_foreground),
                     R.string.setting_app_icon_pride_flag,
                     false,
                 ),

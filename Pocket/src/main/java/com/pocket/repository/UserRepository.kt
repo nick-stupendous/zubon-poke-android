@@ -1,11 +1,11 @@
 package com.pocket.repository
 
 import com.pocket.sdk.Pocket
+import com.pocket.sdk.api.generated.thing.Account
 import com.pocket.sdk.api.generated.thing.LoginInfo
-import com.pocket.sync.source.bindLocalAsFlow
+import com.pocket.sdk.api.value.AccessToken
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -17,39 +17,28 @@ interface UserRepository {
 }
 
 @Singleton
-class SyncEngineUserRepository @Inject constructor(
+class LocalUserRepository @Inject constructor(
     private val pocket: Pocket
 ) : UserRepository {
-    override fun isLoggedIn(): Flow<Boolean> {
-        return getLoginInfoAsFlow()
-            .map { it.isLoggedIn() }
-            .distinctUntilChanged()
-    }
+    override fun isLoggedIn(): Flow<Boolean> = flowOf(true)
+    override fun isPremiumUpgradeAvailable(): Flow<Boolean> = flowOf(false)
+    override fun hasPremiumDisplaySettings(): Flow<Boolean> = flowOf(true)
 
-    override fun isPremiumUpgradeAvailable(): Flow<Boolean> {
-        return getLoginInfoAsFlow()
-            .map { it.isPremiumUpgradeAvailable() }
-            .distinctUntilChanged()
-    }
-
-    override fun hasPremiumDisplaySettings(): Flow<Boolean> {
-        return getLoginInfoAsFlow()
-            .map { it.hasPremiumDisplaySettings() }
-            .distinctUntilChanged()
-    }
-
-    override fun getLoginInfoAsFlow(): Flow<LoginInfo> =
-        pocket.bindLocalAsFlow(
-            pocket.spec().things().loginInfo().build()
-        )
+    override fun getLoginInfoAsFlow(): Flow<LoginInfo> = flowOf(
+        pocket.spec().things().loginInfo()
+            .access_token(AccessToken("zubonpoke-local-token"))
+            .account(
+                Account.Builder()
+                    .username("Zubon-Poke")
+                    .premium_status(true)
+                    .build()
+            )
+            .build()
+    )
 }
 
 fun LoginInfo.isLoggedIn() = access_token != null
 fun LoginInfo.hasPremium() = account?.premium_status ?: false
-fun LoginInfo.hasPremiumDisplaySettings(): Boolean {
-    // There is no [PremiumFeature] for this.
-    // Let's still keep this separate method to encode the knowledge or in case we add it in the future.
-    return hasPremium()
-}
+fun LoginInfo.hasPremiumDisplaySettings(): Boolean = hasPremium()
 fun LoginInfo.isFree() = !hasPremium()
 fun LoginInfo.isPremiumUpgradeAvailable() = isLoggedIn() && isFree()

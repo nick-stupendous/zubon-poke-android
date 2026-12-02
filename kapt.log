@@ -1,0 +1,1327 @@
+Initialized native services in: /home/nick/.gradle/native
+Initialized jansi services in: /home/nick/.gradle/native
+The client will now receive all logging from the daemon (pid: 1638035). The daemon log file: /home/nick/.gradle/daemon/8.14.3/daemon-1638035.out.log
+Starting 4th build in daemon [uptime: 8 mins 16.541 secs, performance: 99%, GC rate: 0.00/s, heap usage: 0% of 6 GiB]
+Using 2 worker leases.
+Now considering [/home/nick/pocket-android, /home/nick/pocket-android/buildSrc] as hierarchies to watch
+Now considering [/home/nick/pocket-android/buildSrc, /home/nick/pocket-android] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Settings evaluated using settings file '/home/nick/pocket-android/settings.gradle.kts'.
+Type-safe project accessors is an incubating feature.
+Projects loaded. Root project using build file '/home/nick/pocket-android/build.gradle.kts'.
+Included projects: [root project 'pocket-android', project ':analytics', project ':Pocket', project ':pocket-ui', project ':project-tools', project ':sync', project ':sync-android', project ':sync-gen', project ':sync-parser', project ':sync-pocket', project ':sync-pocket-android', project ':utils', project ':utils-android']
+
+> Configure project :buildSrc
+Evaluating project ':buildSrc' using build file '/home/nick/pocket-android/buildSrc/build.gradle.kts'.
+Resolved plugin [id: 'org.gradle.kotlin.kotlin-dsl', version: '5.2.0']
+Using Kotlin Gradle Plugin gradle85 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+file or directory '/home/nick/pocket-android/buildSrc/src/main/java', not found
+Resolve mutations for :buildSrc:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+:buildSrc:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':buildSrc:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :buildSrc:generateExternalPluginSpecBuilders (Thread[included builds,5,main]) started.
+:buildSrc:generateExternalPluginSpecBuilders (Thread[included builds,5,main]) started.
+
+> Task :buildSrc:generateExternalPluginSpecBuilders UP-TO-DATE
+Caching disabled for task ':buildSrc:generateExternalPluginSpecBuilders' because:
+  Build cache is disabled
+Skipping task ':buildSrc:generateExternalPluginSpecBuilders' as it is up-to-date.
+Resolve mutations for :buildSrc:extractPrecompiledScriptPluginPlugins (Thread[Execution worker,5,main]) started.
+:buildSrc:extractPrecompiledScriptPluginPlugins (Thread[Execution worker,5,main]) started.
+
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+Caching disabled for task ':buildSrc:extractPrecompiledScriptPluginPlugins' because:
+  Build cache is disabled
+Skipping task ':buildSrc:extractPrecompiledScriptPluginPlugins' as it is up-to-date.
+Resolve mutations for :buildSrc:compilePluginsBlocks (Thread[Execution worker,5,main]) started.
+:buildSrc:compilePluginsBlocks (Thread[Execution worker,5,main]) started.
+
+> Task :buildSrc:compilePluginsBlocks UP-TO-DATE
+Custom actions are attached to task ':buildSrc:compilePluginsBlocks'.
+Caching disabled for task ':buildSrc:compilePluginsBlocks' because:
+  Build cache is disabled
+Skipping task ':buildSrc:compilePluginsBlocks' as it is up-to-date.
+Resolve mutations for :buildSrc:generatePrecompiledScriptPluginAccessors (Thread[included builds,5,main]) started.
+:buildSrc:generatePrecompiledScriptPluginAccessors (Thread[included builds,5,main]) started.
+
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+Caching disabled for task ':buildSrc:generatePrecompiledScriptPluginAccessors' because:
+  Build cache is disabled
+Skipping task ':buildSrc:generatePrecompiledScriptPluginAccessors' as it is up-to-date.
+Resolve mutations for :buildSrc:generateScriptPluginAdapters (Thread[Execution worker,5,main]) started.
+:buildSrc:generateScriptPluginAdapters (Thread[Execution worker,5,main]) started.
+
+> Task :buildSrc:generateScriptPluginAdapters UP-TO-DATE
+Caching disabled for task ':buildSrc:generateScriptPluginAdapters' because:
+  Build cache is disabled
+Skipping task ':buildSrc:generateScriptPluginAdapters' as it is up-to-date.
+Resolve mutations for :buildSrc:compileKotlin (Thread[included builds,5,main]) started.
+:buildSrc:compileKotlin (Thread[Execution worker,5,main]) started.
+
+> Task :buildSrc:compileKotlin UP-TO-DATE
+Custom actions are attached to task ':buildSrc:compileKotlin'.
+Caching disabled for task ':buildSrc:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':buildSrc:compileKotlin' as it is up-to-date.
+Resolve mutations for :buildSrc:compileJava (Thread[included builds,5,main]) started.
+:buildSrc:compileJava (Thread[Execution worker,5,main]) started.
+
+> Task :buildSrc:compileJava NO-SOURCE
+Skipping task ':buildSrc:compileJava' as it has no source files and no previous output files.
+Resolve mutations for :buildSrc:compileGroovy (Thread[included builds,5,main]) started.
+:buildSrc:compileGroovy (Thread[Execution worker,5,main]) started.
+
+> Task :buildSrc:compileGroovy NO-SOURCE
+Skipping task ':buildSrc:compileGroovy' as it has no source files and no previous output files.
+Resolve mutations for :buildSrc:pluginDescriptors (Thread[included builds,5,main]) started.
+:buildSrc:pluginDescriptors (Thread[included builds,5,main]) started.
+
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+Caching disabled for task ':buildSrc:pluginDescriptors' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':buildSrc:pluginDescriptors' as it is up-to-date.
+Resolve mutations for :buildSrc:processResources (Thread[Execution worker,5,main]) started.
+:buildSrc:processResources (Thread[Execution worker,5,main]) started.
+
+> Task :buildSrc:processResources UP-TO-DATE
+Caching disabled for task ':buildSrc:processResources' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':buildSrc:processResources' as it is up-to-date.
+Resolve mutations for :buildSrc:classes (Thread[included builds,5,main]) started.
+:buildSrc:classes (Thread[included builds,5,main]) started.
+
+> Task :buildSrc:classes UP-TO-DATE
+Skipping task ':buildSrc:classes' as it has no actions.
+Resolve mutations for :buildSrc:jar (Thread[included builds,5,main]) started.
+:buildSrc:jar (Thread[included builds,5,main]) started.
+
+> Task :buildSrc:jar UP-TO-DATE
+Caching disabled for task ':buildSrc:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':buildSrc:jar' as it is up-to-date.
+
+> Configure project :
+Evaluating root project 'pocket-android' using build file '/home/nick/pocket-android/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.versions']
+
+> Configure project :analytics
+Evaluating project ':analytics' using build file '/home/nick/pocket-android/analytics/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.android.library']
+Using default execution profile
+Build 4a42542b-2ad5-4b48-b829-d1b4d2171a66 is started
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :Pocket
+Evaluating project ':Pocket' using build file '/home/nick/pocket-android/Pocket/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.android.application']
+Resolved plugin [id: 'org.jetbrains.kotlin.kapt']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose']
+Resolved plugin [id: 'dagger.hilt.android.plugin']
+Resolved plugin [id: 'androidx.navigation.safeargs.kotlin']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.serialization']
+Resolved plugin [id: 'app.cash.licensee']
+Resolved plugin [id: 'com.mikepenz.aboutlibraries.plugin']
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+Detected Android Gradle Plugin compose compiler configuration
+Detected Android Gradle Plugin compose compiler configuration
+Detected Android Gradle Plugin compose compiler configuration
+Detected Android Gradle Plugin compose compiler configuration
+
+> Configure project :pocket-ui
+Evaluating project ':pocket-ui' using build file '/home/nick/pocket-android/pocket-ui/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.android.library']
+Resolved plugin [id: 'org.jetbrains.kotlin.kapt']
+Resolved plugin [id: 'org.jetbrains.kotlin.plugin.compose']
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+Detected Android Gradle Plugin compose compiler configuration
+Detected Android Gradle Plugin compose compiler configuration
+
+> Configure project :project-tools
+Evaluating project ':project-tools' using build file '/home/nick/pocket-android/project-tools/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.kotlin.jvm']
+Resolved plugin [id: 'org.jetbrains.kotlin.kapt']
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :sync
+Evaluating project ':sync' using build file '/home/nick/pocket-android/sync/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.kotlin.jvm']
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :sync-android
+Evaluating project ':sync-android' using build file '/home/nick/pocket-android/sync-android/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.android.library']
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :sync-parser
+Evaluating project ':sync-parser' using build file '/home/nick/pocket-android/sync-parser/build.gradle.kts'.
+Resolved plugin [id: 'org.jetbrains.kotlin.multiplatform']
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :sync-gen
+Evaluating project ':sync-gen' using build file '/home/nick/pocket-android/sync-gen/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.kotlin.jvm']
+Resolved plugin [id: 'app.cash.licensee']
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :sync-pocket
+Evaluating project ':sync-pocket' using build file '/home/nick/pocket-android/sync-pocket/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.kotlin.jvm']
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :sync-pocket-android
+Evaluating project ':sync-pocket-android' using build file '/home/nick/pocket-android/sync-pocket-android/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.android.library']
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+
+> Configure project :utils
+Evaluating project ':utils' using build file '/home/nick/pocket-android/utils/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.kotlin.jvm']
+Using Kotlin Gradle Plugin gradle813 variant
+kotlin scripting plugin: created the scripting discovery configuration: kotlinScriptDef
+kotlin scripting plugin: created the scripting discovery configuration: testKotlinScriptDef
+
+> Configure project :utils-android
+Evaluating project ':utils-android' using build file '/home/nick/pocket-android/utils-android/build.gradle.kts'.
+Resolved plugin [id: 'com.pocket.android.library']
+Using default execution profile
+Using Kotlin Gradle Plugin gradle813 variant
+All projects evaluated.
+Task path ':Pocket:kaptFossReleaseKotlin' matched project ':Pocket'
+Task name matched 'kaptFossReleaseKotlin'
+Selected primary task 'kaptFossReleaseKotlin' from project :Pocket
+Tasks to be executed: [task ':analytics:preBuild', task ':analytics:preReleaseBuild', task ':analytics:generateReleaseResValues', task ':analytics:generateReleaseResources', task ':analytics:packageReleaseResources', task ':analytics:processReleaseNavigationResources', task ':analytics:parseReleaseLocalResources', task ':analytics:generateReleaseRFile', task ':Pocket:preBuild', task ':Pocket:preFossReleaseBuild', task ':pocket-ui:preBuild', task ':pocket-ui:preReleaseBuild', task ':pocket-ui:dataBindingMergeDependencyArtifactsRelease', task ':pocket-ui:generateReleaseResValues', task ':pocket-ui:generateReleaseResources', task ':pocket-ui:packageReleaseResources', task ':pocket-ui:processReleaseNavigationResources', task ':pocket-ui:parseReleaseLocalResources', task ':utils-android:preBuild', task ':utils-android:preReleaseBuild', task ':utils-android:generateReleaseResValues', task ':utils-android:generateReleaseResources', task ':utils-android:packageReleaseResources', task ':utils-android:processReleaseNavigationResources', task ':utils-android:parseReleaseLocalResources', task ':utils-android:generateReleaseRFile', task ':pocket-ui:dataBindingGenBaseClassesRelease', task ':utils:checkKotlinGradlePluginConfigurationErrors', task ':utils:compileKotlin', task ':utils:compileJava', task ':utils:processResources', task ':utils:classes', task ':utils:jar', task ':analytics:checkKotlinGradlePluginConfigurationErrors', task ':utils-android:checkKotlinGradlePluginConfigurationErrors', task ':utils-android:compileReleaseKotlin', task ':utils-android:javaPreCompileRelease', task ':utils-android:compileReleaseJavaWithJavac', task ':utils-android:bundleLibCompileToJarRelease', task ':analytics:compileReleaseKotlin', task ':analytics:javaPreCompileRelease', task ':analytics:compileReleaseJavaWithJavac', task ':analytics:bundleLibCompileToJarRelease', task ':pocket-ui:checkKotlinGradlePluginConfigurationErrors', task ':pocket-ui:dataBindingTriggerRelease', task ':pocket-ui:generateReleaseRFile', task ':pocket-ui:kaptGenerateStubsReleaseKotlin', task ':pocket-ui:kaptReleaseKotlin', task ':Pocket:dataBindingMergeDependencyArtifactsFossRelease', task ':Pocket:generateFossReleaseResValues', task ':Pocket:generateFossReleaseResources', task ':Pocket:collectDependenciesFossRelease', task ':Pocket:prepareLibraryDefinitionsFossRelease', task ':sync-android:preBuild', task ':sync-android:preReleaseBuild', task ':sync-android:generateReleaseResValues', task ':sync-android:generateReleaseResources', task ':sync-android:packageReleaseResources', task ':sync-pocket-android:preBuild', task ':sync-pocket-android:preReleaseBuild', task ':sync-pocket-android:generateReleaseResValues', task ':sync-pocket-android:generateReleaseResources', task ':sync-pocket-android:packageReleaseResources', task ':Pocket:mergeFossReleaseResources', task ':Pocket:packageFossReleaseResources', task ':sync-android:processReleaseNavigationResources', task ':sync-pocket-android:processReleaseNavigationResources', task ':Pocket:processFossReleaseNavigationResources', task ':Pocket:parseFossReleaseLocalResources', task ':sync-android:parseReleaseLocalResources', task ':sync-android:generateReleaseRFile', task ':sync-pocket-android:parseReleaseLocalResources', task ':sync-pocket-android:generateReleaseRFile', task ':Pocket:dataBindingGenBaseClassesFossRelease', task ':sync:checkKotlinGradlePluginConfigurationErrors', task ':sync:compileKotlin', task ':sync:compileJava', task ':sync:processResources', task ':sync:classes', task ':sync:jar', task ':sync-pocket:checkKotlinGradlePluginConfigurationErrors', task ':sync-pocket:syncGen', task ':sync-pocket:compileKotlin', task ':sync-pocket:compileJava', task ':sync-pocket:processResources', task ':sync-pocket:classes', task ':sync-pocket:jar', task ':Pocket:checkKotlinGradlePluginConfigurationErrors', task ':Pocket:dataBindingTriggerFossRelease', task ':Pocket:generateFossReleaseBuildConfig', task ':Pocket:generateSafeArgsFossRelease', task ':analytics:compileReleaseLibraryResources', task ':analytics:writeReleaseAarMetadata', task ':pocket-ui:writeReleaseAarMetadata', task ':sync-android:writeReleaseAarMetadata', task ':sync-pocket-android:writeReleaseAarMetadata', task ':utils-android:writeReleaseAarMetadata', task ':Pocket:checkFossReleaseAarMetadata', task ':Pocket:compileFossReleaseNavigationResources', task ':Pocket:mapFossReleaseSourceSetPaths', task ':Pocket:createFossReleaseCompatibleScreenManifests', task ':analytics:extractDeepLinksRelease', task ':analytics:processReleaseManifest', task ':Pocket:extractDeepLinksFossRelease', task ':pocket-ui:extractDeepLinksRelease', task ':pocket-ui:processReleaseManifest', task ':sync-android:extractDeepLinksRelease', task ':sync-android:processReleaseManifest', task ':sync-pocket-android:extractDeepLinksRelease', task ':sync-pocket-android:processReleaseManifest', task ':utils-android:extractDeepLinksRelease', task ':utils-android:processReleaseManifest', task ':Pocket:processFossReleaseMainManifest', task ':Pocket:processFossReleaseManifest', task ':Pocket:processFossReleaseManifestForPackage', task ':pocket-ui:compileReleaseLibraryResources', task ':sync-android:compileReleaseLibraryResources', task ':sync-pocket-android:compileReleaseLibraryResources', task ':utils-android:compileReleaseLibraryResources', task ':Pocket:processFossReleaseResources', task ':pocket-ui:compileReleaseKotlin', task ':pocket-ui:javaPreCompileRelease', task ':pocket-ui:compileReleaseJavaWithJavac', task ':pocket-ui:bundleLibCompileToJarRelease', task ':sync-android:checkKotlinGradlePluginConfigurationErrors', task ':sync-android:compileReleaseKotlin', task ':sync-android:javaPreCompileRelease', task ':sync-android:compileReleaseJavaWithJavac', task ':sync-android:bundleLibCompileToJarRelease', task ':sync-pocket-android:checkKotlinGradlePluginConfigurationErrors', task ':sync-pocket-android:compileReleaseKotlin', task ':sync-pocket-android:javaPreCompileRelease', task ':sync-pocket-android:compileReleaseJavaWithJavac', task ':sync-pocket-android:bundleLibCompileToJarRelease', task ':Pocket:kaptGenerateStubsFossReleaseKotlin', task ':Pocket:kaptFossReleaseKotlin']
+Tasks that were excluded: []
+work action Parameters of IdentityTransform (Thread[Execution worker,5,main]) started.
+work action Parameters of IdentityTransform (Thread[Execution worker,5,main]) started.
+work action Parameters of IdentityTransform (Thread[Execution worker,5,main]) started.
+work action Parameters of IdentityTransform (Thread[included builds,5,main]) started.
+work action Parameters of IdentityTransform (Thread[included builds,5,main]) started.
+work action Parameters of IdentityTransform (Thread[included builds,5,main]) started.
+Resolve mutations for :analytics:preBuild (Thread[Execution worker,5,main]) started.
+:analytics:preBuild (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:preBuild UP-TO-DATE
+Skipping task ':analytics:preBuild' as it has no actions.
+Resolve mutations for :analytics:preReleaseBuild (Thread[Execution worker,5,main]) started.
+:analytics:preReleaseBuild (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:preReleaseBuild UP-TO-DATE
+Skipping task ':analytics:preReleaseBuild' as it has no actions.
+Resolve mutations for :analytics:generateReleaseResValues (Thread[Execution worker,5,main]) started.
+:analytics:generateReleaseResValues (Thread[included builds,5,main]) started.
+
+> Task :analytics:generateReleaseResValues UP-TO-DATE
+Caching disabled for task ':analytics:generateReleaseResValues' because:
+  Build cache is disabled
+Skipping task ':analytics:generateReleaseResValues' as it is up-to-date.
+Resolve mutations for :analytics:generateReleaseResources (Thread[Execution worker,5,main]) started.
+:analytics:generateReleaseResources (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:generateReleaseResources UP-TO-DATE
+Caching disabled for task ':analytics:generateReleaseResources' because:
+  Build cache is disabled
+Skipping task ':analytics:generateReleaseResources' as it is up-to-date.
+Resolve mutations for :analytics:packageReleaseResources (Thread[included builds,5,main]) started.
+:analytics:packageReleaseResources (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:packageReleaseResources UP-TO-DATE
+Caching disabled for task ':analytics:packageReleaseResources' because:
+  Build cache is disabled
+Skipping task ':analytics:packageReleaseResources' as it is up-to-date.
+work action resolve packageReleaseResources (project :analytics) (Thread[included builds,5,main]) started.
+Resolve mutations for :analytics:processReleaseNavigationResources (Thread[included builds,5,main]) started.
+:analytics:processReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:processReleaseNavigationResources UP-TO-DATE
+Caching disabled for task ':analytics:processReleaseNavigationResources' because:
+  Build cache is disabled
+Skipping task ':analytics:processReleaseNavigationResources' as it is up-to-date.
+work action resolve release (project :analytics) (Thread[included builds,5,main]) started.
+Resolve mutations for :analytics:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+:analytics:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+
+> Task :analytics:parseReleaseLocalResources UP-TO-DATE
+Caching disabled for task ':analytics:parseReleaseLocalResources' because:
+  Build cache is disabled
+Skipping task ':analytics:parseReleaseLocalResources' as it is up-to-date.
+Resolve mutations for :analytics:generateReleaseRFile (Thread[Execution worker,5,main]) started.
+:analytics:generateReleaseRFile (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:generateReleaseRFile UP-TO-DATE
+Caching disabled for task ':analytics:generateReleaseRFile' because:
+  Build cache is disabled
+Skipping task ':analytics:generateReleaseRFile' as it is up-to-date.
+work action resolve package-aware-r.txt (project :analytics) (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:preBuild (Thread[included builds,5,main]) started.
+:Pocket:preBuild (Thread[included builds,5,main]) started.
+
+> Task :Pocket:preBuild UP-TO-DATE
+Skipping task ':Pocket:preBuild' as it has no actions.
+Resolve mutations for :Pocket:preFossReleaseBuild (Thread[Execution worker,5,main]) started.
+:Pocket:preFossReleaseBuild (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:preFossReleaseBuild UP-TO-DATE
+Skipping task ':Pocket:preFossReleaseBuild' as it has no actions.
+Resolve mutations for :pocket-ui:preBuild (Thread[included builds,5,main]) started.
+:pocket-ui:preBuild (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:preBuild UP-TO-DATE
+Skipping task ':pocket-ui:preBuild' as it has no actions.
+Resolve mutations for :pocket-ui:preReleaseBuild (Thread[included builds,5,main]) started.
+:pocket-ui:preReleaseBuild (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:preReleaseBuild UP-TO-DATE
+Skipping task ':pocket-ui:preReleaseBuild' as it has no actions.
+Resolve mutations for :pocket-ui:dataBindingMergeDependencyArtifactsRelease (Thread[Execution worker,5,main]) started.
+:pocket-ui:dataBindingMergeDependencyArtifactsRelease (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:dataBindingMergeDependencyArtifactsRelease UP-TO-DATE
+Caching disabled for task ':pocket-ui:dataBindingMergeDependencyArtifactsRelease' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':pocket-ui:dataBindingMergeDependencyArtifactsRelease' as it is up-to-date.
+Resolve mutations for :pocket-ui:generateReleaseResValues (Thread[included builds,5,main]) started.
+:pocket-ui:generateReleaseResValues (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:generateReleaseResValues UP-TO-DATE
+Caching disabled for task ':pocket-ui:generateReleaseResValues' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:generateReleaseResValues' as it is up-to-date.
+Resolve mutations for :pocket-ui:generateReleaseResources (Thread[included builds,5,main]) started.
+:pocket-ui:generateReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:generateReleaseResources UP-TO-DATE
+Caching disabled for task ':pocket-ui:generateReleaseResources' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:generateReleaseResources' as it is up-to-date.
+Resolve mutations for :pocket-ui:packageReleaseResources (Thread[Execution worker,5,main]) started.
+:pocket-ui:packageReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:packageReleaseResources UP-TO-DATE
+Caching disabled for task ':pocket-ui:packageReleaseResources' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:packageReleaseResources' as it is up-to-date.
+work action resolve packageReleaseResources (project :pocket-ui) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :pocket-ui:processReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+:pocket-ui:processReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:processReleaseNavigationResources UP-TO-DATE
+Caching disabled for task ':pocket-ui:processReleaseNavigationResources' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:processReleaseNavigationResources' as it is up-to-date.
+work action resolve release (project :pocket-ui) (Thread[included builds,5,main]) started.
+Resolve mutations for :pocket-ui:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+:pocket-ui:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:parseReleaseLocalResources UP-TO-DATE
+Caching disabled for task ':pocket-ui:parseReleaseLocalResources' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:parseReleaseLocalResources' as it is up-to-date.
+Resolve mutations for :utils-android:preBuild (Thread[Execution worker,5,main]) started.
+:utils-android:preBuild (Thread[included builds,5,main]) started.
+
+> Task :utils-android:preBuild UP-TO-DATE
+Skipping task ':utils-android:preBuild' as it has no actions.
+Resolve mutations for :utils-android:preReleaseBuild (Thread[Execution worker,5,main]) started.
+:utils-android:preReleaseBuild (Thread[Execution worker,5,main]) started.
+
+> Task :utils-android:preReleaseBuild UP-TO-DATE
+Skipping task ':utils-android:preReleaseBuild' as it has no actions.
+Resolve mutations for :utils-android:generateReleaseResValues (Thread[included builds,5,main]) started.
+:utils-android:generateReleaseResValues (Thread[included builds,5,main]) started.
+
+> Task :utils-android:generateReleaseResValues UP-TO-DATE
+Caching disabled for task ':utils-android:generateReleaseResValues' because:
+  Build cache is disabled
+Skipping task ':utils-android:generateReleaseResValues' as it is up-to-date.
+Resolve mutations for :utils-android:generateReleaseResources (Thread[Execution worker,5,main]) started.
+:utils-android:generateReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :utils-android:generateReleaseResources UP-TO-DATE
+Caching disabled for task ':utils-android:generateReleaseResources' because:
+  Build cache is disabled
+Skipping task ':utils-android:generateReleaseResources' as it is up-to-date.
+Resolve mutations for :utils-android:packageReleaseResources (Thread[Execution worker,5,main]) started.
+:utils-android:packageReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :utils-android:packageReleaseResources UP-TO-DATE
+Caching disabled for task ':utils-android:packageReleaseResources' because:
+  Build cache is disabled
+Skipping task ':utils-android:packageReleaseResources' as it is up-to-date.
+work action resolve packageReleaseResources (project :utils-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :utils-android:processReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+:utils-android:processReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+
+> Task :utils-android:processReleaseNavigationResources UP-TO-DATE
+Caching disabled for task ':utils-android:processReleaseNavigationResources' because:
+  Build cache is disabled
+Skipping task ':utils-android:processReleaseNavigationResources' as it is up-to-date.
+work action resolve release (project :utils-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :utils-android:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+:utils-android:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+
+> Task :utils-android:parseReleaseLocalResources UP-TO-DATE
+Caching disabled for task ':utils-android:parseReleaseLocalResources' because:
+  Build cache is disabled
+Skipping task ':utils-android:parseReleaseLocalResources' as it is up-to-date.
+Resolve mutations for :utils-android:generateReleaseRFile (Thread[Execution worker,5,main]) started.
+:utils-android:generateReleaseRFile (Thread[included builds,5,main]) started.
+
+> Task :utils-android:generateReleaseRFile UP-TO-DATE
+Caching disabled for task ':utils-android:generateReleaseRFile' because:
+  Build cache is disabled
+Skipping task ':utils-android:generateReleaseRFile' as it is up-to-date.
+work action resolve package-aware-r.txt (project :utils-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :pocket-ui:dataBindingGenBaseClassesRelease (Thread[Execution worker,5,main]) started.
+:pocket-ui:dataBindingGenBaseClassesRelease (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:dataBindingGenBaseClassesRelease UP-TO-DATE
+Caching disabled for task ':pocket-ui:dataBindingGenBaseClassesRelease' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:dataBindingGenBaseClassesRelease' as it is up-to-date.
+work action resolve out (project :pocket-ui) (Thread[included builds,5,main]) started.
+Resolve mutations for :utils:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+:utils:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+
+> Task :utils:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':utils:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :utils:compileKotlin (Thread[Execution worker,5,main]) started.
+:utils:compileKotlin (Thread[Execution worker,5,main]) started.
+
+> Task :utils:compileKotlin UP-TO-DATE
+Caching disabled for task ':utils:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':utils:compileKotlin' as it is up-to-date.
+Resolve mutations for :utils:compileJava (Thread[included builds,5,main]) started.
+:utils:compileJava (Thread[Execution worker,5,main]) started.
+
+> Task :utils:compileJava UP-TO-DATE
+Caching disabled for task ':utils:compileJava' because:
+  Build cache is disabled
+Skipping task ':utils:compileJava' as it is up-to-date.
+No compile result for :utils:compileJava
+No compile result for :utils:compileJava
+Resolve mutations for :utils:processResources (Thread[included builds,5,main]) started.
+:utils:processResources (Thread[included builds,5,main]) started.
+
+> Task :utils:processResources NO-SOURCE
+Skipping task ':utils:processResources' as it has no source files and no previous output files.
+Resolve mutations for :utils:classes (Thread[Execution worker,5,main]) started.
+:utils:classes (Thread[Execution worker,5,main]) started.
+
+> Task :utils:classes UP-TO-DATE
+Skipping task ':utils:classes' as it has no actions.
+Resolve mutations for :utils:jar (Thread[included builds,5,main]) started.
+:utils:jar (Thread[included builds,5,main]) started.
+
+> Task :utils:jar UP-TO-DATE
+Caching disabled for task ':utils:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':utils:jar' as it is up-to-date.
+work action resolve utils.jar (project :utils) (Thread[Execution worker,5,main]) started.
+IdentityTransform (Thread[included builds,5,main]) started.
+IdentityTransform (Thread[Execution worker,5,main]) started.
+Resolve mutations for :analytics:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+:analytics:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':analytics:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+IdentityTransform (Thread[included builds,5,main]) started.
+IdentityTransform (Thread[included builds,5,main]) started.
+IdentityTransform (Thread[included builds,5,main]) started.
+IdentityTransform (Thread[included builds,5,main]) started.
+Resolve mutations for :utils-android:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+:utils-android:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+
+> Task :utils-android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':utils-android:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :utils-android:compileReleaseKotlin (Thread[included builds,5,main]) started.
+:utils-android:compileReleaseKotlin (Thread[included builds,5,main]) started.
+
+> Task :utils-android:compileReleaseKotlin UP-TO-DATE
+Caching disabled for task ':utils-android:compileReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':utils-android:compileReleaseKotlin' as it is up-to-date.
+Resolve mutations for :utils-android:javaPreCompileRelease (Thread[Execution worker,5,main]) started.
+:utils-android:javaPreCompileRelease (Thread[Execution worker,5,main]) started.
+
+> Task :utils-android:javaPreCompileRelease UP-TO-DATE
+Caching disabled for task ':utils-android:javaPreCompileRelease' because:
+  Build cache is disabled
+Skipping task ':utils-android:javaPreCompileRelease' as it is up-to-date.
+Resolve mutations for :utils-android:compileReleaseJavaWithJavac (Thread[included builds,5,main]) started.
+:utils-android:compileReleaseJavaWithJavac (Thread[Execution worker,5,main]) started.
+
+> Task :utils-android:compileReleaseJavaWithJavac UP-TO-DATE
+Custom actions are attached to task ':utils-android:compileReleaseJavaWithJavac'.
+Caching disabled for task ':utils-android:compileReleaseJavaWithJavac' because:
+  Build cache is disabled
+Skipping task ':utils-android:compileReleaseJavaWithJavac' as it is up-to-date.
+No compile result for :utils-android:compileReleaseJavaWithJavac
+No compile result for :utils-android:compileReleaseJavaWithJavac
+Resolve mutations for :utils-android:bundleLibCompileToJarRelease (Thread[included builds,5,main]) started.
+:utils-android:bundleLibCompileToJarRelease (Thread[included builds,5,main]) started.
+
+> Task :utils-android:bundleLibCompileToJarRelease UP-TO-DATE
+Caching disabled for task ':utils-android:bundleLibCompileToJarRelease' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':utils-android:bundleLibCompileToJarRelease' as it is up-to-date.
+work action resolve classes.jar (project :utils-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :analytics:compileReleaseKotlin (Thread[Execution worker,5,main]) started.
+:analytics:compileReleaseKotlin (Thread[included builds,5,main]) started.
+
+> Task :analytics:compileReleaseKotlin UP-TO-DATE
+Caching disabled for task ':analytics:compileReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':analytics:compileReleaseKotlin' as it is up-to-date.
+Resolve mutations for :analytics:javaPreCompileRelease (Thread[Execution worker,5,main]) started.
+:analytics:javaPreCompileRelease (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:javaPreCompileRelease UP-TO-DATE
+Caching disabled for task ':analytics:javaPreCompileRelease' because:
+  Build cache is disabled
+Skipping task ':analytics:javaPreCompileRelease' as it is up-to-date.
+Resolve mutations for :analytics:compileReleaseJavaWithJavac (Thread[included builds,5,main]) started.
+:analytics:compileReleaseJavaWithJavac (Thread[included builds,5,main]) started.
+
+> Task :analytics:compileReleaseJavaWithJavac NO-SOURCE
+Skipping task ':analytics:compileReleaseJavaWithJavac' as it has no source files and no previous output files.
+Resolve mutations for :analytics:bundleLibCompileToJarRelease (Thread[Execution worker,5,main]) started.
+:analytics:bundleLibCompileToJarRelease (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:bundleLibCompileToJarRelease UP-TO-DATE
+Caching disabled for task ':analytics:bundleLibCompileToJarRelease' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':analytics:bundleLibCompileToJarRelease' as it is up-to-date.
+work action resolve classes.jar (project :analytics) (Thread[included builds,5,main]) started.
+Resolve mutations for :pocket-ui:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+:pocket-ui:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':pocket-ui:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :pocket-ui:dataBindingTriggerRelease (Thread[Execution worker,5,main]) started.
+:pocket-ui:dataBindingTriggerRelease (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:dataBindingTriggerRelease UP-TO-DATE
+Caching disabled for task ':pocket-ui:dataBindingTriggerRelease' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':pocket-ui:dataBindingTriggerRelease' as it is up-to-date.
+Resolve mutations for :pocket-ui:generateReleaseRFile (Thread[included builds,5,main]) started.
+:pocket-ui:generateReleaseRFile (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:generateReleaseRFile UP-TO-DATE
+Caching disabled for task ':pocket-ui:generateReleaseRFile' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:generateReleaseRFile' as it is up-to-date.
+work action resolve package-aware-r.txt (project :pocket-ui) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :pocket-ui:kaptGenerateStubsReleaseKotlin (Thread[Execution worker,5,main]) started.
+:pocket-ui:kaptGenerateStubsReleaseKotlin (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:kaptGenerateStubsReleaseKotlin UP-TO-DATE
+Caching disabled for task ':pocket-ui:kaptGenerateStubsReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:kaptGenerateStubsReleaseKotlin' as it is up-to-date.
+Resolve mutations for :pocket-ui:kaptReleaseKotlin (Thread[Execution worker,5,main]) started.
+:pocket-ui:kaptReleaseKotlin (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:kaptReleaseKotlin UP-TO-DATE
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/java', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/java', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/java', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/java', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/java', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/java', not found
+file or directory '/home/nick/pocket-android/pocket-ui/src/release/java', not found
+Caching disabled for task ':pocket-ui:kaptReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:kaptReleaseKotlin' as it is up-to-date.
+work action resolve kaptReleaseKotlin (project :pocket-ui) (Thread[included builds,5,main]) started.
+work action resolve kaptReleaseKotlin (project :pocket-ui) (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:dataBindingMergeDependencyArtifactsFossRelease (Thread[included builds,5,main]) started.
+:Pocket:dataBindingMergeDependencyArtifactsFossRelease (Thread[included builds,5,main]) started.
+
+> Task :Pocket:dataBindingMergeDependencyArtifactsFossRelease UP-TO-DATE
+Caching disabled for task ':Pocket:dataBindingMergeDependencyArtifactsFossRelease' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':Pocket:dataBindingMergeDependencyArtifactsFossRelease' as it is up-to-date.
+Resolve mutations for :Pocket:generateFossReleaseResValues (Thread[Execution worker,5,main]) started.
+:Pocket:generateFossReleaseResValues (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:generateFossReleaseResValues UP-TO-DATE
+Caching disabled for task ':Pocket:generateFossReleaseResValues' because:
+  Build cache is disabled
+Skipping task ':Pocket:generateFossReleaseResValues' as it is up-to-date.
+Resolve mutations for :Pocket:generateFossReleaseResources (Thread[included builds,5,main]) started.
+:Pocket:generateFossReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :Pocket:generateFossReleaseResources UP-TO-DATE
+Caching disabled for task ':Pocket:generateFossReleaseResources' because:
+  Build cache is disabled
+Skipping task ':Pocket:generateFossReleaseResources' as it is up-to-date.
+Resolve mutations for :Pocket:collectDependenciesFossRelease (Thread[Execution worker,5,main]) started.
+:Pocket:collectDependenciesFossRelease (Thread[included builds,5,main]) started.
+
+> Task :Pocket:collectDependenciesFossRelease UP-TO-DATE
+Caching disabled for task ':Pocket:collectDependenciesFossRelease' because:
+  Build cache is disabled
+Skipping task ':Pocket:collectDependenciesFossRelease' as it is up-to-date.
+Resolve mutations for :Pocket:prepareLibraryDefinitionsFossRelease (Thread[Execution worker,5,main]) started.
+:Pocket:prepareLibraryDefinitionsFossRelease (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:prepareLibraryDefinitionsFossRelease UP-TO-DATE
+Caching disabled for task ':Pocket:prepareLibraryDefinitionsFossRelease' because:
+  Build cache is disabled
+Skipping task ':Pocket:prepareLibraryDefinitionsFossRelease' as it is up-to-date.
+Resolve mutations for :sync-android:preBuild (Thread[included builds,5,main]) started.
+:sync-android:preBuild (Thread[Execution worker,5,main]) started.
+
+> Task :sync-android:preBuild UP-TO-DATE
+Skipping task ':sync-android:preBuild' as it has no actions.
+Resolve mutations for :sync-android:preReleaseBuild (Thread[included builds,5,main]) started.
+:sync-android:preReleaseBuild (Thread[included builds,5,main]) started.
+
+> Task :sync-android:preReleaseBuild UP-TO-DATE
+Skipping task ':sync-android:preReleaseBuild' as it has no actions.
+Resolve mutations for :sync-android:generateReleaseResValues (Thread[Execution worker,5,main]) started.
+:sync-android:generateReleaseResValues (Thread[Execution worker,5,main]) started.
+
+> Task :sync-android:generateReleaseResValues UP-TO-DATE
+Caching disabled for task ':sync-android:generateReleaseResValues' because:
+  Build cache is disabled
+Skipping task ':sync-android:generateReleaseResValues' as it is up-to-date.
+Resolve mutations for :sync-android:generateReleaseResources (Thread[included builds,5,main]) started.
+:sync-android:generateReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :sync-android:generateReleaseResources UP-TO-DATE
+Caching disabled for task ':sync-android:generateReleaseResources' because:
+  Build cache is disabled
+Skipping task ':sync-android:generateReleaseResources' as it is up-to-date.
+Resolve mutations for :sync-android:packageReleaseResources (Thread[Execution worker,5,main]) started.
+:sync-android:packageReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :sync-android:packageReleaseResources UP-TO-DATE
+Caching disabled for task ':sync-android:packageReleaseResources' because:
+  Build cache is disabled
+Skipping task ':sync-android:packageReleaseResources' as it is up-to-date.
+work action resolve packageReleaseResources (project :sync-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :sync-pocket-android:preBuild (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:preBuild (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:preBuild UP-TO-DATE
+Skipping task ':sync-pocket-android:preBuild' as it has no actions.
+Resolve mutations for :sync-pocket-android:preReleaseBuild (Thread[included builds,5,main]) started.
+:sync-pocket-android:preReleaseBuild (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket-android:preReleaseBuild UP-TO-DATE
+Skipping task ':sync-pocket-android:preReleaseBuild' as it has no actions.
+Resolve mutations for :sync-pocket-android:generateReleaseResValues (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:generateReleaseResValues (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:generateReleaseResValues UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:generateReleaseResValues' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:generateReleaseResValues' as it is up-to-date.
+Resolve mutations for :sync-pocket-android:generateReleaseResources (Thread[included builds,5,main]) started.
+:sync-pocket-android:generateReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket-android:generateReleaseResources UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:generateReleaseResources' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:generateReleaseResources' as it is up-to-date.
+Resolve mutations for :sync-pocket-android:packageReleaseResources (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:packageReleaseResources (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:packageReleaseResources UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:packageReleaseResources' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:packageReleaseResources' as it is up-to-date.
+work action resolve packageReleaseResources (project :sync-pocket-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:mergeFossReleaseResources (Thread[included builds,5,main]) started.
+:Pocket:mergeFossReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :Pocket:mergeFossReleaseResources UP-TO-DATE
+Caching disabled for task ':Pocket:mergeFossReleaseResources' because:
+  Build cache is disabled
+Skipping task ':Pocket:mergeFossReleaseResources' as it is up-to-date.
+Resolve mutations for :Pocket:packageFossReleaseResources (Thread[Execution worker,5,main]) started.
+:Pocket:packageFossReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :Pocket:packageFossReleaseResources UP-TO-DATE
+Caching disabled for task ':Pocket:packageFossReleaseResources' because:
+  Build cache is disabled
+Skipping task ':Pocket:packageFossReleaseResources' as it is up-to-date.
+Resolve mutations for :sync-android:processReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+:sync-android:processReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+
+> Task :sync-android:processReleaseNavigationResources UP-TO-DATE
+Caching disabled for task ':sync-android:processReleaseNavigationResources' because:
+  Build cache is disabled
+Skipping task ':sync-android:processReleaseNavigationResources' as it is up-to-date.
+work action resolve release (project :sync-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-pocket-android:processReleaseNavigationResources (Thread[included builds,5,main]) started.
+:sync-pocket-android:processReleaseNavigationResources (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket-android:processReleaseNavigationResources UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:processReleaseNavigationResources' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:processReleaseNavigationResources' as it is up-to-date.
+work action resolve release (project :sync-pocket-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :Pocket:processFossReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+:Pocket:processFossReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:processFossReleaseNavigationResources UP-TO-DATE
+Caching disabled for task ':Pocket:processFossReleaseNavigationResources' because:
+  Build cache is disabled
+Skipping task ':Pocket:processFossReleaseNavigationResources' as it is up-to-date.
+Resolve mutations for :Pocket:parseFossReleaseLocalResources (Thread[included builds,5,main]) started.
+:Pocket:parseFossReleaseLocalResources (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:parseFossReleaseLocalResources UP-TO-DATE
+Caching disabled for task ':Pocket:parseFossReleaseLocalResources' because:
+  Build cache is disabled
+Skipping task ':Pocket:parseFossReleaseLocalResources' as it is up-to-date.
+Resolve mutations for :sync-android:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+:sync-android:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+
+> Task :sync-android:parseReleaseLocalResources UP-TO-DATE
+Caching disabled for task ':sync-android:parseReleaseLocalResources' because:
+  Build cache is disabled
+Skipping task ':sync-android:parseReleaseLocalResources' as it is up-to-date.
+Resolve mutations for :sync-android:generateReleaseRFile (Thread[Execution worker,5,main]) started.
+:sync-android:generateReleaseRFile (Thread[Execution worker,5,main]) started.
+
+> Task :sync-android:generateReleaseRFile UP-TO-DATE
+Caching disabled for task ':sync-android:generateReleaseRFile' because:
+  Build cache is disabled
+Skipping task ':sync-android:generateReleaseRFile' as it is up-to-date.
+work action resolve package-aware-r.txt (project :sync-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-pocket-android:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+:sync-pocket-android:parseReleaseLocalResources (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket-android:parseReleaseLocalResources UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:parseReleaseLocalResources' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:parseReleaseLocalResources' as it is up-to-date.
+Resolve mutations for :sync-pocket-android:generateReleaseRFile (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:generateReleaseRFile (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:generateReleaseRFile UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:generateReleaseRFile' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:generateReleaseRFile' as it is up-to-date.
+work action resolve package-aware-r.txt (project :sync-pocket-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:dataBindingGenBaseClassesFossRelease (Thread[included builds,5,main]) started.
+:Pocket:dataBindingGenBaseClassesFossRelease (Thread[included builds,5,main]) started.
+
+> Task :Pocket:dataBindingGenBaseClassesFossRelease UP-TO-DATE
+Caching disabled for task ':Pocket:dataBindingGenBaseClassesFossRelease' because:
+  Build cache is disabled
+Skipping task ':Pocket:dataBindingGenBaseClassesFossRelease' as it is up-to-date.
+Resolve mutations for :sync:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+:sync:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+
+> Task :sync:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':sync:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :sync:compileKotlin (Thread[included builds,5,main]) started.
+:sync:compileKotlin (Thread[Execution worker,5,main]) started.
+
+> Task :sync:compileKotlin UP-TO-DATE
+Caching disabled for task ':sync:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':sync:compileKotlin' as it is up-to-date.
+Resolve mutations for :sync:compileJava (Thread[included builds,5,main]) started.
+:sync:compileJava (Thread[included builds,5,main]) started.
+
+> Task :sync:compileJava UP-TO-DATE
+Caching disabled for task ':sync:compileJava' because:
+  Build cache is disabled
+Skipping task ':sync:compileJava' as it is up-to-date.
+No compile result for :sync:compileJava
+No compile result for :sync:compileJava
+Resolve mutations for :sync:processResources (Thread[Execution worker,5,main]) started.
+:sync:processResources (Thread[Execution worker,5,main]) started.
+
+> Task :sync:processResources NO-SOURCE
+Skipping task ':sync:processResources' as it has no source files and no previous output files.
+Resolve mutations for :sync:classes (Thread[included builds,5,main]) started.
+:sync:classes (Thread[included builds,5,main]) started.
+
+> Task :sync:classes UP-TO-DATE
+Skipping task ':sync:classes' as it has no actions.
+Resolve mutations for :sync:jar (Thread[Execution worker,5,main]) started.
+:sync:jar (Thread[included builds,5,main]) started.
+
+> Task :sync:jar UP-TO-DATE
+Caching disabled for task ':sync:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':sync:jar' as it is up-to-date.
+work action resolve sync.jar (project :sync) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :sync-pocket:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+:sync-pocket:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':sync-pocket:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+IdentityTransform (Thread[included builds,5,main]) started.
+IdentityTransform (Thread[included builds,5,main]) started.
+IdentityTransform (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-pocket:syncGen (Thread[included builds,5,main]) started.
+:sync-pocket:syncGen (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket:syncGen UP-TO-DATE
+Custom actions are attached to task ':sync-pocket:syncGen'.
+Caching disabled for task ':sync-pocket:syncGen' because:
+  Build cache is disabled
+  Gradle would require more information to cache this task
+Skipping task ':sync-pocket:syncGen' as it is up-to-date.
+Resolve mutations for :sync-pocket:compileKotlin (Thread[included builds,5,main]) started.
+:sync-pocket:compileKotlin (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket:compileKotlin UP-TO-DATE
+Caching disabled for task ':sync-pocket:compileKotlin' because:
+  Build cache is disabled
+Skipping task ':sync-pocket:compileKotlin' as it is up-to-date.
+Resolve mutations for :sync-pocket:compileJava (Thread[included builds,5,main]) started.
+:sync-pocket:compileJava (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket:compileJava UP-TO-DATE
+Caching disabled for task ':sync-pocket:compileJava' because:
+  Build cache is disabled
+Skipping task ':sync-pocket:compileJava' as it is up-to-date.
+No compile result for :sync-pocket:compileJava
+No compile result for :sync-pocket:compileJava
+Resolve mutations for :sync-pocket:processResources (Thread[included builds,5,main]) started.
+:sync-pocket:processResources (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket:processResources NO-SOURCE
+Skipping task ':sync-pocket:processResources' as it has no source files and no previous output files.
+Resolve mutations for :sync-pocket:classes (Thread[Execution worker,5,main]) started.
+:sync-pocket:classes (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket:classes UP-TO-DATE
+Skipping task ':sync-pocket:classes' as it has no actions.
+Resolve mutations for :sync-pocket:jar (Thread[Execution worker,5,main]) started.
+:sync-pocket:jar (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket:jar UP-TO-DATE
+Caching disabled for task ':sync-pocket:jar' because:
+  Build cache is disabled
+  Not worth caching
+Skipping task ':sync-pocket:jar' as it is up-to-date.
+work action resolve sync-pocket.jar (project :sync-pocket) (Thread[included builds,5,main]) started.
+IdentityTransform (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+:Pocket:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+
+> Task :Pocket:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':Pocket:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+IdentityTransform (Thread[Execution worker,5,main]) started.
+Resolve mutations for :Pocket:dataBindingTriggerFossRelease (Thread[Execution worker,5,main]) started.
+:Pocket:dataBindingTriggerFossRelease (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:dataBindingTriggerFossRelease UP-TO-DATE
+Caching disabled for task ':Pocket:dataBindingTriggerFossRelease' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':Pocket:dataBindingTriggerFossRelease' as it is up-to-date.
+Resolve mutations for :Pocket:generateFossReleaseBuildConfig (Thread[included builds,5,main]) started.
+:Pocket:generateFossReleaseBuildConfig (Thread[included builds,5,main]) started.
+
+> Task :Pocket:generateFossReleaseBuildConfig UP-TO-DATE
+Caching disabled for task ':Pocket:generateFossReleaseBuildConfig' because:
+  Build cache is disabled
+Skipping task ':Pocket:generateFossReleaseBuildConfig' as it is up-to-date.
+Resolve mutations for :Pocket:generateSafeArgsFossRelease (Thread[Execution worker,5,main]) started.
+:Pocket:generateSafeArgsFossRelease (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:generateSafeArgsFossRelease UP-TO-DATE
+Caching disabled for task ':Pocket:generateSafeArgsFossRelease' because:
+  Build cache is disabled
+Skipping task ':Pocket:generateSafeArgsFossRelease' as it is up-to-date.
+Resolve mutations for :analytics:compileReleaseLibraryResources (Thread[included builds,5,main]) started.
+:analytics:compileReleaseLibraryResources (Thread[included builds,5,main]) started.
+
+> Task :analytics:compileReleaseLibraryResources UP-TO-DATE
+Caching disabled for task ':analytics:compileReleaseLibraryResources' because:
+  Build cache is disabled
+Skipping task ':analytics:compileReleaseLibraryResources' as it is up-to-date.
+work action resolve out (project :analytics) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :analytics:writeReleaseAarMetadata (Thread[Execution worker,5,main]) started.
+:analytics:writeReleaseAarMetadata (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:writeReleaseAarMetadata UP-TO-DATE
+Caching disabled for task ':analytics:writeReleaseAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':analytics:writeReleaseAarMetadata' as it is up-to-date.
+work action resolve aar-metadata.properties (project :analytics) (Thread[included builds,5,main]) started.
+Resolve mutations for :pocket-ui:writeReleaseAarMetadata (Thread[included builds,5,main]) started.
+:pocket-ui:writeReleaseAarMetadata (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:writeReleaseAarMetadata UP-TO-DATE
+Caching disabled for task ':pocket-ui:writeReleaseAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':pocket-ui:writeReleaseAarMetadata' as it is up-to-date.
+work action resolve aar-metadata.properties (project :pocket-ui) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :sync-android:writeReleaseAarMetadata (Thread[Execution worker,5,main]) started.
+:sync-android:writeReleaseAarMetadata (Thread[Execution worker,5,main]) started.
+
+> Task :sync-android:writeReleaseAarMetadata UP-TO-DATE
+Caching disabled for task ':sync-android:writeReleaseAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':sync-android:writeReleaseAarMetadata' as it is up-to-date.
+work action resolve aar-metadata.properties (project :sync-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-pocket-android:writeReleaseAarMetadata (Thread[included builds,5,main]) started.
+:sync-pocket-android:writeReleaseAarMetadata (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket-android:writeReleaseAarMetadata UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:writeReleaseAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':sync-pocket-android:writeReleaseAarMetadata' as it is up-to-date.
+work action resolve aar-metadata.properties (project :sync-pocket-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :utils-android:writeReleaseAarMetadata (Thread[Execution worker,5,main]) started.
+:utils-android:writeReleaseAarMetadata (Thread[Execution worker,5,main]) started.
+
+> Task :utils-android:writeReleaseAarMetadata UP-TO-DATE
+Caching disabled for task ':utils-android:writeReleaseAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':utils-android:writeReleaseAarMetadata' as it is up-to-date.
+work action resolve aar-metadata.properties (project :utils-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:checkFossReleaseAarMetadata (Thread[included builds,5,main]) started.
+:Pocket:checkFossReleaseAarMetadata (Thread[included builds,5,main]) started.
+
+> Task :Pocket:checkFossReleaseAarMetadata UP-TO-DATE
+Caching disabled for task ':Pocket:checkFossReleaseAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':Pocket:checkFossReleaseAarMetadata' as it is up-to-date.
+Resolve mutations for :Pocket:compileFossReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+:Pocket:compileFossReleaseNavigationResources (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:compileFossReleaseNavigationResources UP-TO-DATE
+Caching disabled for task ':Pocket:compileFossReleaseNavigationResources' because:
+  Build cache is disabled
+Skipping task ':Pocket:compileFossReleaseNavigationResources' as it is up-to-date.
+Resolve mutations for :Pocket:mapFossReleaseSourceSetPaths (Thread[included builds,5,main]) started.
+:Pocket:mapFossReleaseSourceSetPaths (Thread[included builds,5,main]) started.
+
+> Task :Pocket:mapFossReleaseSourceSetPaths UP-TO-DATE
+Caching disabled for task ':Pocket:mapFossReleaseSourceSetPaths' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':Pocket:mapFossReleaseSourceSetPaths' as it is up-to-date.
+Resolve mutations for :Pocket:createFossReleaseCompatibleScreenManifests (Thread[Execution worker,5,main]) started.
+:Pocket:createFossReleaseCompatibleScreenManifests (Thread[included builds,5,main]) started.
+
+> Task :Pocket:createFossReleaseCompatibleScreenManifests UP-TO-DATE
+Caching disabled for task ':Pocket:createFossReleaseCompatibleScreenManifests' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':Pocket:createFossReleaseCompatibleScreenManifests' as it is up-to-date.
+Resolve mutations for :analytics:extractDeepLinksRelease (Thread[Execution worker,5,main]) started.
+:analytics:extractDeepLinksRelease (Thread[Execution worker,5,main]) started.
+
+> Task :analytics:extractDeepLinksRelease UP-TO-DATE
+Caching disabled for task ':analytics:extractDeepLinksRelease' because:
+  Build cache is disabled
+Skipping task ':analytics:extractDeepLinksRelease' as it is up-to-date.
+work action resolve navigation.json (project :analytics) (Thread[included builds,5,main]) started.
+Resolve mutations for :analytics:processReleaseManifest (Thread[included builds,5,main]) started.
+:analytics:processReleaseManifest (Thread[included builds,5,main]) started.
+
+> Task :analytics:processReleaseManifest UP-TO-DATE
+Caching disabled for task ':analytics:processReleaseManifest' because:
+  Build cache is disabled
+Skipping task ':analytics:processReleaseManifest' as it is up-to-date.
+work action resolve AndroidManifest.xml (project :analytics) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :Pocket:extractDeepLinksFossRelease (Thread[Execution worker,5,main]) started.
+:Pocket:extractDeepLinksFossRelease (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:extractDeepLinksFossRelease UP-TO-DATE
+Caching disabled for task ':Pocket:extractDeepLinksFossRelease' because:
+  Build cache is disabled
+Skipping task ':Pocket:extractDeepLinksFossRelease' as it is up-to-date.
+Resolve mutations for :pocket-ui:extractDeepLinksRelease (Thread[included builds,5,main]) started.
+:pocket-ui:extractDeepLinksRelease (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:extractDeepLinksRelease UP-TO-DATE
+Caching disabled for task ':pocket-ui:extractDeepLinksRelease' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:extractDeepLinksRelease' as it is up-to-date.
+work action resolve navigation.json (project :pocket-ui) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :pocket-ui:processReleaseManifest (Thread[Execution worker,5,main]) started.
+:pocket-ui:processReleaseManifest (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:processReleaseManifest UP-TO-DATE
+Caching disabled for task ':pocket-ui:processReleaseManifest' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:processReleaseManifest' as it is up-to-date.
+work action resolve AndroidManifest.xml (project :pocket-ui) (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-android:extractDeepLinksRelease (Thread[included builds,5,main]) started.
+:sync-android:extractDeepLinksRelease (Thread[Execution worker,5,main]) started.
+
+> Task :sync-android:extractDeepLinksRelease UP-TO-DATE
+Caching disabled for task ':sync-android:extractDeepLinksRelease' because:
+  Build cache is disabled
+Skipping task ':sync-android:extractDeepLinksRelease' as it is up-to-date.
+work action resolve navigation.json (project :sync-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-android:processReleaseManifest (Thread[included builds,5,main]) started.
+:sync-android:processReleaseManifest (Thread[included builds,5,main]) started.
+
+> Task :sync-android:processReleaseManifest UP-TO-DATE
+Caching disabled for task ':sync-android:processReleaseManifest' because:
+  Build cache is disabled
+Skipping task ':sync-android:processReleaseManifest' as it is up-to-date.
+work action resolve AndroidManifest.xml (project :sync-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :sync-pocket-android:extractDeepLinksRelease (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:extractDeepLinksRelease (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:extractDeepLinksRelease UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:extractDeepLinksRelease' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:extractDeepLinksRelease' as it is up-to-date.
+work action resolve navigation.json (project :sync-pocket-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-pocket-android:processReleaseManifest (Thread[included builds,5,main]) started.
+:sync-pocket-android:processReleaseManifest (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:processReleaseManifest UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:processReleaseManifest' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:processReleaseManifest' as it is up-to-date.
+work action resolve AndroidManifest.xml (project :sync-pocket-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :utils-android:extractDeepLinksRelease (Thread[included builds,5,main]) started.
+:utils-android:extractDeepLinksRelease (Thread[included builds,5,main]) started.
+
+> Task :utils-android:extractDeepLinksRelease UP-TO-DATE
+Caching disabled for task ':utils-android:extractDeepLinksRelease' because:
+  Build cache is disabled
+Skipping task ':utils-android:extractDeepLinksRelease' as it is up-to-date.
+work action resolve navigation.json (project :utils-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :utils-android:processReleaseManifest (Thread[Execution worker,5,main]) started.
+:utils-android:processReleaseManifest (Thread[Execution worker,5,main]) started.
+
+> Task :utils-android:processReleaseManifest UP-TO-DATE
+Caching disabled for task ':utils-android:processReleaseManifest' because:
+  Build cache is disabled
+Skipping task ':utils-android:processReleaseManifest' as it is up-to-date.
+work action resolve AndroidManifest.xml (project :utils-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:processFossReleaseMainManifest (Thread[included builds,5,main]) started.
+:Pocket:processFossReleaseMainManifest (Thread[included builds,5,main]) started.
+
+> Task :Pocket:processFossReleaseMainManifest UP-TO-DATE
+Caching disabled for task ':Pocket:processFossReleaseMainManifest' because:
+  Build cache is disabled
+Skipping task ':Pocket:processFossReleaseMainManifest' as it is up-to-date.
+Resolve mutations for :Pocket:processFossReleaseManifest (Thread[Execution worker,5,main]) started.
+:Pocket:processFossReleaseManifest (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:processFossReleaseManifest UP-TO-DATE
+Caching disabled for task ':Pocket:processFossReleaseManifest' because:
+  Build cache is disabled
+Skipping task ':Pocket:processFossReleaseManifest' as it is up-to-date.
+Resolve mutations for :Pocket:processFossReleaseManifestForPackage (Thread[included builds,5,main]) started.
+:Pocket:processFossReleaseManifestForPackage (Thread[included builds,5,main]) started.
+
+> Task :Pocket:processFossReleaseManifestForPackage UP-TO-DATE
+Custom actions are attached to task ':Pocket:processFossReleaseManifestForPackage'.
+Caching disabled for task ':Pocket:processFossReleaseManifestForPackage' because:
+  Build cache is disabled
+Skipping task ':Pocket:processFossReleaseManifestForPackage' as it is up-to-date.
+Resolve mutations for :pocket-ui:compileReleaseLibraryResources (Thread[Execution worker,5,main]) started.
+:pocket-ui:compileReleaseLibraryResources (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:compileReleaseLibraryResources UP-TO-DATE
+Caching disabled for task ':pocket-ui:compileReleaseLibraryResources' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:compileReleaseLibraryResources' as it is up-to-date.
+work action resolve out (project :pocket-ui) (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-android:compileReleaseLibraryResources (Thread[included builds,5,main]) started.
+:sync-android:compileReleaseLibraryResources (Thread[included builds,5,main]) started.
+
+> Task :sync-android:compileReleaseLibraryResources UP-TO-DATE
+Caching disabled for task ':sync-android:compileReleaseLibraryResources' because:
+  Build cache is disabled
+Skipping task ':sync-android:compileReleaseLibraryResources' as it is up-to-date.
+work action resolve out (project :sync-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :sync-pocket-android:compileReleaseLibraryResources (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:compileReleaseLibraryResources (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:compileReleaseLibraryResources UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:compileReleaseLibraryResources' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:compileReleaseLibraryResources' as it is up-to-date.
+work action resolve out (project :sync-pocket-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :utils-android:compileReleaseLibraryResources (Thread[included builds,5,main]) started.
+:utils-android:compileReleaseLibraryResources (Thread[Execution worker,5,main]) started.
+
+> Task :utils-android:compileReleaseLibraryResources UP-TO-DATE
+Caching disabled for task ':utils-android:compileReleaseLibraryResources' because:
+  Build cache is disabled
+Skipping task ':utils-android:compileReleaseLibraryResources' as it is up-to-date.
+work action resolve out (project :utils-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:processFossReleaseResources (Thread[included builds,5,main]) started.
+:Pocket:processFossReleaseResources (Thread[included builds,5,main]) started.
+
+> Task :Pocket:processFossReleaseResources UP-TO-DATE
+Caching disabled for task ':Pocket:processFossReleaseResources' because:
+  Build cache is disabled
+Skipping task ':Pocket:processFossReleaseResources' as it is up-to-date.
+Resolve mutations for :pocket-ui:compileReleaseKotlin (Thread[Execution worker,5,main]) started.
+:pocket-ui:compileReleaseKotlin (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:compileReleaseKotlin UP-TO-DATE
+Caching disabled for task ':pocket-ui:compileReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:compileReleaseKotlin' as it is up-to-date.
+Resolve mutations for :pocket-ui:javaPreCompileRelease (Thread[Execution worker,5,main]) started.
+:pocket-ui:javaPreCompileRelease (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:javaPreCompileRelease UP-TO-DATE
+Caching disabled for task ':pocket-ui:javaPreCompileRelease' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:javaPreCompileRelease' as it is up-to-date.
+Resolve mutations for :pocket-ui:compileReleaseJavaWithJavac (Thread[included builds,5,main]) started.
+:pocket-ui:compileReleaseJavaWithJavac (Thread[included builds,5,main]) started.
+
+> Task :pocket-ui:compileReleaseJavaWithJavac UP-TO-DATE
+Custom actions are attached to task ':pocket-ui:compileReleaseJavaWithJavac'.
+Caching disabled for task ':pocket-ui:compileReleaseJavaWithJavac' because:
+  Build cache is disabled
+Skipping task ':pocket-ui:compileReleaseJavaWithJavac' as it is up-to-date.
+No compile result for :pocket-ui:compileReleaseJavaWithJavac
+No compile result for :pocket-ui:compileReleaseJavaWithJavac
+Resolve mutations for :pocket-ui:bundleLibCompileToJarRelease (Thread[Execution worker,5,main]) started.
+:pocket-ui:bundleLibCompileToJarRelease (Thread[Execution worker,5,main]) started.
+
+> Task :pocket-ui:bundleLibCompileToJarRelease UP-TO-DATE
+Caching disabled for task ':pocket-ui:bundleLibCompileToJarRelease' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':pocket-ui:bundleLibCompileToJarRelease' as it is up-to-date.
+work action resolve classes.jar (project :pocket-ui) (Thread[included builds,5,main]) started.
+Resolve mutations for :sync-android:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+:sync-android:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+
+> Task :sync-android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':sync-android:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :sync-android:compileReleaseKotlin (Thread[Execution worker,5,main]) started.
+:sync-android:compileReleaseKotlin (Thread[included builds,5,main]) started.
+
+> Task :sync-android:compileReleaseKotlin UP-TO-DATE
+Caching disabled for task ':sync-android:compileReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':sync-android:compileReleaseKotlin' as it is up-to-date.
+Resolve mutations for :sync-android:javaPreCompileRelease (Thread[Execution worker,5,main]) started.
+:sync-android:javaPreCompileRelease (Thread[Execution worker,5,main]) started.
+
+> Task :sync-android:javaPreCompileRelease UP-TO-DATE
+Caching disabled for task ':sync-android:javaPreCompileRelease' because:
+  Build cache is disabled
+Skipping task ':sync-android:javaPreCompileRelease' as it is up-to-date.
+Resolve mutations for :sync-android:compileReleaseJavaWithJavac (Thread[Execution worker,5,main]) started.
+:sync-android:compileReleaseJavaWithJavac (Thread[Execution worker,5,main]) started.
+
+> Task :sync-android:compileReleaseJavaWithJavac UP-TO-DATE
+Custom actions are attached to task ':sync-android:compileReleaseJavaWithJavac'.
+Caching disabled for task ':sync-android:compileReleaseJavaWithJavac' because:
+  Build cache is disabled
+Skipping task ':sync-android:compileReleaseJavaWithJavac' as it is up-to-date.
+No compile result for :sync-android:compileReleaseJavaWithJavac
+No compile result for :sync-android:compileReleaseJavaWithJavac
+Resolve mutations for :sync-android:bundleLibCompileToJarRelease (Thread[included builds,5,main]) started.
+:sync-android:bundleLibCompileToJarRelease (Thread[included builds,5,main]) started.
+
+> Task :sync-android:bundleLibCompileToJarRelease UP-TO-DATE
+Caching disabled for task ':sync-android:bundleLibCompileToJarRelease' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':sync-android:bundleLibCompileToJarRelease' as it is up-to-date.
+work action resolve classes.jar (project :sync-android) (Thread[Execution worker,5,main]) started.
+Resolve mutations for :sync-pocket-android:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket-android:checkKotlinGradlePluginConfigurationErrors SKIPPED
+Skipping task ':sync-pocket-android:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+Resolve mutations for :sync-pocket-android:compileReleaseKotlin (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:compileReleaseKotlin (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:compileReleaseKotlin UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:compileReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:compileReleaseKotlin' as it is up-to-date.
+Resolve mutations for :sync-pocket-android:javaPreCompileRelease (Thread[included builds,5,main]) started.
+:sync-pocket-android:javaPreCompileRelease (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket-android:javaPreCompileRelease UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:javaPreCompileRelease' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:javaPreCompileRelease' as it is up-to-date.
+Resolve mutations for :sync-pocket-android:compileReleaseJavaWithJavac (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:compileReleaseJavaWithJavac (Thread[included builds,5,main]) started.
+
+> Task :sync-pocket-android:compileReleaseJavaWithJavac UP-TO-DATE
+Custom actions are attached to task ':sync-pocket-android:compileReleaseJavaWithJavac'.
+Caching disabled for task ':sync-pocket-android:compileReleaseJavaWithJavac' because:
+  Build cache is disabled
+Skipping task ':sync-pocket-android:compileReleaseJavaWithJavac' as it is up-to-date.
+No compile result for :sync-pocket-android:compileReleaseJavaWithJavac
+No compile result for :sync-pocket-android:compileReleaseJavaWithJavac
+Resolve mutations for :sync-pocket-android:bundleLibCompileToJarRelease (Thread[Execution worker,5,main]) started.
+:sync-pocket-android:bundleLibCompileToJarRelease (Thread[Execution worker,5,main]) started.
+
+> Task :sync-pocket-android:bundleLibCompileToJarRelease UP-TO-DATE
+Caching disabled for task ':sync-pocket-android:bundleLibCompileToJarRelease' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':sync-pocket-android:bundleLibCompileToJarRelease' as it is up-to-date.
+work action resolve classes.jar (project :sync-pocket-android) (Thread[included builds,5,main]) started.
+Resolve mutations for :Pocket:kaptGenerateStubsFossReleaseKotlin (Thread[included builds,5,main]) started.
+:Pocket:kaptGenerateStubsFossReleaseKotlin (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:kaptGenerateStubsFossReleaseKotlin UP-TO-DATE
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :Pocket:compileFossDebugAndroidTestKotlin
+Caching disabled for task ':Pocket:kaptGenerateStubsFossReleaseKotlin' because:
+  Build cache is disabled
+Skipping task ':Pocket:kaptGenerateStubsFossReleaseKotlin' as it is up-to-date.
+Resolve mutations for :Pocket:kaptFossReleaseKotlin (Thread[included builds,5,main]) started.
+:Pocket:kaptFossReleaseKotlin (Thread[Execution worker,5,main]) started.
+
+> Task :Pocket:kaptFossReleaseKotlin
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/main/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/kotlin', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/foss/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/release/java', not found
+file or directory '/home/nick/pocket-android/Pocket/src/fossRelease/java', not found
+Caching disabled for task ':Pocket:kaptFossReleaseKotlin' because:
+  Build cache is disabled
+Task ':Pocket:kaptFossReleaseKotlin' is not up-to-date because:
+  Task has failed previously.
+The input changes require a full rebuild for incremental task ':Pocket:kaptFossReleaseKotlin'.
+Running kapt annotation processing using the Gradle Worker API
+Using workers NONE isolation mode to run kapt
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, boolean) already exists for isLoading! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setLoading with com.pocket.app.home.views.HomeErrorSnackBar#setLoading
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, boolean) already exists for isLoading! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setLoading with com.pocket.app.home.views.HomeErrorSnackBar#setLoading
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, kotlin.jvm.functions.Function0<kotlin.Unit>) already exists for onRetryClicked! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setRetryClickedListener with com.pocket.app.home.views.HomeErrorSnackBar#setRetryClickedListener
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, kotlin.jvm.functions.Function0<kotlin.Unit>) already exists for onRetryClicked! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setRetryClickedListener with com.pocket.app.home.views.HomeErrorSnackBar#setRetryClickedListener
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, boolean) already exists for isShowing! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setShowing with com.pocket.app.home.views.HomeErrorSnackBar#setShowing
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, boolean) already exists for isShowing! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setShowing with com.pocket.app.home.views.HomeErrorSnackBar#setShowing
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, boolean) already exists for allowSwiping! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setAllowSwiping with com.pocket.app.home.views.HomeErrorSnackBar#setAllowSwiping
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, boolean) already exists for allowSwiping! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setAllowSwiping with com.pocket.app.home.views.HomeErrorSnackBar#setAllowSwiping
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, java.lang.String) already exists for title! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setTitle with com.pocket.app.home.views.HomeErrorSnackBar#setTitle
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, java.lang.String) already exists for title! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setTitle with com.pocket.app.home.views.HomeErrorSnackBar#setTitle
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, java.lang.String) already exists for message! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setMessage with com.pocket.app.home.views.HomeErrorSnackBar#setMessage
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, java.lang.String) already exists for message! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setMessage with com.pocket.app.home.views.HomeErrorSnackBar#setMessage
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, kotlin.jvm.functions.Function0<kotlin.Unit>) already exists for onErrorSnackBarDismissed! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setErrorSnackBarDismissed with com.pocket.app.home.views.HomeErrorSnackBar#setErrorSnackBarDismissed
+warning: Binding adapter AK(com.pocket.app.home.views.HomeErrorSnackBar, kotlin.jvm.functions.Function0<kotlin.Unit>) already exists for onErrorSnackBarDismissed! Overriding com.pocket.app.home.views.HomeErrorSnackBar.Companion#setErrorSnackBarDismissed with com.pocket.app.home.views.HomeErrorSnackBar#setErrorSnackBarDismissed
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, boolean) already exists for showing! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setShowing with com.pocket.app.list.bulkedit.BulkEditSnackBar#setShowing
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, boolean) already exists for showing! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setShowing with com.pocket.app.list.bulkedit.BulkEditSnackBar#setShowing
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, java.lang.String) already exists for text! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setText with com.pocket.app.list.bulkedit.BulkEditSnackBar#setText
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, java.lang.String) already exists for text! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setText with com.pocket.app.list.bulkedit.BulkEditSnackBar#setText
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, boolean) already exists for actionsEnabled! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setActionsEnabled with com.pocket.app.list.bulkedit.BulkEditSnackBar#setActionsEnabled
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, boolean) already exists for actionsEnabled! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setActionsEnabled with com.pocket.app.list.bulkedit.BulkEditSnackBar#setActionsEnabled
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, boolean) already exists for archiveVisible! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setArchiveMode with com.pocket.app.list.bulkedit.BulkEditSnackBar#setArchiveMode
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, boolean) already exists for archiveVisible! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setArchiveMode with com.pocket.app.list.bulkedit.BulkEditSnackBar#setArchiveMode
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, boolean) already exists for textClickable! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setTextClickable with com.pocket.app.list.bulkedit.BulkEditSnackBar#setTextClickable
+warning: Binding adapter AK(com.pocket.app.list.bulkedit.BulkEditSnackBar, boolean) already exists for textClickable! Overriding com.pocket.app.list.bulkedit.BulkEditSnackBar.Companion#setTextClickable with com.pocket.app.list.bulkedit.BulkEditSnackBar#setTextClickable
+
+> Task :Pocket:kaptFossReleaseKotlin FAILED
+Build 4a42542b-2ad5-4b48-b829-d1b4d2171a66 is closed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':Pocket:kaptFossReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.gradle.internal.KaptWithoutKotlincTask$KaptExecutionWorkAction
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 14s
+117 actionable tasks: 1 executed, 116 up-to-date

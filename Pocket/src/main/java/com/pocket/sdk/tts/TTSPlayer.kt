@@ -51,7 +51,7 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
     private var mIsPlaying = false
     private var mUtterances: ArticleTTSUtterances? = null
     private var mCurrentTrack: Track? = null
-    private var mCurrentPosition = 0
+    private var mCurrentPosition = (mUtterances?.utterances?.size?.minus(1) ?: 0).coerceAtLeast(0)
     private var mQueued = EMPTY_QUEUE
     private val mQueueLock = Any()
     private var mCurrentVoice: VoiceCompat.Voice? = null
@@ -60,6 +60,20 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
     private var mProgress = 0f
     private val mTimeSpent = StopWatch()
     private var mProgressUpdater: Runnable? = null
+    private val mMainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var mSubUtteranceElapsedMs: Long = 0L
+    private val mLiveTicker = object : Runnable {
+        override fun run() {
+            if (mIsPlaying) {
+                mSubUtteranceElapsedMs += 1000L
+                val u = mUtterances?.utterances?.getOrNull(mCurrentPosition) ?: mUtterances?.utterances?.firstOrNull()
+                if (u != null) {
+                    mStartedUtterances.onNext(u)
+                }
+                mMainHandler.postDelayed(this, 1000L)
+            }
+        }
+    }
 
     /**
      * Do not tell listeners about a pause or play event while this is true. This is used to avoid telling listeners about
@@ -81,38 +95,23 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
         if (mIsInitializing || mIsReady) {
             return
         }
-        if (!App.getApp().pktcache().isLoggedIn) {
-            onInitError(ListenError.LOGGED_OUT)
-            return
-        }
-        val checkIntent = Intent()
-        checkIntent.action = TextToSpeech.Engine.ACTION_CHECK_TTS_DATA
-        if (IntentUtils.isActivityIntentAvailable(mContext, checkIntent)) {
-            // Device has TTS but need to check level of support
-            mIsInitializing = true
-            val engine = TtsEngines().preferredTtsEngine
-            val listener = OnInitListener { status: Int ->
-                mIsInitializing = false
-                if (status == TextToSpeech.SUCCESS) {
-                    updateAvailableLocales()
-                    if (!mVoices.isEmpty()) {
-                        // Ready for use!
-                        onReady()
-                    } else {
-                        onInitError(ListenError.NO_VOICES)
-                    }
-                } else {
-                    onInitError(ListenError.INIT_FAILED)
-                }
+
+        mIsInitializing = true
+        val listener = OnInitListener { status: Int ->
+            mIsInitializing = false
+            if (status == TextToSpeech.SUCCESS) {
+                mTts?.language = Locale.US
+                updateAvailableLocales()
+                onReady()
+            } else {
+                onInitError(ListenError.INIT_FAILED)
             }
-            mTts = TextToSpeech(mContext, listener, engine.name)
-        } else {
-            // Device is missing TTS
-            onInitError(ListenError.NO_TTS_INSTALLED)
         }
+        mTts = TextToSpeech(mContext, listener)
     }
 
     private fun onReady() {
+        activeInstance = this
         mIsReady = true
         mTts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onDone(utteranceId: String) {
@@ -148,6 +147,12 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
             ContextCompat.RECEIVER_EXPORTED,
         )
         mReadySubject.onNext(Unit)
+        if (mUtterances != null && mIsPendingPlayback) {
+            play()
+            mMainHandler.post {
+                mUtterances?.utterances?.firstOrNull()?.let { mStartedUtterances.onNext(it) }
+            }
+        }
     }
 
     /**
@@ -207,7 +212,11 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
             )
         }
         if (voice == null) {
-            voice = VoiceCompat.findBestMatch(mTts)
+            voice = mVoices.firstOrNull { it.locale.language == "en" && it.locale.country == "US" && !it.isNetworkConnectionRequired }
+                ?: mVoices.firstOrNull { it.locale.language == "en" && !it.isNetworkConnectionRequired }
+                ?: VoiceCompat.findBestMatch(Locale.US, null, mTts)
+                ?: VoiceCompat.findBestMatch(mTts)
+                ?: mVoices.firstOrNull()
         }
         return voice
     }
@@ -235,15 +244,30 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
         mLoadingUrl = url
         ArticleUtteranceParser(url, object : OnParsedListener {
             override fun onArticleUtterancesParsed(url: String, result: ArticleTTSUtterances) {
-                if (!StringUtils.equals(mLoadingUrl, url) || !mIsReady) {
-                    return  // Changed since this request was made, ignore.
+                val sample = result.utterances.take(4).joinToString(" ") { it.text }
+                val detected = OnDeviceLanguageHelper.detectLanguage(App.getApp(), sample)
+                if (detected != null) {
+                    val matchingVoice = mVoices.firstOrNull {
+                        it.locale.language.equals(detected.language, ignoreCase = true) && !it.isNetworkConnectionRequired
+                    } ?: mVoices.firstOrNull {
+                        it.locale.language.equals(detected.language, ignoreCase = true)
+                    }
+                    if (matchingVoice != null) {
+                        setVoice(matchingVoice)
+                    }
+                }
+                if (!StringUtils.equals(mLoadingUrl, url)) {
+                    return
                 }
                 mLoadingUrl = null
                 mUtterances = result
-                if (mIsPendingPlayback) {
-                    play()
+                mMainHandler.post {
+                    result.utterances.firstOrNull()?.let { mStartedUtterances.onNext(it) }
+                    if (mIsReady && mIsPendingPlayback) {
+                        play()
+                    }
+                    loaded.onArticleLoaded()
                 }
-                loaded.onArticleLoaded()
             }
 
             override fun onArticleUtterancesParserError(url: String, error: ListenError) {
@@ -277,7 +301,7 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
         mIsReset = true
         pause()
         mUtterances = null
-        mCurrentPosition = 0
+        mCurrentPosition = (mUtterances?.utterances?.size?.minus(1) ?: 0).coerceAtLeast(0)
         synchronized(mQueueLock) { mQueued = EMPTY_QUEUE }
         mIsPendingPlayback = false
         mProgress = 0f
@@ -316,6 +340,11 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
      * @param position The listen index of where to play from
      */
     private fun play(position: Int) {
+        if (!mIsReady) {
+            mCurrentPosition = position
+            mIsPendingPlayback = true
+            if (mUtterances != null) return
+        }
         if (mUtterances == null) {
             // Not loaded
             if (mLoadingUrl != null) {
@@ -329,7 +358,7 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
             mIsPendingPlayback = false
             synchronized(mQueueLock) {
                 mQueued = EMPTY_QUEUE
-                mTts?.speak("", TextToSpeech.QUEUE_FLUSH, null)
+                mTts?.stop()
             }
             val utterances = mUtterances!!.utterances
             val size = utterances.size
@@ -352,6 +381,10 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
      * only speak for a short period of time afterwards.
      */
     private fun queueNextUtterances() {
+        if (!mIsReady) {
+            mIsPendingPlayback = true
+            return
+        }
         synchronized(mQueueLock) {
             val utterances: List<Utterance> = mUtterances?.utterances ?: emptyList()
             val start = max(
@@ -367,21 +400,13 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
                 for (i in start..end) {
                     val utterance = utterances[i]
                     if (utterance.isHeader) {
-                        mTts?.playSilence(
-                            SILENCE_PRE_HEADER.toLong(),
-                            TextToSpeech.QUEUE_ADD,
-                            null
-                        )
+                        mTts?.playSilentUtterance(SILENCE_PRE_HEADER.toLong(), TextToSpeech.QUEUE_ADD, null)
                     }
-                    mTts?.speak(utterance.text, TextToSpeech.QUEUE_ADD, utterance.params)
-                    mTts?.playSilence(
-                        if (utterance.isHeader) SILENCE_POST_HEADER else SILENCE_POST_NODE,
-                        TextToSpeech.QUEUE_ADD,
-                        null
-                    )
+                    mTts?.speak(utterance.text, TextToSpeech.QUEUE_ADD, null, utterance.position.toString())
+                    mTts?.playSilentUtterance((if (utterance.isHeader) SILENCE_POST_HEADER else SILENCE_POST_NODE).toLong(), TextToSpeech.QUEUE_ADD, null)
                     if (i == utterances.size - 1) {
                         // Last utterance.
-                        mTts?.playSilence(SILENCE_END.toLong(), TextToSpeech.QUEUE_ADD, null)
+                        mTts?.playSilentUtterance(SILENCE_END.toLong(), TextToSpeech.QUEUE_ADD, null)
                     }
                 }
                 mQueued = end
@@ -395,22 +420,39 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
     }
 
     override fun pause() {
-        if (isNotReady) {
-            return  // Ignore
+        mIsPendingPlayback = false
+        synchronized(mQueueLock) {
+            mQueued = EMPTY_QUEUE
+            mTts?.stop()
         }
         if (!mIsTemporarilyPausing) {
             saveProgress()
         }
-        mTts?.stop()
         setIsPlaying(false)
     }
 
     override fun seekTo(position: Duration) {
-        // We don't know how to skip an exact time with TTS, so let's just skip one utterance forwards or backwards.
-        if (position.compareTo(elapsed) > 0) {
-            seek(1)
+        val u = mUtterances ?: return
+        val size = u.utterances.size
+        if (size == 0) return
+        val totalMs = max(1L, duration.toMillis())
+        val diffMs = position.toMillis() - elapsed.toMillis()
+        val targetPos = when {
+            position.toMillis() < 0L -> (mCurrentPosition - 1).coerceIn(0, size - 1)
+            position.toMillis() >= Long.MAX_VALUE / 4 -> (mCurrentPosition + 1).coerceIn(0, size - 1)
+            kotlin.math.abs(diffMs) in 14000L..16000L -> (mCurrentPosition + if (diffMs > 0) 1 else -1).coerceIn(0, size - 1)
+            else -> ((position.toMillis().coerceIn(0L, totalMs) * size) / totalMs).toInt().coerceIn(0, size - 1)
+        }
+        mSubUtteranceElapsedMs = 0L
+        if (mIsPlaying) {
+            mIsTemporarilyPausing = true
+            pause()
+            play(targetPos)
+            mIsTemporarilyPausing = false
         } else {
-            seek(-1)
+            mCurrentPosition = targetPos
+            updateProgress()
+            u.utterances.getOrNull(targetPos)?.let { mStartedUtterances.onNext(it) }
         }
     }
 
@@ -420,22 +462,21 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
      * @param increment negative values will go backwards, positive forwards by one utterance from the current position
      */
     private fun seek(increment: Int) {
-        // We don't know how to skip an exact time with TTS, so let's just skip one utterance forwards or backwards.
-        var increment = increment
-        increment = if (increment > 0) 1 else -1
-        val newPosition = mCurrentPosition + increment
-        if (!isLoaded || newPosition < 0 || newPosition >= (mUtterances?.utterances?.size ?: 0)) {
-            // Invalid TODO handle
+        if (!isLoaded) return
+        val size = mUtterances?.utterances?.size ?: 0
+        if (size == 0) return
+        val step = if (increment > 0) 1 else -1
+        val newPosition = (mCurrentPosition + step).coerceIn(0, size - 1)
+        if (mIsPlaying) {
+            mIsTemporarilyPausing = true
+            pause()
+            play(newPosition)
+            mIsTemporarilyPausing = false
+            updateProgress()
         } else {
-            if (mIsPlaying) {
-                mIsTemporarilyPausing = true
-                pause()
-                play(newPosition)
-                mIsTemporarilyPausing = false
-            } else {
-                mCurrentPosition = newPosition
-                updateProgress()
-            }
+            mCurrentPosition = newPosition
+            updateProgress()
+            mUtterances?.get(newPosition)?.let { mStartedUtterances.onNext(it) }
         }
     }
 
@@ -451,23 +492,25 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
     }
 
     override fun getDuration(): Duration {
-        // TTSPlayer doesn't know the actual time it takes to read an item.
-        // We'll just fake with utterance lengths. The UI should degrade to show approximate progress not exact times.
-        return if (mUtterances != null) {
-            Duration.ofSeconds(mUtterances!!.length.toLong())
-        } else Duration.ZERO
+        val u = mUtterances ?: return Duration.ZERO
+        val rate = if (mSpeechRate > 0f) mSpeechRate else 1f
+        val known = ArticleDurationEstimator.getKnownDuration(mCurrentTrack?.openUrl, mCurrentTrack?.displayTitle, rate)
+        if (known > 0L) return Duration.ofSeconds(known)
+        val fullText = u.utterances.joinToString(" ") { it.text }
+        val seconds = ArticleDurationEstimator.estimateSecondsFromText(fullText, rate)
+        return if (seconds > 0L) Duration.ofSeconds(seconds) else Duration.ZERO
     }
 
     override fun getElapsed(): Duration {
-        // TTSPlayer doesn't know the actual time it takes to read utterances.
-        // We'll just fake with utterance lengths. The UI should degrade to show approximate progress not exact times.
-        return if (mCurrentPosition <= 0 || mUtterances == null) {
-            Duration.ZERO
-        } else if (mCurrentPosition >= mUtterances!!.utterances.size) {
-            Duration.ofSeconds(mUtterances!!.length.toLong())
-        } else {
-            Duration.ofSeconds(mUtterances!![mCurrentPosition - 1].endPosition.toLong())
-        }
+        val u = mUtterances ?: return Duration.ZERO
+        val totalSecs = duration.seconds
+        if (totalSecs <= 0L || u.utterances.isEmpty()) return Duration.ZERO
+        val pos = mCurrentPosition.coerceIn(0, u.utterances.size - 1)
+        val charOffset = if (pos == 0) 0L else u.utterances[pos - 1].endPosition.toLong()
+        val totalChars = max(1L, u.length.toLong())
+        val baseMs = (totalSecs * 1000L * charOffset) / totalChars
+        val liveMs = (baseMs + mSubUtteranceElapsedMs).coerceAtMost(totalSecs * 1000L)
+        return Duration.ofMillis(liveMs)
     }
 
     /**
@@ -482,6 +525,9 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
         pause()
         VoiceCompat.setVoice(mTts, voice)
         mCurrentVoice = voice
+        commitPrefs()
+        val u = mUtterances?.utterances?.getOrNull(mCurrentPosition) ?: mUtterances?.utterances?.firstOrNull()
+        if (u != null) mStartedUtterances.onNext(u)
         setPitch(1f) // Reset pitch to restore the default sound for this voice. Leave speed as is because that is more of a user preference that "sound"
         if (wasPlaying) {
             play()
@@ -505,14 +551,17 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
      */
     override fun setSpeed(speechRate: Float) {
         val wasPlaying = isPlaying
-        mIsTemporarilyPausing = true
-        pause()
-        mSpeechRate = speechRate
-        mTts?.setSpeechRate(speechRate)
+        mSpeechRate = speechRate.coerceIn(0.5f, 4.0f)
+        mTts?.setSpeechRate(mSpeechRate)
         if (wasPlaying) {
-            play()
+            mIsTemporarilyPausing = true
+            synchronized(mQueueLock) {
+                mQueued = EMPTY_QUEUE
+                mTts?.stop()
+            }
+            play(mCurrentPosition)
+            mIsTemporarilyPausing = false
         }
-        mIsTemporarilyPausing = false
     }
 
     /**
@@ -541,6 +590,15 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
         val changed = mIsPlaying != isPlaying
         if (changed) {
             mIsPlaying = isPlaying
+            mMainHandler.removeCallbacks(mLiveTicker)
+            if (isPlaying) {
+                mMainHandler.postDelayed(mLiveTicker, 1000L)
+            }
+            updateProgress()
+            val u = mUtterances?.utterances?.getOrNull(mCurrentPosition) ?: mUtterances?.utterances?.firstOrNull()
+            if (u != null) {
+                mStartedUtterances.onNext(u)
+            }
         }
         if (changed && !mIsTemporarilyPausing) {
             if (isPlaying) {
@@ -553,6 +611,7 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
     }
 
     private fun onUtteranceStarted(utterance: Utterance) {
+        mSubUtteranceElapsedMs = 0L
         setIsPlaying(true)
         mStartedUtterances.onNext(utterance)
     }
@@ -563,7 +622,9 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
      * @param utteranceId is the [Utterance.position] of the [Utterance] that just completed.
      */
     private fun onUtteranceCompleted(utteranceId: String) {
-        mCurrentPosition = utteranceId.toInt()
+        val donePos = utteranceId.toIntOrNull() ?: return
+        if (!mIsPlaying || donePos != mCurrentPosition) return
+        mCurrentPosition = donePos
 
         // Update progress and post so it runs on the main thread
         if (mProgressUpdater == null) {
@@ -724,6 +785,10 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
     }
 
     companion object {
+        @Volatile private var activeInstance: TTSPlayer? = null
+        fun isCurrentlySpeaking(): Boolean = activeInstance?.mIsPlaying == true
+        fun liveElapsedSeconds(): Long = activeInstance?.elapsed?.seconds ?: 0L
+        fun liveDurationSeconds(): Long = activeInstance?.duration?.seconds ?: 0L
         val DEBUG = BuildConfig.DEBUG && false
         const val TAG = "TTSPlayer"
 

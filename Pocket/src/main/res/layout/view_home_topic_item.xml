@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="11dp"
         android:textFontWeight="500"
-        android:fontFamily="@font/graphik"
+        android:fontFamily="sans-serif"
         android:textColor="@color/pkt_themed_grey_1"
         android:textSize="17sp"
         app:layout_constraintTop_toTopOf="parent"

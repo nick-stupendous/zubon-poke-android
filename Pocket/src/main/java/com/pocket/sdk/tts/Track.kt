@@ -58,7 +58,7 @@ data class Track(
 fun Item.toTrack(): Track = Track(
     syncItem = this,
     itemId = item_id,
-    idUrl = id_url?.url!!,
+    idUrl = id_url?.url ?: given_url?.url ?: "",
     displayThumbnailUrl = display_thumbnail?.url ?: "",
     displayTitle = display_title ?: "",
     displayUrl = display_url?.url ?: "",
@@ -68,6 +68,6 @@ fun Item.toTrack(): Track = Track(
     positions = positions?.toList()?.map { it.toDomainPosition() } ?: emptyList(),
     itemType = itemType(),
     listenDurationEstimate = listen_duration_estimate,
-    openUrl = open_url!!.url,
+    openUrl = open_url?.url ?: given_url?.url ?: "",
     wordCount = word_count ?: 0,
 )

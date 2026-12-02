@@ -26,7 +26,7 @@ class EmptyListView(
                 .build()
                 .launchUrl(
                     context,
-                    "https://help.getpocket.com/article/885-saving-to-pocket-on-android".toUri()
+                    "about:blank".toUri()
                 )
         }
         binding.tagged.button.setOnClickListener {
@@ -34,7 +34,7 @@ class EmptyListView(
                 .build()
                 .launchUrl(
                     context,
-                    "https://help.getpocket.com/article/926-tagging-in-pocket-for-android".toUri()
+                    "about:blank".toUri()
                 )
         }
         binding.specificTag.button.setOnClickListener {
@@ -42,7 +42,7 @@ class EmptyListView(
                 .build()
                 .launchUrl(
                     context,
-                    "https://help.getpocket.com/article/926-tagging-in-pocket-for-android".toUri()
+                    "about:blank".toUri()
                 )
         }
         binding.archive.button.setOnClickListener {
@@ -50,7 +50,7 @@ class EmptyListView(
                 .build()
                 .launchUrl(
                     context,
-                    "https://help.getpocket.com/article/1150-what-is-the-archive".toUri()
+                    "about:blank".toUri()
                 )
         }
     }

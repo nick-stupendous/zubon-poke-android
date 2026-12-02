@@ -1,5 +1,7 @@
 package com.pocket.app.reader.internal.originalweb.overlay.bottomsheet
 
+import com.pocket.sdk.tts.toTrack
+
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -124,9 +126,9 @@ class OriginalWebBottomSheetViewModel @Inject constructor(
             val item = try {
                 getTrack(url)
             } catch (e: Exception) {
-                null
+                com.pocket.sdk.api.thing.ItemUtil.create(url, com.pocket.app.App.getApp().pocket().spec()).toTrack()
             }
-            item?.let { _events.tryEmit(OriginalWebBottomSheet.Event.OpenListen(it)) }
+            _events.tryEmit(OriginalWebBottomSheet.Event.OpenListen(item))
         }
     }
 

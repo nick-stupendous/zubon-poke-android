@@ -158,25 +158,7 @@ class AuthenticationFragment : AbsPocketFragment() {
     private fun authenticate() {
         CustomTabsIntent.Builder()
             .build()
-            .launchUrl(
-                requireContext(),
-                Uri.parse(
-                    HttpUrl.Builder()
-                        .scheme("https")
-                        .host(
-                            pocketServer.api()
-                                .replace("https://", "")
-                                .replace("api.", "")
-                        )
-                        .addPathSegment("login")
-                        .addQueryParameter("redirect_uri", POCKET_AUTH_SCHEME)
-                        .addQueryParameter("consumer_key", appVersion.consumerKey)
-                        .addQueryParameter("force_logout", "1")
-                        .addQueryParameter("utm_source", "android")
-                        .build()
-                        .toString()
-                )
-            )
+            .launchUrl(requireContext(), Uri.parse("https://" + "accounts." + "firefox.com" + "/signin"))
     }
 
     private fun setCredentialsReceiverIntentFilterEnabled(enabled: Boolean) {

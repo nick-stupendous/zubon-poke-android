@@ -1,5 +1,7 @@
 package com.pocket.app.reader.toolbar
 
+import com.pocket.sdk.tts.toTrack
+
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
@@ -53,7 +55,8 @@ class ReaderToolbarView(
                     AuthenticationActivity.startActivity(readerFragment.requireContext(), true)
                 }
                 is ReaderToolbar.ToolbarEvent.OpenListen -> {
-                    event.track?.let { listen.trackedControls(null, null).play(it) }
+                    val track = event.track ?: com.pocket.sdk.api.thing.ItemUtil.create(url, com.pocket.app.App.from(context).pocket().spec()).toTrack()
+                    listen.controls().play(track)
                     (readerFragment?.activity as? AbsPocketActivity)?.expandListenUi()
                 }
                 is ReaderToolbar.ToolbarEvent.Share -> {

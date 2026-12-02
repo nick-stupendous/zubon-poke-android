@@ -159,11 +159,6 @@ public class App extends Application implements Contextual, PocketApp {
 
 		Forgetter.INSTANCE.forget(pocket, preferences);
 
-		// Pirate Check
-		if (!mode().isDevBuild() &&
-				(0 != (getApplicationInfo().flags &= ApplicationInfo.FLAG_DEBUGGABLE))) {
-			android.os.Process.killProcess(android.os.Process.myPid());
-		}
 
 		if (mode().isDevBuild() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
 			StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
@@ -173,10 +168,6 @@ public class App extends Application implements Contextual, PocketApp {
 			);
 		}
 		
-		// Pirate Check
-		if (!getPackageName().startsWith("com.ideashower.readitlater") && !getPackageName().startsWith("com.pocket")) {
-			android.os.Process.killProcess(android.os.Process.myPid());
-		}
 
 		// PktSnackbar errors submit support info emails on long press
 		PktSnackbar.init((context, message, t) ->
@@ -310,14 +301,6 @@ public class App extends Application implements Contextual, PocketApp {
 	 * A priacy check to see if the app is Debuggable when it shouldn't be. If so it kills the app.
 	 */
 	public static void checkIfDebuggable() {
-		if (getApp().mode().isDevBuild()) return;
-		
-		if(0 != ( sContext.getApplicationInfo().flags &= ApplicationInfo.FLAG_DEBUGGABLE )){
-			if(sActivityContext != null)
-				sActivityContext.finishAllActivities(true);
-			else
-				android.os.Process.killProcess(android.os.Process.myPid());
-		}
 	}
 	
 	/**

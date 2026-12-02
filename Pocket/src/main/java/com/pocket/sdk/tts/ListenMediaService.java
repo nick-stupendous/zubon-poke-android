@@ -63,6 +63,33 @@ public class ListenMediaService extends MediaBrowserServiceCompat {
 	private String thumbnail;
 
 	@Override
+	public int onStartCommand(android.content.Intent intent, int flags, int startId) {
+		if (intent != null && intent.getAction() != null) {
+			App app = App.from(this);
+			Controls controls = app.listen().controls();
+			switch (intent.getAction()) {
+				case "ZUBON_PLAY_PAUSE":
+					session.setActive(true);
+					controls.playToggle();
+					publishState(app.listen().state());
+					break;
+				case "ZUBON_PREV":
+					controls.seekTo(Duration.ofMillis(-15000L));
+					publishState(app.listen().state());
+					break;
+				case "ZUBON_NEXT":
+					controls.seekTo(Duration.ofMillis(Long.MAX_VALUE / 2));
+					publishState(app.listen().state());
+					break;
+				case "ZUBON_STOP":
+					controls.off();
+					break;
+			}
+		}
+		return super.onStartCommand(intent, flags, startId);
+	}
+
+	@Override
 	public void onCreate() {
 		super.onCreate();
 		// WARNING: This is an exported service. Extras could come from outside apps and may not
@@ -85,37 +112,50 @@ public class ListenMediaService extends MediaBrowserServiceCompat {
 		session.setCallback(new MediaSessionCompat.Callback() {
 			@Override
 			public void onPlay() {
-				if (session.isActive()) controls.play();
+				session.setActive(true);
+				controls.play();
+				publishState(app.listen().state());
 			}
 
 			@Override
 			public void onPause() {
 				controls.pause();
+				publishState(app.listen().state());
 			}
 
 			@Override
 			public void onSkipToNext() {
-				controls.next();
+				controls.seekTo(Duration.ofMillis(Long.MAX_VALUE / 2));
 			}
 
 			@Override
 			public void onSkipToPrevious() {
-				controls.previous();
+				controls.seekTo(Duration.ofMillis(-15000L));
 			}
 
 			@Override
 			public void onFastForward() {
-				controls.seekTo(app.listen().state().elapsed.plus(SEEK_DURATION));
+				controls.seekTo(Duration.ofMillis(Long.MAX_VALUE / 2));
 			}
 
 			@Override
 			public void onRewind() {
-				controls.seekTo(app.listen().state().elapsed.minus(SEEK_DURATION));
+				controls.seekTo(Duration.ofMillis(-15000L));
+			}
+
+			@Override
+			public void onCustomAction(String action, Bundle extras) {
+				if ("ACTION_REWIND_15".equals(action)) {
+					onRewind();
+				} else if ("ACTION_FF_15".equals(action)) {
+					onFastForward();
+				}
 			}
 
 			@Override
 			public void onSeekTo(long pos) {
 				controls.seekTo(Duration.ofMillis(pos));
+				publishState(app.listen().state());
 			}
 
 			@Override
@@ -181,9 +221,17 @@ public class ListenMediaService extends MediaBrowserServiceCompat {
 		}
 		playstate.setActions(capabilities);
 
-		int compatState = toCompatPlaystate(state.playstate);
-		playstate.setState(compatState, state.elapsed.toMillis(), state.speed);
-		session.setPlaybackState(playstate.build());
+		int compatState = TTSPlayer.Companion.isCurrentlySpeaking()
+				? PlaybackStateCompat.STATE_PLAYING
+				: toCompatPlaystate(state.playstate);
+		long liveElMs = TTSPlayer.Companion.liveElapsedSeconds() * 1000L;
+		long posMs = liveElMs > 0 ? liveElMs : state.elapsed.toMillis();
+		PlaybackStateCompat.Builder pb = new PlaybackStateCompat.Builder()
+				.setActions(capabilities | PlaybackStateCompat.ACTION_SEEK_TO)
+				.setState(compatState, posMs, state.speed > 0f ? state.speed : 1f)
+				.addCustomAction("ACTION_REWIND_15", "Rewind 15s", com.pocket.ui.R.drawable.ic_pkt_15_back_line)
+				.addCustomAction("ACTION_FF_15", "Forward 15s", com.pocket.ui.R.drawable.ic_pkt_15_skip_line);
+		session.setPlaybackState(pb.build());
 
 		if (state.current != null && state.playstate != PlayState.STOPPED) {
 			final Track oldTrack = track;
@@ -200,9 +248,13 @@ public class ListenMediaService extends MediaBrowserServiceCompat {
 					.putString(MediaMetadataCompat.METADATA_KEY_TITLE, title)
 					.putString(MediaMetadataCompat.METADATA_KEY_MEDIA_URI, url);
 
-			if (showProgress) {
-				metadata.putLong(MediaMetadataCompat.METADATA_KEY_DURATION, duration);
+			long liveDurMs = TTSPlayer.Companion.liveDurationSeconds() * 1000L;
+			long finalDurMs = liveDurMs > 0 ? liveDurMs : duration;
+			if (finalDurMs <= 0 && track != null && track.wordCount > 0) {
+				finalDurMs = Math.max(60_000L, (track.wordCount * 60_000L) / 155L);
 			}
+			if (finalDurMs <= 0) finalDurMs = 14 * 60_000L;
+			metadata.putLong(MediaMetadataCompat.METADATA_KEY_DURATION, finalDurMs);
 
 			String oldThumbnail = thumbnail;
 			thumbnail = track.displayThumbnailUrl;
@@ -267,7 +319,7 @@ public class ListenMediaService extends MediaBrowserServiceCompat {
 
 			case STARTING:
 			case BUFFERING:
-				return PlaybackStateCompat.STATE_BUFFERING;
+				return PlaybackStateCompat.STATE_PLAYING;
 
 			case PLAYING:
 			case PAUSED_TRANSIENTLY:

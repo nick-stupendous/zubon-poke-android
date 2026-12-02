@@ -19,15 +19,27 @@ val versionPatch = 0
 val versionBuild = 0
 
 android {
+base { archivesName.set("Zubon-Poke") }
+
     namespace = "com.ideashower.readitlater"
+
+    signingConfigs {
+        create("release") {
+            storeFile = file("local-release.jks")
+            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "pocketlocal123"
+            keyAlias = System.getenv("KEY_ALIAS") ?: "localpocket"
+            keyPassword = System.getenv("KEY_PASSWORD") ?: "pocketlocal123"
+        }
+    }
+
     defaultConfig {
-        applicationId = "com.ideashower.readitlater.local"
+        applicationId = "com.zubonpoke.app"
 
         buildStringField("GIT_SHA", getGitSha())
-        buildStringField("API_KEY_PHONE", "local")
-        buildStringField("API_KEY_TABLET", "local")
-        buildStringField("API_KEY_AMAZON_PHONE", "local")
-        buildStringField("API_KEY_AMAZON_TABLET", "local")
+        buildStringField("API_KEY_PHONE", "10000-foss")
+        buildStringField("API_KEY_TABLET", "10000-foss")
+        buildStringField("API_KEY_AMAZON_PHONE", "10000-foss")
+        buildStringField("API_KEY_AMAZON_TABLET", "10000-foss")
         buildStringField("API_DEV_SUFFIX", "")
         buildStringField("UA_PM", "Free")
         buildStringField("AC_I", "")
@@ -49,17 +61,11 @@ android {
 
     flavorDimensions.add(FlavorDimensions.TARGET)
     productFlavors {
-        register(Flavors.DEVELOP) {
+        register("foss") {
             isDefault = true
             dimension = FlavorDimensions.TARGET
-            applicationIdSuffix = ".dev"
-            buildStringField("MARKET_KEY", "local")
-            buildBooleanField("I_B", true)
-        }
-
-        register(Flavors.PLAY) {
-            dimension = FlavorDimensions.TARGET
-            buildStringField("MARKET_KEY", "local")
+            buildStringField("MARKET_KEY", "fdroid")
+            buildBooleanField("I_B", false)
         }
     }
 
@@ -67,9 +73,18 @@ android {
         getByName(BuildTypes.DEBUG) {
             isMinifyEnabled = false
             isDebuggable = true
-            matchingFallbacks.add("release")
+            applicationIdSuffix = ".debug"
         }
 
+        // Locally signed release APK (for direct install on your phone)
+        getByName("release") {
+            isMinifyEnabled = true
+            isDebuggable = false
+            proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.txt")
+            signingConfig = signingConfigs.getByName("release")
+        }
+
+        // F-Droid standard unsigned release APK (F-Droid signs this with its own key)
         register(BuildTypes.UNSIGNED_RELEASE) {
             isMinifyEnabled = true
             isDebuggable = false
@@ -78,8 +93,6 @@ android {
             matchingFallbacks.add("release")
         }
     }
-
-    setupVariantFilters()
 
     packaging {
         resources {
@@ -109,24 +122,23 @@ android {
 licensee {
     allow("Apache-2.0")
     allow("MIT")
-    allowUrl("https://jsoup.org/license") { because("self-hosted MIT") }
+    allowUrl("https://jsoup.org") { because("self-hosted MIT") }
     allow("BSD-2-Clause")
-    allowUrl("http://opensource.org/licenses/BSD-2-Clause")
-    allowUrl("https://github.com/facebook/shimmer-android/blob/master/LICENSE") { because("self-hosted BSD") }
-    allowUrl("https://raw.githubusercontent.com/ThreeTen/threetenbp/master/LICENSE.txt") { because("self-hosted BSD") }
+    allowUrl("http://opensource.org")
+    allowUrl("https://github.com") { because("self-hosted BSD") }
+    allowUrl("https://githubusercontent.com") { because("self-hosted BSD") }
     allow("MPL-1.1")
     allow("CC0-1.0")
-    allowUrl("https://developer.android.com/studio/terms.html") { because("Android SDK") }
+    allowUrl("https://android.com") { because("Android SDK") }
 }
 
 dependencies {
-    // Active local modules (replaces projects.syncPocketAndroid & projects.analytics)
+    implementation(projects.syncPocketAndroid)
+    implementation(projects.analytics)
     implementation(projects.pocketUi)
-    implementation(projects.utils)
-    implementation(projects.utilsAndroid)
 
     // Local Database (Room + FTS4)
-    val roomVersion = "2.6.1"
+    val roomVersion = "2.7.1"
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
     kapt("androidx.room:room-compiler:$roomVersion")
@@ -147,6 +159,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.fragment)
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation(libs.androidx.fragment.compose)
     implementation(libs.androidx.navigation.fragment)
     implementation(libs.androidx.paging)
@@ -178,8 +191,6 @@ dependencies {
     implementation(Deps.Google.JUniversalCharDet.juniversalchardet)
     implementation(Deps.JakeWharton.ThreeTenAbp.threeTen)
     implementation(libs.aboutlibraries)
-
-    debugImplementation(libs.leakcanary)
 
     testImplementation(Deps.Mockito.core)
     testImplementation(Deps.AssertJ.core)

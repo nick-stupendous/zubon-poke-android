@@ -48,7 +48,7 @@ class AuthenticationViewModel @AssistedInject constructor(
     private var networkStatusListener: NetworkStatus.Listener? = null
 
     suspend fun onEventCollectionStarted(flowCollector: FlowCollector<Authentication.Event>) {
-        if (skipOnboarding) {
+        if (false && skipOnboarding) {
             if (!initialEventCollectionStarted) {
                 // This is first time this screen starts.
                 // Skip past onboarding straight to authentication.

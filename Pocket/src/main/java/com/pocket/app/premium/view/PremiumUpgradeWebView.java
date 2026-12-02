@@ -19,7 +19,7 @@ import com.pocket.util.android.webkit.BaseWebView;
  */
 public class PremiumUpgradeWebView extends BaseWebView {
 	
-	private static final String URL = "https://getpocket.com/android/purchase";
+	private static final String URL = "about:blank";
 	
 	private WebViewPurchaseCallbacks purchaseListener;
 	private boolean isInflated;

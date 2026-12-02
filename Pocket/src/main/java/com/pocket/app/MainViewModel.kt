@@ -30,7 +30,7 @@ class MainViewModel @Inject constructor(
     private val tracker: Tracker,
 ): ViewModel(), MainActivityInteractions {
 
-    private val lastTabOpenedPreference = preferences.forUser(LAST_TAB_OPENED, HOME)
+    private val lastTabOpenedPreference = preferences.forUser(LAST_TAB_OPENED, SAVES)
     // Fixes two edge cases
     // 1. Skip updating the lastTabOpenedPreference for the initial destination navigation
     // 2. Only navigate to the last opened tab one time

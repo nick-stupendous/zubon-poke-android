@@ -1,25 +1,14 @@
 package com.pocket.sdk.premium.billing.google
 
-import com.android.billingclient.api.Purchase
 import java.util.ArrayList
 
-/**
- * The monthly and yearly products available and their purchased states.
- * Obtain an instance with [.create]
- */
 class Products {
     private val monthlySkus = ArrayList<GooglePlayProduct>()
     private val yearlySkus = ArrayList<GooglePlayProduct>()
 
-    /**
-     * @return The monthly product to show to the user for purchase.
-     */
     var monthly: GooglePlayProduct? = null
         private set
 
-    /**
-     * @return The yearly product to show to the user for purchase.
-     */
     var yearly: GooglePlayProduct? = null
         private set
 
@@ -42,35 +31,9 @@ class Products {
     private val isValid: Boolean
         get() = monthly != null || yearly != null
 
-    /**
-     * Adds purchased data to the products.
-     */
-    fun attachPurchases(purchases: List<Purchase>) {
-        val all: MutableList<GooglePlayProduct> = ArrayList()
-        all.addAll(monthlySkus)
-        all.addAll(yearlySkus)
-        for (purchase in purchases) {
-            val sku: String? = purchase.skus.firstOrNull()
-            if (sku.isNullOrBlank()) {
-                continue  // invalid
-            }
-            for (product in all) {
-                if (product.sku == sku) {
-                    product.setPurchased(purchase.originalJson)
-                }
-            }
-        }
-    }
+    fun attachPurchases(purchases: List<Any>) {}
 
     companion object {
-        /**
-         * Combines what the app knows to be the latest skus, with what are available from Google Play's API
-         * and creates a [Products] instance.
-         *
-         *
-         * @param skus The [ProductList] that defines what the app wants to present to the user as options.
-         * @param available Our google play products that are currently available from google's api and their data.
-         */
         fun create(skus: ProductList, available: List<GooglePlayProduct>): Products? {
             val products = Products()
             for (product in available) {
@@ -87,11 +50,7 @@ class Products {
                     }
                 }
             }
-            return if (products.isValid) {
-                products
-            } else {
-                null
-            }
+            return if (products.isValid) products else null
         }
     }
 }

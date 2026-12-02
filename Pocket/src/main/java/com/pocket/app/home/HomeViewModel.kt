@@ -129,67 +129,7 @@ class HomeViewModel @Inject constructor(
 
     /** Refreshes all data for home. */
     private fun refreshData() {
-        viewModelScope.launch { supervisorScope {
-            // use a mutex to make sure network calls don't happen multiple times simultaneously
-            // required because both onInitialized and onUserReturned attempt to refresh data
-            // and both will be called at about the same time at the beginning of an app session.
-            // Also, a user could pull to refresh while the onInitialized call is happening.
-            refreshDataMutex.lock()
-
-            _uiState.edit {
-                copy(
-                    screenState = if (dataIsStale()) {
-                        ScreenState.Loading
-                    } else {
-                        ScreenState.Slates
-                    }
-                )
-            }
-
-            try {
-                val slates = async {
-                    homeRepository.refreshLineup(localeString)
-                }
-                val topics = async {
-                    topicsRepository.refreshTopics()
-                }
-                awaitAll(slates, topics)
-
-                _uiState.edit {
-                    copy(
-                        screenState = ScreenState.Slates,
-                        isRefreshing = false,
-                        errorSnackBarRefreshing = false,
-                        errorSnackBarVisible = false,
-                    )
-                }
-                lastRefresh = clock.millis()
-            } catch (exception: Exception) {
-                // if any async {} jobs fail, they are all cancelled and the catch block in invoked
-                val hasCachedData = try {
-                    val hasCachedTopics = async { topicsRepository.hasCachedTopics() }
-                    val hasCachedSlates = async { homeRepository.hasCachedLineup(localeString) }
-                    hasCachedTopics.await() && hasCachedSlates.await()
-                } catch (cacheError: Exception) {
-                    false
-                }
-
-                _uiState.edit {
-                    copy(
-                        isRefreshing = false,
-                        errorSnackBarRefreshing = false,
-                        errorSnackBarVisible = true,
-                        screenState = if (hasCachedData) {
-                            ScreenState.Slates
-                        } else {
-                            ScreenState.Loading
-                        }
-                    )
-                }
-            }
-        }}.invokeOnCompletion {
-            refreshDataMutex.unlock()
-        }
+        _uiState.update { it.copy(isRefreshing = false) }
     }
 
     private fun updateSlates(
@@ -353,7 +293,7 @@ class HomeViewModel @Inject constructor(
     }
 
     data class UiState(
-        val screenState: ScreenState = ScreenState.Loading,
+        val screenState: ScreenState = ScreenState.Slates,
         val isRefreshing: Boolean = false,
         val errorSnackBarRefreshing: Boolean = false,
         val errorSnackBarVisible: Boolean = false,

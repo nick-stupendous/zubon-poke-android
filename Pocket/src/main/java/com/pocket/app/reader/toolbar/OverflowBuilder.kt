@@ -104,6 +104,16 @@ object OverflowBuilder {
             }
         )
 
+        menuItems.add(
+            MenuItem(
+                R.string.mu_download_offline,
+                com.pocket.ui.R.drawable.ic_pkt_save_line
+            ) {
+                val title = (anchorView.rootView.findViewById<android.widget.TextView>(R.id.listen_mini_title))?.text?.toString()
+                com.pocket.app.reader.ArticleDownloader.downloadArticleToDownloads(anchorView.context, title)
+            }
+        )
+
         if (overflowUiState.reportArticleVisible) menuItems.add(
             MenuItem(
                 R.string.mu_report_article_view,

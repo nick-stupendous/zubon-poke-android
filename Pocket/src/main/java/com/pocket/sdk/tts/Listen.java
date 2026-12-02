@@ -107,7 +107,7 @@ public class Listen implements AppLifecycle {
 	private Playlist playlist = new NotLoaded();
 	private ListenPlayer.OnLoaded onLoaded = new PauseWhenLoaded();
 	private boolean pausedTransiently;
-	private boolean streamingEngineEnabled = true;
+	private boolean streamingEngineEnabled = false;
 
 	@Inject
 	public Listen(AppThreads threads,
@@ -238,8 +238,8 @@ public class Listen implements AppLifecycle {
 		return subject;
 	}
 	
-	public boolean isStreamingEngineEnabled() {
-		return streamingEngineEnabled;
+		public boolean isStreamingEngineEnabled() {
+		return false;
 	}
 
 	@Override
@@ -264,10 +264,8 @@ public class Listen implements AppLifecycle {
 		};
 	}
 	
-	public boolean isListenable(Track track) {
-		return track != null && Safe.value(track.isArticle())
-				&& Safe.value(track.wordCount) >= minWordCount.get()
-				&& Safe.value(track.wordCount) <= maxWordCount.get();
+			public boolean isListenable(Track track) {
+		return track != null;
 	}
 	
 	private class ListenControls implements Controls {
@@ -280,7 +278,7 @@ public class Listen implements AppLifecycle {
 		public void playToggle() {
 			transact(() -> {
 				resetErrors();
-				if (isActive() && resumesWhenLoaded()) {
+				if (isActive() && player.isPlaying()) {
 					pause();
 				} else {
 					play();
@@ -432,20 +430,9 @@ public class Listen implements AppLifecycle {
 		private void load(Track track) {
 			initPlaylist();
 			pausedTransiently = false;
-
-			flags.get(POLLY_REMOVAL_FLAG, null).onSuccess(assignment -> {
-				if (assignment == null) {
-					streamingEngineEnabled = true;
-				} else if (!assignment.assigned) {
-					streamingEngineEnabled = true;
-				} else if ("control".equals(assignment.variant)) {
-					streamingEngineEnabled = true;
-				} else {
-					streamingEngineEnabled = false;
-				}
-				updateEngine();
-				loadWhenSetup(track);
-			});
+			streamingEngineEnabled = false;
+			updateEngine();
+			loadWhenSetup(track);
 		}
 
 		private void loadWhenSetup(Track track) {
@@ -461,7 +448,7 @@ public class Listen implements AppLifecycle {
 					int index = playlist.indexOf(track);
 					if (index >= 0) {
 						// Remove tracks from the top so that the target is top of the playlist.
-						while (!playlist.get(0).equals(track)) {
+						while (playlist.size() > 0 && playlist.get(0) != null && !playlist.get(0).equals(track)) {
 							playlist.remove(playlist.get(0));
 						}
 					} else {
@@ -489,7 +476,7 @@ public class Listen implements AppLifecycle {
 		}
 		
 		private void initPlaylist() {
-			if (playlist.size() == 0) {
+			if (playlist.size() == 0 && state.current == null && playlist.isLoaded()) {
 				playlist = new UnreadArticlesList(pocket,
 						threads,
 						minWordCount.get(),
@@ -518,7 +505,8 @@ public class Listen implements AppLifecycle {
 		/**
 		 * Moves the current focus to this element and loads it as needed, firing the loaded callback when ready.
 		 */
-		private void setTrack(@NonNull Track track) {
+		private void setTrack(Track track) {
+			if (track == null) { onEmptyPlaylist(); return; }
 			if (!track.equals(state.current) || !player.isLoaded()) { // TODO equality
 				setState(state.rebuild()
 						.current(track)
@@ -526,7 +514,7 @@ public class Listen implements AppLifecycle {
 				
 				// Intentionally not passing onLoaded directly nor using a method reference in case onLoaded changes
 				// between when .load() is called and when the callback actually fires.
-				player.load(track, () -> onLoaded.onArticleLoaded());
+				player.load(track, () -> transact(() -> onLoaded.onArticleLoaded()));
 				
 			} else if (onLoaded != null) {
 				onLoaded.onArticleLoaded();
@@ -543,7 +531,8 @@ public class Listen implements AppLifecycle {
 			
 			resetErrors();
 			
-			if (android.requestAudioFocus()) {
+			android.requestAudioFocus();
+			if (true) {
 				if (nodeIndex == START_FROM_SAVED_POSITION) {
 					nodeIndex = Safe.getInt(() -> state.current.getArticlePosition().getNodeIndex());
 				}
@@ -565,10 +554,22 @@ public class Listen implements AppLifecycle {
 		}
 		
 		private void onEmptyPlaylist() {
+			try {
+				java.util.List<com.pocket.local.db.ArticleEntity> all = com.pocket.local.db.AppDatabase.getInstance(context).articleDao().getAllSync();
+				if (!all.isEmpty()) {
+					com.pocket.local.db.ArticleEntity target = all.get(0);
+					for (com.pocket.local.db.ArticleEntity a : all) {
+						if (!a.isArchived()) { target = a; break; }
+					}
+					Track fallback = TrackKt.toTrack(com.pocket.sdk.api.thing.ItemUtil.create(target.getUrl(), pocket.spec()));
+					playlist.insert(0, fallback);
+					setTrack(fallback);
+					return;
+				}
+			} catch (Throwable ignored) {}
 			playlist.clear(); // Clear so it can be reloaded on next attempt
 			pause();
 			setState(state.rebuild().error(ListenError.EMPTY_LIST).build());
-			// calculatePlayState will notice the error state.
 		}
 	}
 	
@@ -796,7 +797,7 @@ public class Listen implements AppLifecycle {
 				.list(playlist.get())
 				.index(playlist.contains(state.current) ? playlist.indexOf(state.current) : 0);
 			
-			if (playlist.size() == 0) {
+			if (playlist.size() == 0 && state.current == null && playlist.isLoaded()) {
 				return builder
 						.duration(Duration.ZERO)
 						.elapsed(Duration.ZERO)

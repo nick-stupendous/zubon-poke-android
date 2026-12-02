@@ -195,7 +195,7 @@ class MyListViewModel @Inject constructor(
                     }
                 ),
                 emptyViewState = when {
-                    !pocketCache.isLoggedIn -> EmptyViewState.SignedOut
+                    false -> EmptyViewState.SignedOut
                     state.tag != null -> EmptyViewState.SpecificTag
                     state.listStatus == ListStatus.ARCHIVE -> EmptyViewState.Archive
                     state.filters.contains(ItemFilterKey.TAG) -> EmptyViewState.Tagged
@@ -348,7 +348,7 @@ class MyListViewModel @Inject constructor(
             filterCarouselState = it.filterCarouselState.copy(
                 selected = FilterCarouselState.Type.Saves,
             ),
-            editChipState = uiState.value.editChipState.copy(enabled = !isEmpty),
+            editChipState = uiState.value.editChipState.copy(enabled = true),
         ) }
     }
 
@@ -591,10 +591,9 @@ class MyListViewModel @Inject constructor(
     }
 
     override fun onListenClicked() {
-        if (exitEditMode()) return
-        tracker.track(SavesEvents.listenChipClicked(savesTab))
-        requireSignedIn {
-            _navigationEvents.tryEmit(MyListNavigationEvent.GoToListen)
+        val firstItem = listManager.list.value.filterIsInstance<Item>().firstOrNull()
+        if (firstItem != null) {
+            _navigationEvents.tryEmit(MyListNavigationEvent.GoToReader(firstItem, 0))
         }
     }
 
@@ -772,11 +771,7 @@ class MyListViewModel @Inject constructor(
     }
 
     private inline fun requireSignedIn(crossinline block: () -> Unit) {
-        if (pocketCache.isLoggedIn) {
-            block()
-        } else {
-            _navigationEvents.tryEmit(MyListNavigationEvent.GoToSignIn)
-        }
+        block()
     }
 }
 

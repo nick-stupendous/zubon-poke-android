@@ -40,7 +40,13 @@ class AddUrlBottomSheetViewModel
     var textFieldIsError by mutableStateOf(false)
 
     fun onSaveButtonClick() {
-        val url = UrlFinder.getFirstUrlOrNull(textFieldValue)
+        val trimmed = textFieldValue.trim()
+        val candidate = if (trimmed.isNotEmpty() && !trimmed.contains("://") && trimmed.contains(".")) {
+            "https://$trimmed"
+        } else {
+            trimmed
+        }
+        val url = UrlFinder.getFirstUrlOrNull(candidate)
         if (url != null) {
             viewModelScope.launch {
                 when (save(url)) {
@@ -48,9 +54,7 @@ class AddUrlBottomSheetViewModel
                         tracker.track(SavesEvents.addUrlBottomSheetSaveSucceeded())
                         _navigationEvents.emit(NavigationEvent.Close)
                     }
-                    Save.Result.NotLoggedIn -> {
-                        // We require logging in before we show this view.
-                    }
+                    Save.Result.NotLoggedIn -> {}
                 }
             }
         } else {

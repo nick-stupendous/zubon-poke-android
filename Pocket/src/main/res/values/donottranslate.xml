@@ -2,8 +2,8 @@
 <resources
     xmlns:tools="http://schemas.android.com/tools"
     >
-    <string name="nm_icon" translatable="false">Pocket</string>
-    <string name="nm_app" translatable="false">Pocket</string>
+    <string name="nm_icon" translatable="false">Zubon-Poke</string>
+    <string name="nm_app" translatable="false">Zubon-Poke</string>
     <string name="alpha_settings" translatable="false">Alpha Settings</string>
 
     <!-- Premium font list display names-->

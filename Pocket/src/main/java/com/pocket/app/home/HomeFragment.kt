@@ -42,6 +42,7 @@ import kotlin.math.max
 class HomeFragment : AbsPocketFragment() {
 
     @Inject lateinit var premium: Premium
+    @Inject lateinit var articleDao: com.pocket.local.db.ArticleDao
 
     private val viewModel: HomeViewModel by viewModels()
     private val recentSavesViewModel: RecentSavesViewModel by viewModels()
@@ -81,6 +82,7 @@ class HomeFragment : AbsPocketFragment() {
         viewModel.onInitialized()
         recentSavesViewModel.onInitialized()
     }
+
 
     override fun onResume() {
         super.onResume()
@@ -155,7 +157,7 @@ class HomeFragment : AbsPocketFragment() {
                 premium.showPremiumForUserState(requireActivity(), null)
             }
             is Home.Event.GoToSignIn -> {
-                AuthenticationActivity.startActivity(requireContext(), true)
+                findNavController().navigateSafely(HomeFragmentDirections.goToSaves())
             }
         }
     }

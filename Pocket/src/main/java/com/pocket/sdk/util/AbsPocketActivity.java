@@ -38,8 +38,6 @@ import androidx.fragment.app.FragmentManager.OnBackStackChangedListener;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.transition.TransitionManager;
 
-import com.google.android.play.core.review.ReviewManager;
-import com.google.android.play.core.review.ReviewManagerFactory;
 import com.ideashower.readitlater.BuildConfig;
 import com.ideashower.readitlater.R;
 import com.pocket.analytics.appevents.SavesEvents;
@@ -877,26 +875,8 @@ public abstract class AbsPocketActivity extends AppCompatActivity implements Ses
 	}
 	
 	private void checkIfEligibleForReviewPrompt() {
-		ReviewPrompt reviewPrompt = app().reviewPrompt();
-		if (reviewPrompt.shouldShow() && !mAskUrlOverlayVisible) {
-			if (app().build().isAmazonBuild()) {
-				showAmazonStoreReviewPrompt();
-			} else {
-				final ReviewManager manager = ReviewManagerFactory.create(this);
-				manager.requestReviewFlow().addOnCompleteListener(requestFlow -> {
-					if (requestFlow.isSuccessful()) {
-						manager.launchReviewFlow(this, requestFlow.getResult());
-						reviewPrompt.onShow(); // track review prompt show analytics
-						reviewPrompt.onReview();
-					} else {
-						reviewPrompt.onReviewPromptError();
-					}
-				});
-			}
-		}
-		reviewPrompt.onResumeAnotherScreen();
+		app().reviewPrompt().onResumeAnotherScreen();
 	}
-
 	private void showAmazonStoreReviewPrompt() {
 		ReviewPrompt reviewPrompt = app().reviewPrompt();
 		PktSnackbar review = PktSnackbar.make(this, PktSnackbar.Type.DEFAULT_DISMISSABLE, null, null, null);

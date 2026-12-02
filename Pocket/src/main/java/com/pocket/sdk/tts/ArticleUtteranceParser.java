@@ -87,26 +87,87 @@ public class ArticleUtteranceParser {
 		if (mStarted) {
 			throw new RuntimeException("already parsing / parsed");
 		}
-		
 		mStarted = true;
-		
-		Item item = ItemUtil.create(mUrl, mApp.pocket().spec());
-		mApp.offline().download(item, PositionType.ARTICLE, false, (i, view, status) -> mApp.threads().runOrPostOnUiThread(() -> {
-			if (status == OfflineStatus.OFFLINE) {
-				// Begin the parsing
-				mApp.threads().asyncThen(() -> parse(App.getApp().offline().articleViewLocation(item), mUrl),
-					(success, e) -> {
-						if (!success || mSpeech.isEmpty()) {
-							mListener.onArticleUtterancesParserError(mUrl, ListenError.ARTICLE_PARSING_FAILED);
-						} else {
-							mListener.onArticleUtterancesParsed(mUrl, new ArticleTTSUtterances(mSpeech, mUtterancesByNodeIndex, mTitle, mUrl, mAuthor, mTextLength));
-						}
-					});
-				
-			} else {
-				mListener.onArticleUtterancesParserError(mUrl, ListenError.ARTICLE_NOT_DOWNLOADED);
+
+		mApp.threads().asyncThen(() -> {
+			com.pocket.local.db.ArticleDao dao = com.pocket.local.db.AppDatabase.getInstance(mApp).articleDao();
+			java.util.List<com.pocket.local.db.ArticleEntity> all = dao.getAllSync();
+			com.pocket.local.db.ArticleEntity entity = dao.getByUrlSync(mUrl);
+			if (entity == null) {
+				String normTarget = normalizeUrl(mUrl);
+				for (com.pocket.local.db.ArticleEntity candidate : all) {
+					if (normalizeUrl(candidate.getUrl()).equals(normTarget)) {
+						entity = candidate;
+						break;
+					}
+				}
 			}
-		}));
+			if (entity == null && !all.isEmpty()) {
+				entity = all.get(0);
+			}
+			String title = entity != null ? entity.getDisplayTitle() : "Saved Article";
+			String plain = entity != null ? entity.getPlainText() : "";
+			java.util.Locale detectedLocale = OnDeviceLanguageHelper.INSTANCE.detectLanguage(mApp, plain);
+			String sysLang = java.util.Locale.getDefault().getLanguage();
+			if (detectedLocale != null && !detectedLocale.getLanguage().equalsIgnoreCase(sysLang)) {
+				String srcLang = detectedLocale.getLanguage();
+				if (OnDeviceLanguageHelper.INSTANCE.canTranslateOnDevice(mApp, srcLang, sysLang)) {
+					title = OnDeviceLanguageHelper.INSTANCE.translateOnDeviceSync(mApp, title, srcLang, sysLang);
+					StringBuilder txPlain = new StringBuilder();
+					for (String p : plain.split("\\n+")) {
+						String tr = p.trim();
+						if (!tr.isEmpty()) {
+							txPlain.append(OnDeviceLanguageHelper.INSTANCE.translateOnDeviceSync(mApp, tr, srcLang, sysLang)).append("\n");
+						}
+					}
+					if (txPlain.length() > 0) {
+						plain = txPlain.toString();
+					}
+				}
+			}
+
+			StringBuilder sb = new StringBuilder();
+			for (String para : plain.split("\n+")) {
+				String trimmed = para.trim();
+				if (!trimmed.isEmpty()) {
+					sb.append("<p>").append(android.text.TextUtils.htmlEncode(trimmed)).append("</p>");
+				}
+			}
+			String bodyContent = sb.length() > 0 ? sb.toString() : "<p>" + android.text.TextUtils.htmlEncode(plain) + "</p>";
+			String wrapped = "<!DOCTYPE html><html><body><div id=\"RIL_header\"><h1>" +
+				android.text.TextUtils.htmlEncode(title) +
+				"</h1></div><div id=\"RIL_body\">" + bodyContent + "</div></body></html>";
+
+			File temp = new File(mApp.getCacheDir(), "tts_current_article.html");
+			java.io.FileOutputStream fos = new java.io.FileOutputStream(temp);
+			fos.write(wrapped.getBytes("UTF-8"));
+			fos.close();
+
+			parse(temp, mUrl);
+			if (mSpeech.isEmpty() && !plain.isEmpty()) {
+				addUtterance(plain, null, 0, false);
+			}
+		}, (success, e) -> {
+			if (!success || mSpeech.isEmpty()) {
+				mListener.onArticleUtterancesParserError(mUrl, ListenError.ARTICLE_PARSING_FAILED);
+			} else {
+				mListener.onArticleUtterancesParsed(mUrl, new ArticleTTSUtterances(mSpeech, mUtterancesByNodeIndex, mTitle, mUrl, mAuthor, mTextLength));
+			}
+		});
+	}
+
+	private static String normalizeUrl(String raw) {
+		if (raw == null) return "";
+		try {
+			String decoded = java.net.URLDecoder.decode(raw, "UTF-8").trim().toLowerCase();
+			decoded = decoded.replaceFirst("^https?://", "");
+			decoded = decoded.replaceFirst("^(www[.]|m[.])", "");
+			decoded = decoded.replace(".m.wikipedia.org", ".wikipedia.org");
+			decoded = decoded.replaceAll("/+$", "");
+			return decoded;
+		} catch (Exception e) {
+			return raw.trim().toLowerCase();
+		}
 	}
 
 	private void parse(File file, String baseUri) throws IOException {

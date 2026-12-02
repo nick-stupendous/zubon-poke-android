@@ -68,6 +68,89 @@ class PrefsFragment : AbsPrefsFragment() {
     @Inject lateinit var appPrefs: AppPrefs
     @Inject lateinit var pocketCache: PocketCache
 
+    private val importLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                val text = requireContext().contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } ?: return@launch
+                val dao = com.pocket.local.db.AppDatabase.getInstance(requireContext()).articleDao()
+                val imported = mutableListOf<com.pocket.local.db.ArticleEntity>()
+                if (text.contains("<A ", ignoreCase = true) || text.contains("NETSCAPE-Bookmark-file", ignoreCase = true)) {
+                    val regex = Regex("<A\\s+[^>]*HREF=\"([^\"]+)\"[^>]*>([^<]*)</A>", RegexOption.IGNORE_CASE)
+                    for (m in regex.findAll(text)) {
+                        val u = m.groupValues[1].trim()
+                        val t = android.text.Html.fromHtml(m.groupValues[2], android.text.Html.FROM_HTML_MODE_LEGACY).toString().trim().ifEmpty { u }
+                        if (u.startsWith("http") && dao.getByUrl(u) == null) {
+                            imported.add(com.pocket.local.db.ArticleEntity(url = u, originalTitle = t, cleanHtml = "", plainText = ""))
+                        }
+                    }
+                } else {
+                    val lines = text.lines().drop(1)
+                    for (line in lines) {
+                        if (line.isBlank()) continue
+                        val cols = line.split(",(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)".toRegex()).map { it.trim().trim('"') }
+                        val u = cols.firstOrNull { it.startsWith("http") } ?: continue
+                        val t = cols.getOrNull(1)?.takeIf { it.isNotEmpty() && !it.startsWith("http") } ?: u
+                        val tags = cols.getOrNull(3)?.takeIf { it != "unread" && it != "archive" } ?: ""
+                        val archived = cols.any { it.equals("archive", ignoreCase = true) }
+                        if (dao.getByUrl(u) == null) {
+                            imported.add(com.pocket.local.db.ArticleEntity(url = u, originalTitle = t, cleanHtml = "", plainText = "", tags = tags, isArchived = archived))
+                        }
+                    }
+                }
+                if (imported.isNotEmpty()) {
+                    dao.insertAll(imported)
+                    com.pocket.repository.TagRepository.notifyChanged()
+                }
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    android.widget.Toast.makeText(requireContext(), "Imported \${imported.size} items", android.widget.Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    android.widget.Toast.makeText(requireContext(), "Import failed: \${e.message}", android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    private val exportCsvLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri == null) return@registerForActivityResult
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val all = com.pocket.local.db.AppDatabase.getInstance(requireContext()).articleDao().getAllSync()
+            val sb = StringBuilder("title,url,time_added,tags,status\n")
+            for (a in all) {
+                val safeTitle = "\"" + a.displayTitle.replace("\"", "\"\"") + "\""
+                val safeUrl = "\"" + a.url.replace("\"", "\"\"") + "\""
+                val safeTags = "\"" + a.tags.replace("\"", "\"\"") + "\""
+                val status = if (a.isArchived) "archive" else "unread"
+                sb.append("$safeTitle,$safeUrl,\${a.savedAt / 1000},$safeTags,$status\n")
+            }
+            requireContext().contentResolver.openOutputStream(uri)?.use { it.write(sb.toString().toByteArray()) }
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                android.widget.Toast.makeText(requireContext(), "Exported \${all.size} items to CSV", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private val exportHtmlLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/html")) { uri ->
+        if (uri == null) return@registerForActivityResult
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val all = com.pocket.local.db.AppDatabase.getInstance(requireContext()).articleDao().getAllSync()
+            val sb = StringBuilder("<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=UTF-8\">\n<TITLE>Zubon-Poke Bookmarks</TITLE>\n<H1>Zubon-Poke Bookmarks</H1>\n<DL><p>\n")
+            for (a in all) {
+                val escTitle = android.text.Html.escapeHtml(a.displayTitle)
+                val escUrl = android.text.Html.escapeHtml(a.url)
+                val escTags = android.text.Html.escapeHtml(a.tags)
+                sb.append("    <DT><A HREF=\"$escUrl\" ADD_DATE=\"\${a.savedAt / 1000}\" TAGS=\"$escTags\">$escTitle</A>\n")
+            }
+            sb.append("</DL><p>\n")
+            requireContext().contentResolver.openOutputStream(uri)?.use { it.write(sb.toString().toByteArray()) }
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                android.widget.Toast.makeText(requireContext(), "Exported \${all.size} bookmarks to HTML", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     private val mDisposeInOnStop = CompositeDisposable()
     private var mUsernameSubscription: Subscription? = null
     private var mPremiumSubscription: Subscription? = null
@@ -136,11 +219,32 @@ class PrefsFragment : AbsPrefsFragment() {
                 }
                 .build())
         } else {
-            // Sign up or sign in
+            // Offline Backup & Save Web Page Guide
             prefs.add(PreferenceViews.newActionBuilder(this, R.string.ac_authenticate)
+                .setSummaryDefaultUnchecked("https://mozilla.org" + "en-US/kb/how-save-web-page")
                 .setOnClickListener {
-                    tracker.track(SettingsEvents.loginRowClicked())
-                    AuthenticationActivity.startActivity(requireContext(), true)
+                    startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://mozilla.org" + "en-US/kb/how-save-web-page")))
+                }
+                .build())
+
+            prefs.add(PreferenceViews.newActionBuilder(this, "Import Pocket CSV or Firefox Bookmarks")
+                .setSummaryDefaultUnchecked("Import saved URLs, titles & tags from CSV or bookmarks.html")
+                .setOnClickListener {
+                    importLauncher.launch(arrayOf("text/*", "text/csv", "text/html", "*/*"))
+                }
+                .build())
+
+            prefs.add(PreferenceViews.newActionBuilder(this, "Export Library (Pocket CSV)")
+                .setSummaryDefaultUnchecked("Save all articles, tags & folders to zubon-poke-export.csv")
+                .setOnClickListener {
+                    exportCsvLauncher.launch("zubon-poke-export.csv")
+                }
+                .build())
+
+            prefs.add(PreferenceViews.newActionBuilder(this, "Export Library (Firefox Bookmarks HTML)")
+                .setSummaryDefaultUnchecked("Save all articles as Firefox-importable bookmarks.html")
+                .setOnClickListener {
+                    exportHtmlLauncher.launch("zubon-poke-bookmarks.html")
                 }
                 .build())
         }
@@ -527,50 +631,16 @@ class PrefsFragment : AbsPrefsFragment() {
         prefs.add(PreferenceViews.newHeader(this, R.string.setting_header_about))
 
         // Help
-        prefs.add(
-            newOpenUrlPref(
-                R.string.setting_help,
-                "https://help.getpocket.com/",
-            )
-        )
 
         // Legal & Privacy
-        prefs.add(
-            newOpenUrlPref(
-                R.string.setting_tos,
-                "https://getpocket.com/en/tos/",
-            )
-        )
-        prefs.add(
-            newOpenUrlPref(
-                R.string.setting_privacy,
-                "https://getpocket.com/en/privacy/",
-            )
-        )
-        prefs.add(PreferenceViews.newActionBuilder(this, R.string.setting_oss)
-            .setOnClickListener {
-                findNavController().navigateSafely(PrefsFragmentDirections.goToOpenSourceLicenses())
-            }
-            .build())
 
         // Contact Us
         prefs.add(
-            newOpenUrlPref(
-                R.string.setting_contact_us,
-                "https://getpocket.com/contact-info/"
-            )
-        )
-        prefs.add(
-            newOpenUrlPref(
-                R.string.setting_twitter_label,
-                "https://twitter.com/intent/user?screen_name=Pocket",
-            )
-        )
-        prefs.add(
-            newOpenUrlPref(
-                R.string.setting_facebook_label,
-                "https://facebook.com/readitlater",
-            )
+            PreferenceViews.newActionBuilder(this, R.string.setting_twitter_label)
+                .setOnClickListener {
+                    startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://github.com/nick-stupendous/zubon-poke-android")))
+                }
+                .build()
         )
 
         // Version

@@ -354,13 +354,7 @@ public class UserManager implements AppLifecycle {
 	}
 
 	public Class<? extends Activity> getDefaultActivity() {
-		if (pktcache.isLoggedIn()) {
-			return MainActivity.class;
-		} else if (signedOutExperienceEnabled.get()) {
-			return MainActivity.class;
-		} else {
-			return AuthenticationActivity.class;
-		}
+		return MainActivity.class;
 	}
 
 	@Override

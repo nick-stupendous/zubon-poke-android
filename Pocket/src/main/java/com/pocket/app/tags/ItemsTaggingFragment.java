@@ -267,6 +267,18 @@ public class ItemsTaggingFragment extends AbsPocketFragment {
 			tagModuleManager.load(selected);
 			
 		} else if (itemMode == ItemMode.SINGLE_ITEM) {
+			try {
+				String u = items.get(0).id_url != null ? items.get(0).id_url.url : null;
+				if (u != null) {
+					com.pocket.local.db.ArticleEntity ent = com.pocket.local.db.AppDatabase.getInstance(requireContext()).articleDao().getByUrlSync(u);
+					if (ent != null && ent.getTags() != null && !ent.getTags().isEmpty()) {
+						for (String t : ent.getTags().split(",")) {
+							String trimmed = t.trim();
+							if (!trimmed.isEmpty() && !selected.contains(trimmed)) selected.add(trimmed);
+						}
+					}
+				}
+			} catch (Throwable ignored) {}
 			// Show this items tags as selected
 			pocket().syncLocal(items.get(0))
 					.onSuccess(item -> {
@@ -288,7 +300,7 @@ public class ItemsTaggingFragment extends AbsPocketFragment {
 	@Override
 	public void onDestroy() {
 		super.onDestroy();
-		tagModuleManager.onDestroy();
+		if (tagModuleManager != null) { tagModuleManager.onDestroy(); }
 	}
 	
 	/**
@@ -457,6 +469,21 @@ public class ItemsTaggingFragment extends AbsPocketFragment {
 					.cxt_tap_cnt(tagModuleManager.getContextTapTagsCount())
 					.cxt_remove_cnt(tagModuleManager.getContextRemovedTagsCount()));
 				
+				try {
+					String u = items.get(0).id_url != null ? items.get(0).id_url.url : null;
+					if (u != null) {
+						com.pocket.local.db.AppDatabase db = com.pocket.local.db.AppDatabase.getInstance(requireContext());
+						com.pocket.local.db.ArticleEntity ent = db.articleDao().getByUrlSync(u);
+						if (ent != null) {
+							String joined = android.text.TextUtils.join(",", tags);
+							kotlinx.coroutines.BuildersKt.runBlocking(
+								kotlin.coroutines.EmptyCoroutineContext.INSTANCE,
+								(scope, cont) -> db.articleDao().updateTags(ent.getId(), joined, cont)
+							);
+						}
+					}
+					com.pocket.repository.TagRepository.notifyChanged();
+				} catch (Throwable ignored) {}
 				pocket().sync(null, pocket().spec().actions().tags_replace()
 						.time(it.time)
 						.context(it.context)

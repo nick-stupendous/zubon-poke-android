@@ -1,5 +1,7 @@
 package com.pocket.app.list
 
+import com.pocket.sdk.tts.toTrack
+
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -185,8 +187,15 @@ class MyListFragment : AbsPocketFragment() {
                     )
                 }
                 is MyListNavigationEvent.GoToListen -> {
-                    listen.trackedControls(binding.listenChip, CxtUi.TOOLBAR).on()
-                    absPocketActivity.expandListenUi()
+                    val items = viewModel.listState.value.map { it.item }
+                    if (items.isNotEmpty()) {
+                        val tracks = items.map { it.toTrack() }
+                        listen.trackedControls(binding.listenChip, CxtUi.TOOLBAR).play(tracks[0])
+                        absPocketActivity.expandListenUi()
+                    } else {
+                        listen.trackedControls(binding.listenChip, CxtUi.TOOLBAR).on()
+                        absPocketActivity.expandListenUi()
+                    }
                 }
                 is MyListNavigationEvent.GoToSignIn -> {
                     context?.let { context -> AuthenticationActivity.startActivity(context, true) }

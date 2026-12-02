@@ -44,7 +44,7 @@ class HighlightsBottomSheetViewModel @Inject constructor(
                         // Sort the highlights by the location in the article.
                         // We can tell it's location by looking at the patch
                         // patches look like this "@@ -857,16 +857,36 @@"
-                        it.patch.substring(4, it.patch.indexOf(',')).toIntOrNull()
+                        it.patch.indexOf(',').let { idx -> if (it.patch.length > 4 && idx > 4) it.patch.substring(4, idx).toIntOrNull() else 0 }
                     }.map {
                         HighlightUiState(
                             id = it.id,

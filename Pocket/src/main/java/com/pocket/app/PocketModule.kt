@@ -9,9 +9,9 @@ import com.pocket.analytics.Tracker
 import com.pocket.app.build.Versioning
 import com.pocket.repository.ItemRepository
 import com.pocket.repository.NotesRepository
-import com.pocket.repository.SyncEngineItemRepository
+import com.pocket.repository.LocalItemRepository
 import com.pocket.repository.SyncEngineNotesRepository
-import com.pocket.repository.SyncEngineUserRepository
+import com.pocket.repository.LocalUserRepository
 import com.pocket.repository.UserRepository
 import com.pocket.sdk.Pocket
 import com.pocket.sdk.api.*
@@ -158,10 +158,10 @@ class PocketModule {
 @InstallIn(SingletonComponent::class)
 abstract class PocketInterfaces {
     @Binds @Singleton
-    abstract fun itemRepository(syncEngineItemRepository: SyncEngineItemRepository): ItemRepository
+    abstract fun itemRepository(syncEngineItemRepository: LocalItemRepository): ItemRepository
 
     @Binds @Singleton
-    abstract fun userRepository(syncEngineUserRepository: SyncEngineUserRepository): UserRepository
+    abstract fun userRepository(syncEngineUserRepository: LocalUserRepository): UserRepository
 
     @Binds @Singleton
     abstract fun notesRepository(syncEngineNotesRepository: SyncEngineNotesRepository): NotesRepository

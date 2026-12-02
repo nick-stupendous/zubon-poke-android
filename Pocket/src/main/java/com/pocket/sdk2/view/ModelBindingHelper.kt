@@ -36,7 +36,20 @@ class ModelBindingHelper @Inject constructor(
      * Same as above but with a slightly different string
      * e.g. "5 min read"
      */
-    fun timeToReadEstimate(item: Item): String? =
+    fun timeToReadEstimate(item: Item): String? {
+        val dur = ItemUtil.viewingTime(item)
+        if (dur != null && dur.seconds > 0L) {
+            item.given_url?.url?.let { com.pocket.sdk.tts.ArticleDurationEstimator.putKnownDuration(it, dur.seconds) }
+            item.display_title?.let { com.pocket.sdk.tts.ArticleDurationEstimator.putKnownDuration(it, dur.seconds) }
+        }
+        return generateDisplayViewingTimeEstimate(
+            dur,
+            R.plurals.nm_time_to_read_estimate,
+            0
+        )
+    }
+
+    fun timeToReadEstimateOriginal(item: Item): String? =
         generateDisplayViewingTimeEstimate(
             ItemUtil.viewingTime(item),
             R.plurals.nm_time_to_read_estimate,

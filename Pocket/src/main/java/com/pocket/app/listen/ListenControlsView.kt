@@ -14,6 +14,7 @@ import com.pocket.sdk.api.generated.enums.UiEntityIdentifier
 import com.pocket.sdk.tts.Controls
 import com.pocket.sdk.tts.ListenState
 import com.pocket.sdk.tts.PlayState
+import com.pocket.sdk.tts.TTSPlayer
 import com.pocket.sdk2.analytics.context.Interaction
 import com.pocket.ui.view.themed.ThemedConstraintLayout
 import com.pocket.util.android.ViewUtil
@@ -22,7 +23,7 @@ import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.util.*
 
-/** A row of control buttons for Listen, like play/pause, skip, change speed, etc.  */
+/** A row of control buttons for Listen, like play/pause, skip, change speed, etc. */
 class ListenControlsView @JvmOverloads constructor(context: Context?, attrs: AttributeSet? = null) :
     ThemedConstraintLayout(context, attrs) {
     private val views: ViewListenControlsBinding
@@ -38,47 +39,43 @@ class ListenControlsView @JvmOverloads constructor(context: Context?, attrs: Att
         val speedPopupWidth = resources.getDimensionPixelSize(R.dimen.listen_speed_popup_width)
         val speedPopupHeight = resources.getDimensionPixelSize(R.dimen.listen_speed_popup_height)
         speedPopup = ListenSpeedControlsPopup(context, speedPopupWidth, speedPopupHeight)
-        views.listenSpeed.setOnClickListener { v: View? ->
+        views.listenSpeed.setOnClickListener {
             speedPopup.showAsDropDown(
                 views.listenSpeed,
                 (views.listenSpeed.width - speedPopupWidth) / 2,
                 views.listenSpeed.height / 2 - speedPopupHeight
             )
         }
-        speedPopup.setOnPlusClickListener { v: View? ->
-            controls!!.setSpeed(
-                Math.min(
-                    state!!.speed + SPEED_INCREMENT, SPEED_MAX
-                )
-            )
+        speedPopup.setOnPlusClickListener {
+            val s = state ?: return@setOnPlusClickListener
+            controls?.setSpeed(Math.min(s.speed + SPEED_INCREMENT, SPEED_MAX))
         }
-        speedPopup.setOnMinusClickListener { v: View? ->
-            controls!!.setSpeed(
-                Math.max(
-                    state!!.speed - SPEED_INCREMENT, SPEED_MIN
-                )
-            )
+        speedPopup.setOnMinusClickListener {
+            val s = state ?: return@setOnMinusClickListener
+            controls?.setSpeed(Math.max(s.speed - SPEED_INCREMENT, SPEED_MIN))
         }
-        views.listenPlayPause.setOnClickListener { v: View? -> controls!!.playToggle() }
-        views.listenSkipBack.setOnClickListener { v: View? ->
-            controls!!.seekTo(
-                state!!.elapsed.minus(SEEK_DURATION)
-            )
+        views.listenPlayPause.setOnClickListener {
+            controls?.playToggle()
+            postDelayed({
+                state?.let { bind(it, controls, false) }
+            }, 80L)
         }
-        views.listenSkip.setOnClickListener { v: View? ->
-            controls!!.seekTo(
-                state!!.elapsed.plus(SEEK_DURATION)
-            )
+        views.listenSkipBack.setOnClickListener {
+            controls?.seekTo(Duration.ofMillis(-15000L))
         }
-        views.listenPrev.setOnClickListener { v: View? -> controls!!.previous() }
-        views.listenNext.setOnClickListener { v: View? -> controls!!.next() }
-        views.listenArchive.setOnClickListener { v: View? ->
+        views.listenSkip.setOnClickListener {
+            controls?.seekTo(Duration.ofMillis(Long.MAX_VALUE / 2))
+        }
+        views.listenPrev.setOnClickListener { controls?.previous() }
+        views.listenNext.setOnClickListener { controls?.next() }
+        views.listenArchive.setOnClickListener {
+            val current = state?.current ?: return@setOnClickListener
             App.from(context).undo().archive(
                 fromTrack(
-                    state!!.current, Interaction.on(this).context
+                    current, Interaction.on(this).context
                 )
             )
-            controls!!.remove(state!!.current)
+            controls?.remove(current)
         }
         loadingSpinnerDrawable =
             (findViewById<View>(R.id.listen_play_pause_ring) as ImageView).drawable as Animatable
@@ -99,61 +96,30 @@ class ListenControlsView @JvmOverloads constructor(context: Context?, attrs: Att
         val speed = format.format(state.speed.toDouble())
         views.listenSpeed.text = speed
         speedPopup.setSpeed(speed)
-        views.listenArchive.isEnabled =
-            state.current != null // Can happen when the player is loading/initializing
-        when (state.playstate) {
-            PlayState.STARTING -> {
-                loadingSpinnerDrawable.stop()
-                ViewUtil.setVisibility(
-                    INVISIBLE,
-                    views.listenPrev,
-                    views.listenSkipBack,
-                    views.listenSkip,
-                    views.listenNext
-                )
-            }
-            PlayState.BUFFERING -> {
-                if (!loadingSpinnerDrawable.isRunning) loadingSpinnerDrawable.start()
-                ViewUtil.setVisibility(INVISIBLE, views.listenSkipBack, views.listenSkip)
-                ViewUtil.setVisibility(VISIBLE, views.listenPrev, views.listenNext)
-                views.listenPlayPause.setImageResource(com.pocket.ui.R.drawable.ic_pkt_pause_solid)
-                views.listenPlayPause.contentDescription = resources.getString(com.pocket.ui.R.string.ic_pause)
-                views.listenPlayPause.uiEntityIdentifier = UiEntityIdentifier.LISTEN_PAUSE.value
-            }
-            PlayState.PLAYING -> {
-                loadingSpinnerDrawable.stop()
-                ViewUtil.setVisibility(VISIBLE, views.listenSkipBack, views.listenSkip)
-                ViewUtil.setVisibility(INVISIBLE, views.listenPrev, views.listenNext)
-                views.listenPlayPause.setImageResource(com.pocket.ui.R.drawable.ic_pkt_pause_solid)
-                views.listenPlayPause.contentDescription = resources.getString(com.pocket.ui.R.string.ic_pause)
-                views.listenPlayPause.uiEntityIdentifier = UiEntityIdentifier.LISTEN_PAUSE.value
-            }
-            PlayState.PAUSED, PlayState.ERROR -> {
-                loadingSpinnerDrawable.stop()
-                ViewUtil.setVisibility(VISIBLE, views.listenPrev, views.listenNext)
-                ViewUtil.setVisibility(INVISIBLE, views.listenSkipBack, views.listenSkip)
-                views.listenPlayPause.setImageResource(com.pocket.ui.R.drawable.ic_pkt_play_solid)
-                views.listenPlayPause.contentDescription = resources.getString(com.pocket.ui.R.string.ic_play)
-                views.listenPlayPause.uiEntityIdentifier = UiEntityIdentifier.LISTEN_PLAY.value
-            }
-            else -> {
-                loadingSpinnerDrawable.stop()
-                ViewUtil.setVisibility(
-                    INVISIBLE,
-                    views.listenPrev,
-                    views.listenSkipBack,
-                    views.listenSkip,
-                    views.listenNext
-                )
-            }
-        }
-        if (shouldShowDegradedPlayer) {
-            views.listenSkipBack.setImageResource(com.pocket.ui.R.drawable.ic_pkt_skip_back_line)
-            views.listenSkip.setImageResource(com.pocket.ui.R.drawable.ic_pkt_skip_line)
+        views.listenArchive.isEnabled = state.current != null
+
+        ViewUtil.setVisibility(VISIBLE, views.listenSkipBack, views.listenSkip)
+        ViewUtil.setVisibility(GONE, views.listenPrev, views.listenNext)
+
+        val isSpeaking = TTSPlayer.isCurrentlySpeaking() || state.playstate == PlayState.PLAYING
+        if (isSpeaking) {
+            loadingSpinnerDrawable.stop()
+            views.listenPlayPause.setImageResource(com.pocket.ui.R.drawable.ic_pkt_pause_solid)
+            views.listenPlayPause.contentDescription = resources.getString(com.pocket.ui.R.string.ic_pause)
+            views.listenPlayPause.uiEntityIdentifier = UiEntityIdentifier.LISTEN_PAUSE.value
+        } else if (state.playstate == PlayState.BUFFERING) {
+            if (!loadingSpinnerDrawable.isRunning) loadingSpinnerDrawable.start()
+            views.listenPlayPause.setImageResource(com.pocket.ui.R.drawable.ic_pkt_play_solid)
+            views.listenPlayPause.contentDescription = resources.getString(com.pocket.ui.R.string.ic_play)
+            views.listenPlayPause.uiEntityIdentifier = UiEntityIdentifier.LISTEN_PLAY.value
         } else {
-            views.listenSkipBack.setImageResource(com.pocket.ui.R.drawable.ic_pkt_15_back_line)
-            views.listenSkip.setImageResource(com.pocket.ui.R.drawable.ic_pkt_15_skip_line)
+            loadingSpinnerDrawable.stop()
+            views.listenPlayPause.setImageResource(com.pocket.ui.R.drawable.ic_pkt_play_solid)
+            views.listenPlayPause.contentDescription = resources.getString(com.pocket.ui.R.string.ic_play)
+            views.listenPlayPause.uiEntityIdentifier = UiEntityIdentifier.LISTEN_PLAY.value
         }
+        views.listenSkipBack.setImageResource(com.pocket.ui.R.drawable.ic_pkt_15_back_line)
+        views.listenSkip.setImageResource(com.pocket.ui.R.drawable.ic_pkt_15_skip_line)
     }
 
     companion object {

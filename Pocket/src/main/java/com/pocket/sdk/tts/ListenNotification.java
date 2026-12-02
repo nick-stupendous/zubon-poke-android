@@ -138,13 +138,25 @@ public class ListenNotification {
 	}
 
 	private PendingIntent newMediaButtonIntent(Long action) {
-		try {
-			return MediaButtonReceiver.buildMediaButtonPendingIntent(service, action);
-		} catch (RuntimeException e) {
-			// We've seen "java.lang.RuntimeException: Package manager has died" here.
-			// Ignore it instead of crashing.
-			return null;
+		String act = "ZUBON_PLAY_PAUSE";
+		int req = 101;
+		if (action == PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS) {
+			act = "ZUBON_PREV";
+			req = 102;
+		} else if (action == PlaybackStateCompat.ACTION_SKIP_TO_NEXT) {
+			act = "ZUBON_NEXT";
+			req = 103;
+		} else if (action == PlaybackStateCompat.ACTION_STOP) {
+			act = "ZUBON_STOP";
+			req = 104;
 		}
+		Intent intent = new Intent(service, ListenMediaService.class).setAction(act);
+		return PendingIntent.getService(
+				service,
+				req,
+				intent,
+				PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+		);
 	}
 	
 	void unregister() {

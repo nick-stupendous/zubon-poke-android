@@ -264,14 +264,7 @@ class MainActivity : AbsPocketActivity() {
     // Our screens don't have good states while initially fetching data. This could be
     // refactored in the future to the point that we don't need this blocking dialog.
     private fun disableInteractionUntilDataIsFetched() {
-        if (!FetchingDialog.blockInteractionUntilFetched(this) {
-                // When fetch is successful, hide the fetching background to show the nav host.
-                onFetchComplete()
-            }
-        ) {
-            // If data is already fetched, hide the fetching background to show the nav host.
-            onFetchComplete()
-        }
+        onFetchComplete()
     }
 
     private fun onFetchComplete() {

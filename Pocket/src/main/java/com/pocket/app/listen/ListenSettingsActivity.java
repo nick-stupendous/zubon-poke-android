@@ -28,7 +28,7 @@ public class ListenSettingsActivity extends AbsPocketActivity {
 	}
 	
 	@Override protected ActivityAccessRestriction getAccessType() {
-		return ActivityAccessRestriction.REQUIRES_LOGIN;
+		return ActivityAccessRestriction.ANY;
 	}
 	
 	@Override public boolean isListenUiEnabled() {

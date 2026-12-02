@@ -1,5 +1,7 @@
 package com.pocket.app.settings.account
 
+import kotlinx.coroutines.flow.first
+
 import android.app.ProgressDialog
 import android.content.Context
 import android.content.Intent
@@ -104,6 +106,62 @@ class AccountManagementFragment : AbsPrefsFragment() {
     }
 
     @Inject lateinit var tracker: Tracker
+    @Inject lateinit var articleDao: com.pocket.local.db.ArticleDao
+    @Inject lateinit var parser: com.pocket.local.parser.LocalArticleParser
+
+    private val importLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        uri ?: return@registerForActivityResult
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            try {
+                val tempFile = java.io.File(requireContext().cacheDir, "ril_import.html")
+                requireContext().contentResolver.openInputStream(uri)?.use { input ->
+                    tempFile.outputStream().use { output -> input.copyTo(output) }
+                }
+                val articles = parser.parsePocketExportHtml(tempFile)
+                articleDao.insertAll(articles)
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    Toast.makeText(requireContext(), "Imported ${articles.size} articles!", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    Toast.makeText(requireContext(), "Import failed: ${e.message}", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    private val exportLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/html")
+    ) { uri ->
+        uri ?: return@registerForActivityResult
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            try {
+                val unread = articleDao.getArticles(archived = false).first()
+                val archived = articleDao.getArticles(archived = true).first()
+                val all = unread + archived
+                val html = buildString {
+                    appendLine("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Zubon-Poke Export</title></head><body><h1>Unread</h1><ul>")
+                    all.forEach { a ->
+                        val sec = a.savedAt / 1000L
+                        appendLine("<li><a href=\"${a.url}\" time_added=\"$sec\" tags=\"${a.tags}\">${a.displayTitle}</a></li>")
+                    }
+                    appendLine("</ul></body></html>")
+                }
+                requireContext().contentResolver.openOutputStream(uri)?.use { out ->
+                    out.write(html.toByteArray(Charsets.UTF_8))
+                }
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    Toast.makeText(requireContext(), "Exported ${all.size} articles!", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    Toast.makeText(requireContext(), "Export failed: ${e.message}", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
 
     override fun onViewCreatedImpl(view: View, savedInstanceState: Bundle?) {
         super.onViewCreatedImpl(view, savedInstanceState)
@@ -113,6 +171,33 @@ class AccountManagementFragment : AbsPrefsFragment() {
     override fun getTitle(): Int = R.string.setting_account_management
 
     override fun createPrefs(prefs: ArrayList<Preference>) {
+        prefs.add(
+            PreferenceViews.newActionBuilder(this, "Import Pocket HTML Backup (ril_export.html)")
+                .setSummaryDefaultUnchecked("Restore saved links, tags, and timestamps from an old Pocket export")
+                .setOnClickListener {
+                    importLauncher.launch(arrayOf("text/html", "*/*"))
+                }
+                .build()
+        )
+
+        prefs.add(
+            PreferenceViews.newActionBuilder(this, "Export Zubon-Poke Library (HTML)")
+                .setSummaryDefaultUnchecked("Save a portable HTML backup of all your articles and tags")
+                .setOnClickListener {
+                    exportLauncher.launch("zubonpoke_export.html")
+                }
+                .build()
+        )
+
+        prefs.add(
+            PreferenceViews.newActionBuilder(this, "Sign in / Switch Mozilla Account")
+                .setSummaryDefaultUnchecked("Open Mozilla Accounts authentication")
+                .setOnClickListener {
+                    com.pocket.app.auth.AuthenticationActivity.startActivity(requireContext(), true)
+                }
+                .build()
+        )
+
         // Delete account.
         prefs.add(
             PreferenceViews.newActionBuilder(this, R.string.setting_delete_account)

@@ -54,7 +54,8 @@
         android:name="com.pocket.app.App"
         android:hardwareAccelerated="true"
         android:allowBackup="false"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_zubon_launcher"
+        android:roundIcon="@mipmap/ic_zubon_launcher"
         android:label="@string/nm_icon"
         android:theme="@style/Theme.PocketDefault"
         android:localeConfig="@xml/locale_config"
@@ -180,7 +181,8 @@
         </receiver>
 
         <!-- Exported Components (Available to other apps) -->
-        <!-- When done with the themed month, remove the  android:icon="@mipmap/ic_launcher_pride" from the AppCacheCheckActivity -->
+        <!-- When done with the themed month, remove the  android:icon="@mipmap/ic_zubon_launcher" from the AppCacheCheckActivity -->
+        android:roundIcon="@mipmap/ic_zubon_launcher"
         <activity
             android:name="com.pocket.app.AppCacheCheckActivity"
             android:alwaysRetainTaskState="true"
@@ -191,7 +193,8 @@
             android:targetActivity="com.pocket.app.AppCacheCheckActivity"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/ic_zubon_launcher"
+        android:roundIcon="@mipmap/ic_zubon_launcher"
             >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -203,7 +206,8 @@
             android:targetActivity="com.pocket.app.AppCacheCheckActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/ic_zubon_launcher"
+        android:roundIcon="@mipmap/ic_zubon_launcher"
             >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -215,7 +219,8 @@
             android:targetActivity="com.pocket.app.AppCacheCheckActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_black_and_white"
+            android:icon="@mipmap/ic_zubon_launcher"
+        android:roundIcon="@mipmap/ic_zubon_launcher"
             >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -227,7 +232,8 @@
             android:targetActivity="com.pocket.app.AppCacheCheckActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_pride"
+            android:icon="@mipmap/ic_zubon_launcher"
+        android:roundIcon="@mipmap/ic_zubon_launcher"
             >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -373,35 +379,12 @@
         <!-- Used to get analytics on what apps users share to  -->
         <receiver android:name="com.pocket.app.share.ShareReceiver" />
         
-        <receiver
-            android:name="com.pocket.sdk2.braze.BrazeNotificationReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.braze.push.intent.NOTIFICATION_RECEIVED" />
-                <action android:name="com.braze.push.intent.NOTIFICATION_OPENED" />
-                <action android:name="com.braze.push.intent.NOTIFICATION_DELETED" />
-            </intent-filter>
-        </receiver>
-
-        <!-- GCM -->
-
-        <service
-            android:name="com.pocket.sdk.notification.push.firebase.FcmMessageService"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
-                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
-            </intent-filter>
-        </service>
-
         <!-- HTC Blinkfeed support -->
 
         <meta-data
             android:name="opensense"
             android:resource="@xml/supports" />
 
-        <meta-data android:name="com.google.android.gms.version"
-            android:value="@integer/google_play_services_version" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -427,7 +410,6 @@
                 />
         </provider>
 
-        <meta-data android:name="io.sentry.auto-init" android:value="false" />
     </application>
 
 </manifest>

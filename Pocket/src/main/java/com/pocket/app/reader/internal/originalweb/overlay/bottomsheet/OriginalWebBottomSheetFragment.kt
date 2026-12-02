@@ -99,7 +99,7 @@ class OriginalWebBottomSheetFragment : AbsPocketBottomSheetDialogFragment() {
                     dismiss()
                 }
                 is OriginalWebBottomSheet.Event.OpenListen -> {
-                    listen.trackedControls(null, null).play(event.track)
+                    listen.controls().play(event.track)
                     (activity as? AbsPocketActivity)?.expandListenUi()
                     shouldCloseActivityOnDismiss = false
                     dismiss()

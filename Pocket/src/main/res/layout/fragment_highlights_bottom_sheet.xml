@@ -34,7 +34,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="18dp"
-        android:fontFamily="@font/graphik"
+        android:fontFamily="sans-serif"
         android:textFontWeight="500"
         android:textSize="16sp"
         android:textColor="@color/pkt_themed_grey_5"

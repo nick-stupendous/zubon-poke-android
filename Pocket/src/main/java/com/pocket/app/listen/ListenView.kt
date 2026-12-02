@@ -106,7 +106,7 @@ class ListenView @JvmOverloads constructor(context: Context?, attrs: AttributeSe
                 if (scrolled > playerView.stickyOffset - views.listenStickyPlayer.height) {
                     views.listenStickyPlayer.visibility = VISIBLE
                 } else {
-                    views.listenStickyPlayer.visibility = INVISIBLE
+                    views.listenStickyPlayer.visibility = GONE
                 }
             }
         })
@@ -199,6 +199,7 @@ class ListenView @JvmOverloads constructor(context: Context?, attrs: AttributeSe
             }
             app.tracker().bindContent(this, ItemContent(idUrl))
         }
+        playerView.bind(state, shouldShowDegradedPlayer(state))
         views.listenStickyControls.bind(state, controls, shouldShowDegradedPlayer(state))
         playlistAdapter.bind(state, controls, shouldShowDegradedPlayer(state))
         if (bottomSheetBehavior.state == BottomSheetBehavior.STATE_EXPANDED) {

@@ -88,7 +88,7 @@ class ItemOverflowBottomSheetViewModel @Inject constructor(
         if (isReAdding) {
             itemRepository.unArchive(item)
         } else {
-            undoable.archive(fromDomainItem(item.toDomainItem()))
+            itemRepository.archive(item)
         }
         _uiState.edit { copy(
             screenState = ItemOverflowBottomSheetScreenState.CLOSING
@@ -97,7 +97,7 @@ class ItemOverflowBottomSheetViewModel @Inject constructor(
 
     override fun onDeleteClicked() {
         tracker.track(SavesEvents.itemOverflowDeleteClicked(savesTab))
-        undoable.delete(item)
+        itemRepository.delete(item)
         _uiState.edit { copy(
             screenState = ItemOverflowBottomSheetScreenState.CLOSING
         ) }

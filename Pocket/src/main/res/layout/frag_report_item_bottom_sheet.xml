@@ -32,7 +32,7 @@
             <com.pocket.ui.view.themed.ThemedTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/graphik"
+                android:fontFamily="sans-serif"
                 android:textSize="12sp"
                 android:text="@string/report_item_dialog_title"
                 android:textColor="@color/pkt_themed_grey_1"/>

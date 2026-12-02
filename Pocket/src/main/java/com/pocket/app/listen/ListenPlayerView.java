@@ -66,7 +66,10 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 		coverflowControls = listen.trackedControls(views.coverflow, null);
 		scrubberControls = listen.trackedControls(views.scrubber, null);
 		
-		views.listenSettings.setOnClickListener(v -> ListenSettingsFragment.show(AbsPocketActivity.from(context)));
+		views.listenSettings.setVisibility(VISIBLE);
+		views.listenSettings.setAlpha(1f);
+		views.listenSettings.bringToFront();
+		views.listenSettings.setOnClickListener(v -> ListenSettingsActivity.startActivity(v.getContext()));
 		
 		views.coverflow.setOnSnappedPositionChangedListener(position -> {
 			final Runnable action;
@@ -98,13 +101,21 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 		
 		// Have to set the thumb in code, so VectorDrawableCompat can handle it for older OS'es.
 		views.scrubber.setThumb(AppCompatResources.getDrawable(context, R.drawable.listen_scrub_button));
+		views.scrubber.setProgressTintList(AppCompatResources.getColorStateList(context, com.pocket.ui.R.color.pkt_themed_teal_2));
+		views.scrubber.setThumbTintList(AppCompatResources.getColorStateList(context, com.pocket.ui.R.color.pkt_themed_teal_2));
+		views.scrubber.setProgressBackgroundTintList(AppCompatResources.getColorStateList(context, com.pocket.ui.R.color.pkt_themed_grey_5));
 		views.scrubber.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
 			@Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {}
 			
 			@Override public void onStartTrackingTouch(SeekBar seekBar) {}
 			
 			@Override public void onStopTrackingTouch(SeekBar seekBar) {
-				final long position = state.duration.toMillis() * seekBar.getProgress() / maxProgress;
+				long durMs = state.duration.toMillis();
+				if (durMs <= 0 && state.current != null) {
+					int wc = state.current.wordCount > 0 ? state.current.wordCount : 600;
+					durMs = Math.max(5L, (wc * 60L) / 160L) * 1000L;
+				}
+				final long position = durMs * seekBar.getProgress() / maxProgress;
 				scrubberControls.seekTo(Duration.ofMillis(position));
 			}
 		});
@@ -138,8 +149,8 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 			}
 		}
 		
-		final int whenNotGone = state.voice == null ? INVISIBLE : VISIBLE;
-		if (shouldShowDegradedView) {
+		final int whenNotGone = VISIBLE;
+		if (false) {
 			ViewUtil.setVisibility(whenNotGone, views.listenProgress);
 			ViewUtil.setVisible(false,
 					views.listenCurrentTime,
@@ -153,15 +164,31 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 			ViewUtil.setVisible(false, views.listenProgress);
 		}
 		
-		if (state.duration.getSeconds() == 0) {
+		long liveDur = com.pocket.sdk.tts.TTSPlayer.Companion.liveDurationSeconds();
+		long duration = liveDur > 5 ? liveDur : state.duration.getSeconds();
+		if (duration <= 5 && state.current != null) {
+			String curUrl = state.current.openUrl;
+			long est = com.pocket.sdk.tts.ArticleDurationEstimator.getCachedOrComputeAsync(
+					getContext(), curUrl, state.current.displayTitle, state.speed);
+			if (est > 0) {
+				duration = est;
+			} else if (state.current.listenDurationEstimate != null && state.current.listenDurationEstimate > 0) {
+				float spd = state.speed > 0f ? state.speed : 1f;
+				duration = Math.max(5L, (long) (state.current.listenDurationEstimate / spd));
+			} else if (state.current.wordCount > 0) {
+				float effWpm = Math.max(40f, 155f * (state.speed > 0f ? state.speed : 1f));
+				duration = Math.max(5L, (long) ((state.current.wordCount * 60f) / effWpm));
+			}
+		}
+		if (duration == 0) {
 			views.listenCurrentTime.setText(null);
 			views.listenTimeLeft.setText(null);
 			views.scrubber.setEnabled(false);
 			views.scrubber.setProgress(0);
 			views.listenProgress.setProgress(0);
 		} else {
-			final long elapsed = state.elapsed.getSeconds();
-			final long duration = state.duration.getSeconds();
+			long liveEl = com.pocket.sdk.tts.TTSPlayer.Companion.liveElapsedSeconds();
+			final long elapsed = Math.min(duration, liveEl > 0 ? liveEl : state.elapsed.getSeconds());
 			views.listenCurrentTime.setText(formatTime(elapsed));
 			views.listenTimeLeft.setText(formatTime("-", Math.max(0, duration - elapsed)));
 			
@@ -177,13 +204,27 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 		views.listenControls.bind(state, controls, shouldShowDegradedView);
 	}
 	
+	private static String formatDurationLabel(long totalSeconds, String suffix) {
+		long totalMins = Math.max(0L, Math.round(totalSeconds / 60.0));
+		if (totalMins >= 60L) {
+			long hrs = totalMins / 60L;
+			long mins = totalMins % 60L;
+			return mins > 0 ? (hrs + "h " + mins + "m " + suffix) : (hrs + "h " + suffix);
+		}
+		return totalMins + "m " + suffix;
+	}
+
 	private String formatTime(long totalSeconds) {
 		return formatTime("", totalSeconds);
 	}
 	
 	private String formatTime(String prefix, long totalSeconds) {
-		final long minutes = totalSeconds / 60;
+		final long hours = totalSeconds / 3600;
+		final long minutes = (totalSeconds % 3600) / 60;
 		final long seconds = totalSeconds % 60;
+		if (hours > 0) {
+			return String.format(Locale.getDefault(), "%4$s%1$d:%2$02d:%3$02d", hours, minutes, seconds, prefix);
+		}
 		return String.format(Locale.getDefault(), "%3$s%1$d:%2$02d", minutes, seconds, prefix);
 	}
 	
@@ -202,7 +243,7 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 		final float alpha = slideOffset * 4 - 1;
 		views.handle.setAlpha(alpha);
 		views.listenPlayingFrom.setAlpha(alpha);
-		views.listenSettings.setAlpha(alpha);
+		views.listenSettings.setAlpha(1f);
 	}
 	
 	int getStickyOffset() {
@@ -258,4 +299,28 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 	@Override public ActionContext getActionContext() {
 		return new ActionContext.Builder().cxt_ui(CxtUi.PLAYER).build();
 	}
+
+	private final Runnable uiRefreshTicker = new Runnable() {
+		@Override public void run() {
+			if (isAttachedToWindow()) {
+				ListenState latest = App.from(getContext()).listen().state();
+				if (latest != null && latest.current != null) {
+					bind(latest, false);
+				}
+				postDelayed(this, 500L);
+			}
+		}
+	};
+
+	@Override protected void onAttachedToWindow() {
+		super.onAttachedToWindow();
+		removeCallbacks(uiRefreshTicker);
+		postDelayed(uiRefreshTicker, 500L);
+	}
+
+	@Override protected void onDetachedFromWindow() {
+		removeCallbacks(uiRefreshTicker);
+		super.onDetachedFromWindow();
+	}
+
 }
