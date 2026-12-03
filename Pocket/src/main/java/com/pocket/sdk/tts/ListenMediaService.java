@@ -154,7 +154,7 @@ public class ListenMediaService extends MediaBrowserServiceCompat {
 
 			@Override
 			public void onSeekTo(long pos) {
-				controls.seekTo(Duration.ofMillis(pos));
+				controls.seekTo(Duration.ofMillis(Math.max(0L, pos)));
 				publishState(app.listen().state());
 			}
 
@@ -221,14 +221,19 @@ public class ListenMediaService extends MediaBrowserServiceCompat {
 		}
 		playstate.setActions(capabilities);
 
-		int compatState = TTSPlayer.Companion.isCurrentlySpeaking()
-				? PlaybackStateCompat.STATE_PLAYING
-				: toCompatPlaystate(state.playstate);
+		int compatState;
+		if (state.playstate == PlayState.STOPPED) {
+			compatState = PlaybackStateCompat.STATE_STOPPED;
+		} else if (TTSPlayer.Companion.isCurrentlySpeaking()) {
+			compatState = PlaybackStateCompat.STATE_PLAYING;
+		} else {
+			compatState = PlaybackStateCompat.STATE_PAUSED;
+		}
 		long liveElMs = TTSPlayer.Companion.liveElapsedSeconds() * 1000L;
 		long posMs = liveElMs > 0 ? liveElMs : state.elapsed.toMillis();
 		PlaybackStateCompat.Builder pb = new PlaybackStateCompat.Builder()
 				.setActions(capabilities | PlaybackStateCompat.ACTION_SEEK_TO)
-				.setState(compatState, posMs, state.speed > 0f ? state.speed : 1f)
+				.setState(compatState, posMs, compatState == PlaybackStateCompat.STATE_PLAYING ? (state.speed > 0f ? state.speed : 1f) : 0f)
 				.addCustomAction("ACTION_REWIND_15", "Rewind 15s", com.pocket.ui.R.drawable.ic_pkt_15_back_line)
 				.addCustomAction("ACTION_FF_15", "Forward 15s", com.pocket.ui.R.drawable.ic_pkt_15_skip_line);
 		session.setPlaybackState(pb.build());

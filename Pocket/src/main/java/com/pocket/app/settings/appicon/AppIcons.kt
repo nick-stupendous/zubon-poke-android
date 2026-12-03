@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import androidx.annotation.StringRes
+import androidx.appcompat.content.res.AppCompatResources
 import com.ideashower.readitlater.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -17,72 +18,51 @@ class AppIcons
 ) {
     val automatic = AppIconOption(
         ComponentName(context, "com.ideashower.readitlater.activity.AppCacheCheckActivity"),
-        label = R.string.setting_app_icon_classic,
-        description = "Automatic",
+        label = R.string.setting_app_icon_squircle,
+        description = "Squircle Logo",
     )
 
     val all = listOf(
+        automatic,
         AppIconOption(
-            ComponentName(context, "com.pocket.app.ClassicLogoActivity"),
-            label = R.string.setting_app_icon_classic,
-            description = "Classic",
-        ),
-        AppIconOption(
-            ComponentName(context, "com.pocket.app.BlackAndWhiteLogoActivity"),
-            label = R.string.setting_app_icon_monochrome,
-            description = "Monochrome",
-        ),
-        AppIconOption(
-            ComponentName(context, "com.pocket.app.PocketPrideActivity"),
-            label = R.string.setting_app_icon_pride_flag,
-            description = "Pride",
+            ComponentName(context, "com.pocket.app.CircleLogoActivity"),
+            label = R.string.setting_app_icon_circle,
+            description = "Circle Logo",
         )
     )
 
     var current: AppIconOption
         get() {
-            return context.packageManager
+            val resolved = context.packageManager
                 .resolveActivity(Intent(Intent.ACTION_MAIN).setPackage(context.packageName), 0)
-                .let { resolveInfo ->
-                    if (automatic.componentName.className == resolveInfo?.activityInfo?.name) {
-                        automatic
-                    } else {
-                        all.first { it.componentName.className == resolveInfo?.activityInfo?.name }
-                    }
-                }
+                ?.activityInfo?.name
+            return all.firstOrNull { it.componentName.className == resolved } ?: automatic
         }
         set(value) {
-            val packageManager = context.packageManager
-            packageManager.setComponentEnabledSetting(
-                automatic,
-                value.componentName.className == automatic.componentName.className,
-            )
+            val pm = context.packageManager
             for (option in all) {
-                packageManager.setComponentEnabledSetting(
-                    option,
-                    value.componentName.className == option.componentName.className,
-                )
+                runCatching {
+                    pm.setComponentEnabledSetting(
+                        option.componentName,
+                        if (option.componentName.className == value.componentName.className)
+                            PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        else
+                            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                        PackageManager.DONT_KILL_APP,
+                    )
+                }
             }
         }
 
-    private fun PackageManager.setComponentEnabledSetting(
-        option: AppIconOption,
-        enabled: Boolean,
-    ) {
-        setComponentEnabledSetting(
-            option.componentName,
-            if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-            else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-            PackageManager.DONT_KILL_APP,
-        )
-    }
-
     @SuppressLint("InlinedApi")
     fun loadIcon(option: AppIconOption): Drawable? {
-        return context.packageManager.let {
-            it.getActivityInfo(option.componentName, PackageManager.MATCH_DISABLED_COMPONENTS)
-                .loadIcon(it)
-        }
+        return runCatching {
+            context.packageManager.getActivityInfo(option.componentName, PackageManager.MATCH_DISABLED_COMPONENTS)
+                .loadIcon(context.packageManager)
+        }.getOrNull() ?: AppCompatResources.getDrawable(
+            context,
+            if (option.componentName.className.contains("Circle")) R.mipmap.ic_zubon_circle else R.mipmap.ic_zubon_squircle
+        )
     }
 }
 

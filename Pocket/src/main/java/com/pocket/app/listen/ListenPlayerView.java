@@ -44,6 +44,8 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 	private final NumberFormat format = NumberFormat.getNumberInstance(Locale.getDefault());
 	
 	private ListenState state;
+	private boolean isUserScrubbing = false;
+	private long lastDisplayedDurationMs = 0L;
 	
 	public ListenPlayerView(Context context) {
 		this(context, null);
@@ -105,13 +107,24 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 		views.scrubber.setThumbTintList(AppCompatResources.getColorStateList(context, com.pocket.ui.R.color.pkt_themed_teal_2));
 		views.scrubber.setProgressBackgroundTintList(AppCompatResources.getColorStateList(context, com.pocket.ui.R.color.pkt_themed_grey_5));
 		views.scrubber.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-			@Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {}
-			
-			@Override public void onStartTrackingTouch(SeekBar seekBar) {}
-			
+			@Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+				if (fromUser && lastDisplayedDurationMs > 0L) {
+					long previewSec = (lastDisplayedDurationMs * progress / maxProgress) / 1000L;
+					long totalSec = lastDisplayedDurationMs / 1000L;
+					views.listenCurrentTime.setText(formatTime(previewSec));
+					views.listenTimeLeft.setText(formatTime("-", Math.max(0L, totalSec - previewSec)));
+				}
+			}
+
+			@Override public void onStartTrackingTouch(SeekBar seekBar) {
+				isUserScrubbing = true;
+			}
+
 			@Override public void onStopTrackingTouch(SeekBar seekBar) {
-				long durMs = state.duration.toMillis();
-				if (durMs <= 0 && state.current != null) {
+				postDelayed(() -> isUserScrubbing = false, 450L);
+				long liveMs = com.pocket.sdk.tts.TTSPlayer.Companion.liveDurationSeconds() * 1000L;
+				long durMs = liveMs > 5000L ? liveMs : (lastDisplayedDurationMs > 0L ? lastDisplayedDurationMs : state.duration.toMillis());
+				if (durMs <= 0L && state.current != null) {
 					int wc = state.current.wordCount > 0 ? state.current.wordCount : 600;
 					durMs = Math.max(5L, (wc * 60L) / 160L) * 1000L;
 				}
@@ -180,6 +193,7 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 				duration = Math.max(5L, (long) ((state.current.wordCount * 60f) / effWpm));
 			}
 		}
+		lastDisplayedDurationMs = duration * 1000L;
 		if (duration == 0) {
 			views.listenCurrentTime.setText(null);
 			views.listenTimeLeft.setText(null);
@@ -193,9 +207,11 @@ public final class ListenPlayerView extends VisualMarginConstraintLayout impleme
 			views.listenTimeLeft.setText(formatTime("-", Math.max(0, duration - elapsed)));
 			
 			views.scrubber.setEnabled(true);
-			final int progress = (int) (elapsed * maxProgress / duration);
-			views.scrubber.setProgress(progress);
-			views.listenProgress.setProgress(progress);
+			if (!isUserScrubbing) {
+				final int progress = (int) (elapsed * maxProgress / duration);
+				views.scrubber.setProgress(progress);
+				views.listenProgress.setProgress(progress);
+			}
 		}
 		final int secondaryProgress = (int) (state.bufferingProgress * maxProgress);
 		views.scrubber.setSecondaryProgress(secondaryProgress);

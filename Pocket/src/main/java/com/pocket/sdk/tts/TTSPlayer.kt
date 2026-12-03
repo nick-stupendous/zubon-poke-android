@@ -415,6 +415,7 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
     }
 
     private fun onUtteranceError() {
+        if (mIsTemporarilyPausing) return
         pause()
         mErrors.onNext(ListenError.SPEECH_ERROR)
     }
@@ -431,6 +432,8 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
         setIsPlaying(false)
     }
 
+    private var mCurrentWordCharOffset = 0
+
     override fun seekTo(position: Duration) {
         val u = mUtterances ?: return
         val size = u.utterances.size
@@ -441,7 +444,13 @@ class TTSPlayer internal constructor(private val mContext: Context?) : ListenPla
             position.toMillis() < 0L -> (mCurrentPosition - 1).coerceIn(0, size - 1)
             position.toMillis() >= Long.MAX_VALUE / 4 -> (mCurrentPosition + 1).coerceIn(0, size - 1)
             kotlin.math.abs(diffMs) in 14000L..16000L -> (mCurrentPosition + if (diffMs > 0) 1 else -1).coerceIn(0, size - 1)
-            else -> ((position.toMillis().coerceIn(0L, totalMs) * size) / totalMs).toInt().coerceIn(0, size - 1)
+            else -> {
+                val targetChar = (position.toMillis().coerceIn(0L, totalMs) * max(1L, u.length.toLong())) / totalMs
+                val idx = u.utterances.indexOfFirst { it.endPosition >= targetChar }.let { if (it >= 0) it else size - 1 }.coerceIn(0, size - 1)
+                val prevEnd = if (idx == 0) 0 else u.utterances[idx - 1].endPosition
+                mCurrentWordCharOffset = (targetChar.toInt() - prevEnd).coerceAtLeast(0)
+                idx
+            }
         }
         mSubUtteranceElapsedMs = 0L
         if (mIsPlaying) {

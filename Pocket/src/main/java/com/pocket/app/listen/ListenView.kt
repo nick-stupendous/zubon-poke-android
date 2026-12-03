@@ -111,7 +111,10 @@ class ListenView @JvmOverloads constructor(context: Context?, attrs: AttributeSe
             }
         })
         views.listenMiniClose.setOnClickListener { v: View? -> miniPlayerControls.off() }
-        views.listenMiniPlayPause.setOnClickListener { v: View? -> miniPlayerControls.playToggle() }
+        views.listenMiniPlayPause.setOnClickListener {
+            miniPlayerControls.playToggle()
+            postDelayed({ state?.let { bind(it) } }, 80L)
+        }
         views.listenMiniTitle.setOnClickListener { v: View? ->
             bottomSheetBehavior.setState(
                 BottomSheetBehavior.STATE_EXPANDED
@@ -164,7 +167,7 @@ class ListenView @JvmOverloads constructor(context: Context?, attrs: AttributeSe
 
     fun bind(state: ListenState) {
         this.state = state
-        if (state.playstate == PlayState.PLAYING || state.playstate == PlayState.BUFFERING) {
+        if (com.pocket.sdk.tts.TTSPlayer.isCurrentlySpeaking() || state.playstate == PlayState.BUFFERING) {
             views.listenMiniPlayPause.setImageResource(com.pocket.ui.R.drawable.ic_pkt_pause_mini)
             views.listenMiniPlayPause.contentDescription = resources.getString(com.pocket.ui.R.string.ic_pause)
             views.listenMiniPlayPause.uiEntityIdentifier =

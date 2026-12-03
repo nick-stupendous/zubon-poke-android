@@ -54,8 +54,8 @@
         android:name="com.pocket.app.App"
         android:hardwareAccelerated="true"
         android:allowBackup="false"
-        android:icon="@mipmap/ic_zubon_launcher"
-        android:roundIcon="@mipmap/ic_zubon_launcher"
+        android:icon="@mipmap/ic_zubon_squircle"
+        android:roundIcon="@mipmap/ic_zubon_circle"
         android:label="@string/nm_icon"
         android:theme="@style/Theme.PocketDefault"
         android:localeConfig="@xml/locale_config"
@@ -181,60 +181,31 @@
         </receiver>
 
         <!-- Exported Components (Available to other apps) -->
-        <!-- When done with the themed month, remove the  android:icon="@mipmap/ic_zubon_launcher" from the AppCacheCheckActivity -->
-        android:roundIcon="@mipmap/ic_zubon_launcher"
         <activity
             android:name="com.pocket.app.AppCacheCheckActivity"
             android:alwaysRetainTaskState="true"
+            android:exported="true"
             android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
             android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+
         <activity-alias
             android:name="com.ideashower.readitlater.activity.AppCacheCheckActivity"
             android:targetActivity="com.pocket.app.AppCacheCheckActivity"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_zubon_launcher"
-        android:roundIcon="@mipmap/ic_zubon_launcher"
-            >
+            android:icon="@mipmap/ic_zubon_squircle">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+
         <activity-alias
-            android:name="com.pocket.app.ClassicLogoActivity"
+            android:name="com.pocket.app.CircleLogoActivity"
             android:targetActivity="com.pocket.app.AppCacheCheckActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_zubon_launcher"
-        android:roundIcon="@mipmap/ic_zubon_launcher"
-            >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name="com.pocket.app.BlackAndWhiteLogoActivity"
-            android:targetActivity="com.pocket.app.AppCacheCheckActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_zubon_launcher"
-        android:roundIcon="@mipmap/ic_zubon_launcher"
-            >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name="com.pocket.app.PocketPrideActivity"
-            android:targetActivity="com.pocket.app.AppCacheCheckActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_zubon_launcher"
-        android:roundIcon="@mipmap/ic_zubon_launcher"
-            >
+            android:icon="@mipmap/ic_zubon_circle">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

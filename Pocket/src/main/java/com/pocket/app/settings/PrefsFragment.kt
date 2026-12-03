@@ -68,6 +68,87 @@ class PrefsFragment : AbsPrefsFragment() {
     @Inject lateinit var appPrefs: AppPrefs
     @Inject lateinit var pocketCache: PocketCache
 
+    private val selectSavePathLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        try {
+            val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            requireContext().contentResolver.takePersistableUriPermission(uri, flags)
+        } catch (_: Exception) {}
+        requireContext().getSharedPreferences("zubon_prefs", android.content.Context.MODE_PRIVATE)
+            .edit().putString("save_tree_uri", uri.toString()).apply()
+        android.widget.Toast.makeText(requireContext(), "Save path updated: ${uri.lastPathSegment ?: uri}", android.widget.Toast.LENGTH_LONG).show()
+        requireActivity().recreate()
+    }
+
+    private fun exportWithSavePath(isHtml: Boolean) {
+        val treeStr = requireContext().getSharedPreferences("zubon_prefs", android.content.Context.MODE_PRIVATE)
+            .getString("save_tree_uri", null)
+        if (treeStr != null) {
+            try {
+                val treeUri = android.net.Uri.parse(treeStr)
+                val parentDocUri = android.provider.DocumentsContract.buildDocumentUriUsingTree(
+                    treeUri,
+                    android.provider.DocumentsContract.getTreeDocumentId(treeUri)
+                )
+                val fileName = if (isHtml) "zubon-poke-bookmarks.html" else "zubon-poke-export.csv"
+                val mime = if (isHtml) "text/html" else "text/csv"
+                val createdUri = android.provider.DocumentsContract.createDocument(
+                    requireContext().contentResolver,
+                    parentDocUri,
+                    mime,
+                    fileName
+                )
+                if (createdUri != null) {
+                    writeExportToUri(createdUri, isHtml)
+                    return
+                }
+            } catch (_: Exception) {}
+        }
+        if (isHtml) {
+            exportHtmlLauncher.launch("zubon-poke-bookmarks.html")
+        } else {
+            exportCsvLauncher.launch("zubon-poke-export.csv")
+        }
+    }
+
+    private fun writeExportToUri(uri: android.net.Uri, isHtml: Boolean) {
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val all = com.pocket.local.db.AppDatabase.getInstance(requireContext()).articleDao().getAllSync()
+            val content = if (isHtml) {
+                buildString {
+                    appendLine("<!DOCTYPE NETSCAPE-Bookmark-file-1>")
+                    appendLine("<META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=UTF-8\">")
+                    appendLine("<TITLE>Zubon-Poke Bookmarks</TITLE>")
+                    appendLine("<H1>Zubon-Poke Bookmarks</H1>")
+                    appendLine("<DL><p>")
+                    for (a in all) {
+                        val escTitle = android.text.Html.escapeHtml(a.displayTitle)
+                        val escUrl = android.text.Html.escapeHtml(a.url)
+                        val escTags = android.text.Html.escapeHtml(a.tags)
+                        appendLine("    <DT><A HREF=\"$escUrl\" ADD_DATE=\"${a.savedAt / 1000}\" TAGS=\"$escTags\">$escTitle</A>")
+                    }
+                    appendLine("</DL><p>")
+                }
+            } else {
+                buildString {
+                    appendLine("title,url,time_added,tags,status")
+                    for (a in all) {
+                        val safeTitle = "\"" + a.displayTitle.replace("\"", "\"\"") + "\""
+                        val safeUrl = "\"" + a.url.replace("\"", "\"\"") + "\""
+                        val safeTags = "\"" + a.tags.replace("\"", "\"\"") + "\""
+                        val status = if (a.isArchived) "archive" else "unread"
+                        appendLine("$safeTitle,$safeUrl,${a.savedAt / 1000},$safeTags,$status")
+                    }
+                }
+            }
+            requireContext().contentResolver.openOutputStream(uri)?.use { it.write(content.toByteArray()) }
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                val label = if (isHtml) "HTML" else "CSV"
+                android.widget.Toast.makeText(requireContext(), "Exported ${all.size} items to $label", android.widget.Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     private val importLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@registerForActivityResult
         lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -219,11 +300,26 @@ class PrefsFragment : AbsPrefsFragment() {
                 }
                 .build())
         } else {
-            // Offline Backup & Save Web Page Guide
-            prefs.add(PreferenceViews.newActionBuilder(this, R.string.ac_authenticate)
+            // Save Articles in Mozilla Guide
+            prefs.add(PreferenceViews.newActionBuilder(this, "Save Articles in Mozilla")
                 .setSummaryDefaultUnchecked("https://mozilla.org" + "en-US/kb/how-save-web-page")
                 .setOnClickListener {
                     startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://mozilla.org" + "en-US/kb/how-save-web-page")))
+                }
+                .build())
+
+            val savedTreeUri = requireContext().getSharedPreferences("zubon_prefs", android.content.Context.MODE_PRIVATE)
+                .getString("save_tree_uri", null)
+            val pathSummary = if (savedTreeUri != null) {
+                android.net.Uri.parse(savedTreeUri).lastPathSegment ?: savedTreeUri
+            } else {
+                "Default (Ask where to save each file)"
+            }
+
+            prefs.add(PreferenceViews.newActionBuilder(this, "Select Save Path")
+                .setSummaryDefaultUnchecked(pathSummary)
+                .setOnClickListener {
+                    selectSavePathLauncher.launch(null)
                 }
                 .build())
 
@@ -235,16 +331,16 @@ class PrefsFragment : AbsPrefsFragment() {
                 .build())
 
             prefs.add(PreferenceViews.newActionBuilder(this, "Export Library (Pocket CSV)")
-                .setSummaryDefaultUnchecked("Save all articles, tags & folders to zubon-poke-export.csv")
+                .setSummaryDefaultUnchecked("Export all saved articles to zubon-poke-export.csv")
                 .setOnClickListener {
-                    exportCsvLauncher.launch("zubon-poke-export.csv")
+                    exportWithSavePath(isHtml = false)
                 }
                 .build())
 
             prefs.add(PreferenceViews.newActionBuilder(this, "Export Library (Firefox Bookmarks HTML)")
-                .setSummaryDefaultUnchecked("Save all articles as Firefox-importable bookmarks.html")
+                .setSummaryDefaultUnchecked("Export all saved articles to zubon-poke-bookmarks.html")
                 .setOnClickListener {
-                    exportHtmlLauncher.launch("zubon-poke-bookmarks.html")
+                    exportWithSavePath(isHtml = true)
                 }
                 .build())
         }

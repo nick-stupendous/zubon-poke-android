@@ -621,4 +621,6 @@
 
 	<string name="authentication_legal_disclaimer" comment="This string uses Markdown formatting. Please preserve the formatting (including TWO spaces before the new line).">By proceeding, you agree to the:"  \n"Zubon-Poke [Terms of Service](https://Zubon-Poke/tos) and [Privacy Notice](https://Zubon-Poke/privacy)</string>
     <string name="mu_download_offline">Download Offline HTML</string>
+    <string name="setting_app_icon_squircle">Squircle Logo</string>
+    <string name="setting_app_icon_circle">Circle Logo</string>
 </resources>

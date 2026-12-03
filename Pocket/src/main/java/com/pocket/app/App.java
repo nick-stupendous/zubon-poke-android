@@ -151,6 +151,9 @@ public class App extends Application implements Contextual, PocketApp {
 		sContext = this;
 		AndroidThreeTen.init(this);
 		super.onCreate();
+		int _keepIcon = com.ideashower.readitlater.R.mipmap.ic_zubon_squircle + com.ideashower.readitlater.R.mipmap.ic_zubon_circle;
+
+
 
 		Logs.mode(appVersion.mode());
 
