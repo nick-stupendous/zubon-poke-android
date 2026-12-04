@@ -33,7 +33,7 @@ base { archivesName.set("Zubon-Poke") }
     }
 
     defaultConfig {
-        applicationId = "com.zubonpoke.app"
+        applicationId = "foss.zubonpoke.app"
 
         buildStringField("GIT_SHA", getGitSha())
         buildStringField("API_KEY_PHONE", "10000-foss")
