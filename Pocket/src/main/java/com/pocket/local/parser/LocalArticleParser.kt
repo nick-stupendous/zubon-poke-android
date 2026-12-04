@@ -261,7 +261,7 @@ class LocalArticleParser {
                     .ifBlank { img.absUrl("data-lazy-src") }
                     .ifBlank { img.attr("src") }
                 if (absSrc.startsWith("http://") || absSrc.startsWith("https://")) {
-                    img.attr("src", downloadImageToLocal(absSrc) ?: absSrc)
+                    img.attr("src", downloadImageToLocal(absSrc, baseUrl) ?: absSrc)
                 }
             }
             doc.body().html()
@@ -270,7 +270,7 @@ class LocalArticleParser {
         }
     }
 
-    private fun downloadImageToLocal(imageUrl: String): String? {
+    private fun downloadImageToLocal(imageUrl: String, refererUrl: String = ""): String? {
         return try {
             val ctx = App.getApp() ?: return null
             val dir = File(ctx.filesDir, "offline_images").apply { mkdirs() }
@@ -284,7 +284,8 @@ class LocalArticleParser {
                 val conn = URL(imageUrl).openConnection().apply {
                     connectTimeout = 6_000
                     readTimeout = 6_000
-                    setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14)")
+                    setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36")
+                    if (refererUrl.isNotBlank()) setRequestProperty("Referer", refererUrl)
                 }
                 conn.getInputStream().use { input ->
                     outFile.outputStream().use { output -> input.copyTo(output) }
