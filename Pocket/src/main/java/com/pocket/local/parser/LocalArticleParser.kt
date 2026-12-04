@@ -110,7 +110,7 @@ class LocalArticleParser {
 
                 var (bestHtml, bestText, bestTitle) = extractBestContent(cleanUrl, rawHtml, fallbackDocTitle)
 
-                if (bestText.length < 300 || pathLower.contains("/reader/")) {
+                if (bestText.length < 350 || rawHtml.count { it == '<' } > 0 && Jsoup.parse(rawHtml).select("img").size >= 2) {
                     val renderedHtml = renderDomWithWebView(cleanUrl)
                     if (!renderedHtml.isNullOrBlank()) {
                         val (jsHtml, jsText, jsTitle) = extractBestContent(cleanUrl, renderedHtml, fallbackDocTitle)
@@ -261,7 +261,11 @@ class LocalArticleParser {
                     .ifBlank { img.absUrl("data-lazy-src") }
                     .ifBlank { img.attr("src") }
                 if (absSrc.startsWith("http://") || absSrc.startsWith("https://")) {
-                    img.attr("src", downloadImageToLocal(absSrc, baseUrl) ?: absSrc)
+                    val inlineSrc = downloadImageToLocal(absSrc, baseUrl) ?: absSrc
+                    img.attr("src", inlineSrc)
+                    img.removeAttr("srcset")
+                    img.removeAttr("data-src")
+                    img.removeAttr("loading")
                 }
             }
             doc.body().html()
@@ -272,26 +276,24 @@ class LocalArticleParser {
 
     private fun downloadImageToLocal(imageUrl: String, refererUrl: String = ""): String? {
         return try {
-            val ctx = App.getApp() ?: return null
-            val dir = File(ctx.filesDir, "offline_images").apply { mkdirs() }
-            val hash = MessageDigest.getInstance("SHA-256")
-                .digest(imageUrl.toByteArray())
-                .joinToString("") { "%02x".format(it) }
-                .take(24)
-            val ext = imageUrl.substringBefore('?').substringAfterLast('.', "img").take(5)
-            val outFile = File(dir, "$hash.$ext")
-            if (!outFile.exists() || outFile.length() == 0L) {
-                val conn = URL(imageUrl).openConnection().apply {
-                    connectTimeout = 6_000
-                    readTimeout = 6_000
-                    setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36")
-                    if (refererUrl.isNotBlank()) setRequestProperty("Referer", refererUrl)
-                }
-                conn.getInputStream().use { input ->
-                    outFile.outputStream().use { output -> input.copyTo(output) }
-                }
+            val conn = (URL(imageUrl).openConnection() as java.net.HttpURLConnection).apply {
+                instanceFollowRedirects = true
+                connectTimeout = 8_000
+                readTimeout = 8_000
+                setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36")
+                setRequestProperty("Accept", "image/avif,image/webp,image/apng,image/*,*/*;q=0.8")
+                if (refererUrl.isNotBlank()) setRequestProperty("Referer", refererUrl)
             }
-            if (outFile.exists() && outFile.length() > 0L) outFile.toURI().toString() else null
+            val bytes = conn.inputStream.use { it.readBytes() }
+            if (bytes.isEmpty() || bytes.size > 4_000_000) return null
+            val mime = conn.contentType?.substringBefore(";")?.trim()?.takeIf { it.startsWith("image/") } ?: when {
+                imageUrl.contains(".png", true) -> "image/png"
+                imageUrl.contains(".webp", true) -> "image/webp"
+                imageUrl.contains(".gif", true) -> "image/gif"
+                else -> "image/jpeg"
+            }
+            val b64 = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+            "data:$mime;base64,$b64"
         } catch (_: Throwable) {
             null
         }

@@ -33,6 +33,8 @@ base { archivesName.set("Zubon-Poke") }
     }
 
     defaultConfig {
+        ndk { abiFilters += listOf("arm64-v8a") }
+        resourceConfigurations += listOf("en")
         applicationId = "foss.zubonpoke.app"
 
         buildStringField("GIT_SHA", getGitSha())
