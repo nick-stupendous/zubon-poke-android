@@ -320,6 +320,9 @@ class ArticleFragment : AbsPocketFragment(), Reader.NavigationEventHandler, NoOb
         }
         binding.webView.settings.apply {
             allowFileAccess = true
+            @Suppress("DEPRECATION")
+            allowUniversalAccessFromFileURLs = true
+            mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
             javaScriptEnabled = true
         }
         binding.webView.addJavascriptInterface(
@@ -330,9 +333,78 @@ class ArticleFragment : AbsPocketFragment(), Reader.NavigationEventHandler, NoOb
             webViewClient = ArticleViewClient()
             loadUrl(articleViewHtmlPath)
             onHighlightActionModeClicked = {
-                // called when you highlight text (by long pressing text)
-                // and click the highlight button from the popup
-                viewModel.onActionModeHighlightClicked()
+                val ctx = requireContext()
+                val prefs = ctx.getSharedPreferences("zubon_hl_colors", android.content.Context.MODE_PRIVATE)
+                val colors = arrayOf(
+                    "Amber Yellow (#FFF176)" to "#FFF176",
+                    "Mint Green (#B9F6CA)" to "#B9F6CA",
+                    "Sky Blue (#B3E5FC)" to "#B3E5FC",
+                    "Rose Pink (#F8BBD0)" to "#F8BBD0",
+                    "Lavender (#E1BEE7)" to "#E1BEE7",
+                    "Peach Orange (#FFE0B2)" to "#FFE0B2",
+                    "Custom RGB / Hex Color..." to "CUSTOM"
+                )
+                fun applyHighlightColor(hex: String) {
+                    val safeHex = if (hex.startsWith("#")) hex else "#$hex"
+                    prefs.edit().putString("last_color", safeHex).apply()
+                    binding.webView.evaluateJavascript(
+                        "(function(){window.__zubonHighlightColor='" + safeHex + "';function paint(){document.querySelectorAll('.highlight').forEach(function(el){var c=el.getAttribute('data-hl-color')||window.__zubonHighlightColor||'#FFF176';el.setAttribute('data-hl-color',c);el.style.setProperty('background-color',c,'important');el.style.setProperty('color','#111111','important');});}paint();if(!window.__zubonHlObs){window.__zubonHlObs=new MutationObserver(paint);window.__zubonHlObs.observe(document.body,{childList:true,subtree:true});}})();",
+                        null
+                    )
+                    viewModel.onActionModeHighlightClicked()
+                }
+                AlertDialog.Builder(ctx)
+                    .setTitle("Choose Highlight Color")
+                    .setItems(colors.map { it.first }.toTypedArray()) { _, idx ->
+                        val chosen = colors[idx].second
+                        if (chosen == "CUSTOM") {
+                            val box = android.widget.LinearLayout(ctx).apply {
+                                orientation = android.widget.LinearLayout.VERTICAL
+                                setPadding(48, 24, 48, 12)
+                            }
+                            val preview = android.view.View(ctx).apply {
+                                layoutParams = android.widget.LinearLayout.LayoutParams(-1, 90)
+                                setBackgroundColor(android.graphics.Color.parseColor("#80CBC4"))
+                            }
+                            val hexInput = android.widget.EditText(ctx).apply {
+                                setText("#80CBC4")
+                                hint = "#RRGGBB"
+                            }
+                            val rSeek = android.widget.SeekBar(ctx).apply { max = 255; progress = 128 }
+                            val gSeek = android.widget.SeekBar(ctx).apply { max = 255; progress = 203 }
+                            val bSeek = android.widget.SeekBar(ctx).apply { max = 255; progress = 196 }
+                            val sync = {
+                                val h = String.format("#%02X%02X%02X", rSeek.progress, gSeek.progress, bSeek.progress)
+                                hexInput.setText(h)
+                                preview.setBackgroundColor(android.graphics.Color.parseColor(h))
+                            }
+                            val listener = object : android.widget.SeekBar.OnSeekBarChangeListener {
+                                override fun onProgressChanged(s: android.widget.SeekBar?, p: Int, u: Boolean) { if (u) sync() }
+                                override fun onStartTrackingTouch(s: android.widget.SeekBar?) {}
+                                override fun onStopTrackingTouch(s: android.widget.SeekBar?) {}
+                            }
+                            rSeek.setOnSeekBarChangeListener(listener)
+                            gSeek.setOnSeekBarChangeListener(listener)
+                            bSeek.setOnSeekBarChangeListener(listener)
+                            box.addView(preview)
+                            box.addView(rSeek)
+                            box.addView(gSeek)
+                            box.addView(bSeek)
+                            box.addView(hexInput)
+                            AlertDialog.Builder(ctx)
+                                .setTitle("Custom Highlight Color")
+                                .setView(box)
+                                .setPositiveButton("Apply") { _, _ ->
+                                    val raw = hexInput.text.toString().trim().ifBlank { "#FFF176" }
+                                    applyHighlightColor(raw)
+                                }
+                                .setNegativeButton("Cancel", null)
+                                .show()
+                        } else {
+                            applyHighlightColor(chosen)
+                        }
+                    }
+                    .show()
             }
             onShareActionModeClicked = { selectedText ->
                 viewModel.onActionModeShareClicked(selectedText)
@@ -489,13 +561,97 @@ class ArticleFragment : AbsPocketFragment(), Reader.NavigationEventHandler, NoOb
                 theme.get(binding.webView),
                 resources.displayMetrics.density,
             )
+            val savedHl = requireContext().getSharedPreferences("zubon_hl_colors", android.content.Context.MODE_PRIVATE).getString("last_color", "#FFF176") ?: "#FFF176"
+            binding.webView.postDelayed({
+                _binding?.webView?.evaluateJavascript(
+                    "(function(){window.__zubonHighlightColor='" + savedHl + "';function fixAll(){document.querySelectorAll('#RIL_body img').forEach(function(i){var s=i.getAttribute('data-zubon-src')||i.getAttribute('data-src')||i.getAttribute('src')||'';if(s.indexOf('//')===0)s='https:'+s;if(s&&i.src!==s)i.src=s;i.style.setProperty('display','block','important');i.style.setProperty('visibility','visible','important');i.style.setProperty('opacity','1','important');i.style.setProperty('max-width','100%','important');i.style.setProperty('height','auto','important');});document.querySelectorAll('.highlight').forEach(function(el){var c=el.getAttribute('data-hl-color')||window.__zubonHighlightColor;el.style.setProperty('background-color',c,'important');el.style.setProperty('color','#111111','important');});}fixAll();setInterval(fixAll,700);})();",
+                    null
+                )
+            }, 350L)
+            binding.webView.postDelayed({
+                _binding?.webView?.evaluateJavascript(
+                    "(function(){setInterval(function(){document.querySelectorAll('img').forEach(function(i){var u=i.getAttribute('data-zubon-src')||i.getAttribute('data-src')||i.src;if(u&&u.indexOf('zubon.local')!==-1&&i.src!==u){i.src=u;i.style.maxWidth='100%';i.style.height='auto';i.style.display='block';}});},600);})();",
+                    null
+                )
+            }, 400L)
         }
 
         /**
          * If the user opens any links, handle it here
          */
         @Suppress("ReturnCount")
-        override fun shouldOverrideUrlLoading(
+        override fun shouldInterceptRequest(
+            view: android.webkit.WebView?,
+            request: android.webkit.WebResourceRequest?
+        ): android.webkit.WebResourceResponse? {
+            val uri = request?.url ?: return super.shouldInterceptRequest(view, request)
+            val urlStr = uri.toString()
+            val lower = urlStr.lowercase()
+            val dir = java.io.File(requireContext().filesDir, "offline_images").apply { mkdirs() }
+
+            if (uri.host == "zubon.local" && uri.path?.startsWith("/offline_images/") == true) {
+                val name = uri.lastPathSegment ?: return null
+                val file = java.io.File(dir, name)
+                if (file.exists() && file.length() > 0L) {
+                    val mime = when {
+                        name.endsWith(".png") -> "image/png"
+                        name.endsWith(".webp") -> "image/webp"
+                        name.endsWith(".gif") -> "image/gif"
+                        name.endsWith(".svg") -> "image/svg+xml"
+                        else -> "image/jpeg"
+                    }
+                    val resp = android.webkit.WebResourceResponse(mime, "UTF-8", java.io.FileInputStream(file))
+                    resp.responseHeaders = mapOf("Access-Control-Allow-Origin" to "*", "Cache-Control" to "max-age=31536000")
+                    return resp
+                }
+            }
+
+            val isImageReq = false && (
+                lower.contains(".png") || lower.contains(".jpg") || lower.contains(".jpeg") ||
+                lower.contains(".webp") || lower.contains(".gif") || lower.contains(".svg") ||
+                uri.host?.contains("wikimedia.org") == true
+            )
+            if (isImageReq) {
+                try {
+                    val hash = java.security.MessageDigest.getInstance("SHA-256")
+                        .digest(urlStr.toByteArray()).joinToString("") { "%02x".format(it) }.take(24)
+                    val ext = when {
+                        lower.contains(".svg") -> "svg"
+                        lower.contains(".png") -> "png"
+                        lower.contains(".webp") -> "webp"
+                        lower.contains(".gif") -> "gif"
+                        else -> "jpg"
+                    }
+                    val cached = java.io.File(dir, "$hash.$ext")
+                    if (!cached.exists() || cached.length() == 0L) {
+                        val conn = (java.net.URL(urlStr).openConnection() as java.net.HttpURLConnection).apply {
+                            instanceFollowRedirects = true
+                            connectTimeout = 8_000
+                            readTimeout = 8_000
+                            setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36")
+                            setRequestProperty("Accept", "image/svg+xml,image/avif,image/webp,image/png,image/*,*/*;q=0.8")
+                            setRequestProperty("Referer", if (urlStr.contains("wikimedia.org")) "https://wikipedia.org" else args.url)
+                        }
+                        conn.inputStream.use { inp -> cached.outputStream().use { out -> inp.copyTo(out) } }
+                    }
+                    if (cached.exists() && cached.length() > 0L) {
+                        val mime = when (ext) {
+                            "svg" -> "image/svg+xml"
+                            "png" -> "image/png"
+                            "webp" -> "image/webp"
+                            "gif" -> "image/gif"
+                            else -> "image/jpeg"
+                        }
+                        val resp = android.webkit.WebResourceResponse(mime, "UTF-8", java.io.FileInputStream(cached))
+                        resp.responseHeaders = mapOf("Access-Control-Allow-Origin" to "*", "Cache-Control" to "max-age=31536000")
+                        return resp
+                    }
+                } catch (t: Throwable) { android.util.Log.e("ZubonImg", "Failed " + urlStr + ": " + t) }
+            }
+            return super.shouldInterceptRequest(view, request)
+        }
+
+                override fun shouldOverrideUrlLoading(
             view: WebView?,
             request: WebResourceRequest?,
         ): Boolean {

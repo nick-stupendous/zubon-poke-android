@@ -126,14 +126,14 @@ public class DisplaySettingsManager {
 
 		BLANCO(0, R.string.blanco, null, false, 1.0f, "blanco"),
 		GRAPHIK(1, R.string.graphik, null, false, 0.9f, "graphik"),
-		IDEAL_SANS(2, R.string.idealsans, PremiumFonts.Font.IDEAL_SANS_BOOK, true, 0.85f, "ideal_sans"),
-		INTER(3, R.string.inter, PremiumFonts.Font.INTER_REGULAR, true, 0.9f, "inter"),
-		IBM_PLEX_SANS(4, R.string.plex_sans, PremiumFonts.Font.IBM_PLEX_SANS_REGULAR, true, 0.95f, "plex_sans"),
-		SENTINEL(5, R.string.sentinel, PremiumFonts.Font.SENTINEL_BOOK, true, 0.95f, "sentinel"),
-		TIEMPOS(6, R.string.tiempos, PremiumFonts.Font.TIEMPOS_REGULAR, true, 0.9f, "tiempos"),
-		VOLLKORN(7, R.string.vollkorn, PremiumFonts.Font.VOLLKORN_REGULAR, true, 0.95f, "vollkorn"),
-		WHITNEY(8, R.string.whitney, PremiumFonts.Font.WHITNEY_BOOK, true, 0.85f, "whitney"),
-		ZILLA_SLAB(9, R.string.zillaslab, PremiumFonts.Font.ZILLA_SLAB_REGULAR, true, 0.95f, "zilla_slab");
+		IDEAL_SANS(2, R.string.idealsans, PremiumFonts.Font.IDEAL_SANS_BOOK, false, 0.85f, "ideal_sans"),
+		INTER(3, R.string.inter, PremiumFonts.Font.INTER_REGULAR, false, 0.9f, "inter"),
+		IBM_PLEX_SANS(4, R.string.plex_sans, PremiumFonts.Font.IBM_PLEX_SANS_REGULAR, false, 0.95f, "plex_sans"),
+		SENTINEL(5, R.string.sentinel, PremiumFonts.Font.SENTINEL_BOOK, false, 0.95f, "sentinel"),
+		TIEMPOS(6, R.string.tiempos, PremiumFonts.Font.TIEMPOS_REGULAR, false, 0.9f, "tiempos"),
+		VOLLKORN(7, R.string.vollkorn, PremiumFonts.Font.VOLLKORN_REGULAR, false, 0.95f, "vollkorn"),
+		WHITNEY(8, R.string.whitney, PremiumFonts.Font.WHITNEY_BOOK, false, 0.85f, "whitney"),
+		ZILLA_SLAB(9, R.string.zillaslab, PremiumFonts.Font.ZILLA_SLAB_REGULAR, false, 0.95f, "zilla_slab");
 
 		public final int id;
 		public final int displayName;

@@ -151,6 +151,15 @@ public class App extends Application implements Contextual, PocketApp {
 		sContext = this;
 		AndroidThreeTen.init(this);
 		super.onCreate();
+		try {
+			java.io.File dbFile = getDatabasePath("zubon_pocket_local.db");
+			if (dbFile != null && dbFile.exists()) {
+				android.database.sqlite.SQLiteDatabase db = android.database.sqlite.SQLiteDatabase.openDatabase(dbFile.getPath(), null, android.database.sqlite.SQLiteDatabase.OPEN_READWRITE);
+				db.execSQL("DELETE FROM articles WHERE length(cleanHtml) > 1500000");
+				db.close();
+			}
+		} catch (Throwable ignored) {}
+
 		int _keepIcon = com.ideashower.readitlater.R.mipmap.ic_zubon_squircle + com.ideashower.readitlater.R.mipmap.ic_zubon_circle;
 
 

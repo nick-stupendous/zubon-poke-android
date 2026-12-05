@@ -43,12 +43,12 @@ class LocalArticleParser {
     suspend fun fetchAndParse(url: String, folder: String = "Uncategorized"): Result<ArticleEntity> =
         withContext(Dispatchers.IO) {
             try {
-                val cleanUrl = url.trim()
+                val cleanUrl = url.trim().substringBefore("#")
                 val uri = URI(cleanUrl)
                 val host = uri.host?.lowercase() ?: return@withContext Result.failure(IllegalArgumentException("Invalid URL"))
                 val pathLower = uri.path?.lowercase() ?: ""
 
-                if (directMediaExtensions.any { pathLower.endsWith(it) }) {
+                if (directMediaExtensions.any { pathLower.endsWith(it) } && !pathLower.contains("/wiki/file:") && !pathLower.contains("/file:")) {
                     val fileName = uri.path?.substringAfterLast('/')?.ifBlank { cleanUrl } ?: cleanUrl
                     val embedHtml = when {
                         pathLower.endsWith(".pdf") ->
@@ -75,7 +75,7 @@ class LocalArticleParser {
                 if (webOnlyDomains.any { host == it || host.endsWith(".$it") }) {
                     val pageTitle = try {
                         Jsoup.connect(cleanUrl)
-                            .userAgent("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36")
+                            .userAgent("ZubonPoke/1.0 (https://github.com) Mozilla/5.0")
                             .timeout(8_000)
                             .get()
                             .title()
@@ -99,7 +99,7 @@ class LocalArticleParser {
                 var fallbackDocTitle = ""
                 try {
                     val doc = Jsoup.connect(cleanUrl)
-                        .userAgent("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36")
+                        .userAgent("ZubonPoke/1.0 (https://github.com) Mozilla/5.0")
                         .timeout(15_000)
                         .ignoreHttpErrors(true)
                         .followRedirects(true)
@@ -212,7 +212,16 @@ class LocalArticleParser {
                     fun pollDom() {
                         if (finished) return
                         polls++
-                        val js = "(function(){return JSON.stringify({len:(document.body&&document.body.innerText?document.body.innerText.trim().length:0),html:document.documentElement.outerHTML});})();"
+                        val js = """
+                            (function(){
+                                window.scrollBy(0, 1400); var lazy = document.querySelectorAll("div[data-page] img"); for (var k = 0; k < lazy.length; k++) { lazy[k].scrollIntoView(); } var imgs = Array.from(document.querySelectorAll("img")).map(function(i){ return i.currentSrc || i.src || i.getAttribute("data-src") || ""; }).filter(function(s){ return s.indexOf("http") === 0; });
+                                var canvases = Array.from(document.querySelectorAll("canvas")).map(function(c){ try { return c.width > 200 ? c.toDataURL("image/jpeg", 0.9) : null; } catch(e) { return null; } }).filter(Boolean);
+                                var all = Array.from(new Set(imgs.concat(canvases)));
+                                var inject = all.map(function(u){ return "<img src=\"" + u + "\" width=\"800\" height=\"1200\"/>"; }).join("");
+                                var len = (document.body && document.body.innerText ? document.body.innerText.trim().length : 0) + (all.length * 500);
+                                return JSON.stringify({ len: len, html: document.documentElement.outerHTML + "<div id=\"zubon-extracted-pages\">" + inject + "</div>" });
+                            })();
+                        """.trimIndent()
                         webView.evaluateJavascript(js) { raw ->
                             if (finished) return@evaluateJavascript
                             try {
@@ -223,7 +232,7 @@ class LocalArticleParser {
                                 val json = JSONObject(unquoted)
                                 val len = json.optInt("len", 0)
                                 val html = json.optString("html", "")
-                                if (len >= 400 || polls >= 8) complete(html)
+                                if (len >= 400 || polls >= 14) complete(html)
                                 else handler.postDelayed({ pollDom() }, 900L)
                             } catch (_: Throwable) {
                                 if (polls >= 8) complete(null)
@@ -237,7 +246,7 @@ class LocalArticleParser {
                         domStorageEnabled = true
                         loadsImagesAutomatically = false
                         blockNetworkImage = true
-                        userAgentString = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36"
+                        userAgentString = "ZubonPoke/1.0 (https://github.com) Mozilla/5.0"
                     }
 
                     webView.webViewClient = object : WebViewClient() {
@@ -256,13 +265,13 @@ class LocalArticleParser {
         return try {
             val doc = Jsoup.parseBodyFragment(html, baseUrl)
             for (img in doc.select("img")) {
-                val absSrc = img.absUrl("src")
+                var absSrc = img.absUrl("src")
                     .ifBlank { img.absUrl("data-src") }
                     .ifBlank { img.absUrl("data-lazy-src") }
-                    .ifBlank { img.attr("src") }
-                if (absSrc.startsWith("http://") || absSrc.startsWith("https://")) {
-                    val inlineSrc = downloadImageToLocal(absSrc, baseUrl) ?: absSrc
-                    img.attr("src", inlineSrc)
+                    .ifBlank { img.attr("src").trim() }
+                if (absSrc.startsWith("//")) absSrc = "https:$absSrc"
+                if (absSrc.startsWith("http://") || absSrc.startsWith("https://") || absSrc.startsWith("data:image/")) {
+                    img.attr("src", absSrc)
                     img.removeAttr("srcset")
                     img.removeAttr("data-src")
                     img.removeAttr("loading")
@@ -276,24 +285,31 @@ class LocalArticleParser {
 
     private fun downloadImageToLocal(imageUrl: String, refererUrl: String = ""): String? {
         return try {
-            val conn = (URL(imageUrl).openConnection() as java.net.HttpURLConnection).apply {
-                instanceFollowRedirects = true
-                connectTimeout = 8_000
-                readTimeout = 8_000
-                setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36")
-                setRequestProperty("Accept", "image/avif,image/webp,image/apng,image/*,*/*;q=0.8")
-                if (refererUrl.isNotBlank()) setRequestProperty("Referer", refererUrl)
+            val ctx = App.getApp() ?: return null
+            val dir = File(ctx.filesDir, "offline_images").apply { mkdirs() }
+            val hash = MessageDigest.getInstance("SHA-256")
+                .digest(imageUrl.toByteArray())
+                .joinToString("") { "%02x".format(it) }
+                .take(24)
+            val ext = imageUrl.substringBefore("?").substringAfterLast(".", "jpg")
+                .lowercase().filter { it.isLetterOrDigit() }.ifBlank { "jpg" }.take(5)
+            val outFile = File(dir, "$hash.$ext")
+            if (!outFile.exists() || outFile.length() == 0L) {
+                val conn = (URL(imageUrl).openConnection() as java.net.HttpURLConnection).apply {
+                    instanceFollowRedirects = true
+                    connectTimeout = 8_000
+                    readTimeout = 8_000
+                    setRequestProperty("User-Agent", "ZubonPoke/1.0 (https://github.com) Mozilla/5.0")
+                    setRequestProperty("Accept", "image/avif,image/webp,image/apng,image/*,*/*;q=0.8")
+                    if (refererUrl.isNotBlank()) setRequestProperty("Referer", refererUrl)
+                    val cookie = try { android.webkit.CookieManager.getInstance().getCookie(imageUrl) ?: android.webkit.CookieManager.getInstance().getCookie(refererUrl) } catch (_: Throwable) { null }
+                    if (!cookie.isNullOrBlank()) setRequestProperty("Cookie", cookie)
+                }
+                conn.inputStream.use { input ->
+                    outFile.outputStream().use { output -> input.copyTo(output) }
+                }
             }
-            val bytes = conn.inputStream.use { it.readBytes() }
-            if (bytes.isEmpty() || bytes.size > 4_000_000) return null
-            val mime = conn.contentType?.substringBefore(";")?.trim()?.takeIf { it.startsWith("image/") } ?: when {
-                imageUrl.contains(".png", true) -> "image/png"
-                imageUrl.contains(".webp", true) -> "image/webp"
-                imageUrl.contains(".gif", true) -> "image/gif"
-                else -> "image/jpeg"
-            }
-            val b64 = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
-            "data:$mime;base64,$b64"
+            if (outFile.exists() && outFile.length() > 0L) "https://zubon.local{outFile.name}" else null
         } catch (_: Throwable) {
             null
         }

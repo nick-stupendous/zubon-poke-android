@@ -183,6 +183,7 @@
         <!-- Exported Components (Available to other apps) -->
         <activity
             android:name="com.pocket.app.AppCacheCheckActivity"
+            android:icon="@mipmap/ic_zubon_squircle"
             android:alwaysRetainTaskState="true"
             android:exported="true"
             android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
@@ -243,7 +244,7 @@
                 <data android:scheme="https" />
                 <data android:scheme="http" />
                 <data android:host="*" />
-                <data android:pathPattern="/reader/.*/.*" />
+                <data android:pathPrefix="/reader/" />
             </intent-filter>
             <intent-filter
                 android:autoVerify="true"

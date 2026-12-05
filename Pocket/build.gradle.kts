@@ -81,8 +81,9 @@ base { archivesName.set("Zubon-Poke") }
         // Locally signed release APK (for direct install on your phone)
         getByName("release") {
             isMinifyEnabled = true
+            isShrinkResources = true
             isDebuggable = false
-            proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.txt")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.txt")
             signingConfig = signingConfigs.getByName("release")
         }
 
@@ -90,7 +91,7 @@ base { archivesName.set("Zubon-Poke") }
         register(BuildTypes.UNSIGNED_RELEASE) {
             isMinifyEnabled = true
             isDebuggable = false
-            proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.txt")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.txt")
             signingConfig = null
             matchingFallbacks.add("release")
         }
@@ -98,12 +99,23 @@ base { archivesName.set("Zubon-Poke") }
 
     packaging {
         resources {
-            merges.add("META-INF/LICENSE.txt")
-            merges.add("META-INF/LICENSE")
-            merges.add("META-INF/NOTICE.txt")
-            merges.add("META-INF/NOTICE")
-            merges.add("META-INF/ASL2.0")
+            excludes.add("META-INF/LICENSE*")
+            
+            excludes.add("META-INF/NOTICE*")
+            
+            excludes.add("META-INF/ASL2.0")
             excludes.add("build-data.properties")
+            excludes.add("META-INF/CHANGES")
+            excludes.add("META-INF/*.kotlin_module")
+            excludes.add("kotlin/**")
+            excludes.add("DebugProbesKt.bin")
+            excludes.add("org/threeten/bp/TZDB.dat")
+            excludes.add("META-INF/*.version")
+            excludes.add("META-INF/androidx.*")
+            excludes.add("META-INF/com.google.*")
+            excludes.add("org/commonmark/internal/util/entities.properties")
+            excludes.add("okhttp3/internal/publicsuffix/publicsuffixes.gz")
+            excludes.add("assets/dexopt/**")
         }
     }
 
