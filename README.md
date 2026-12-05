@@ -4,7 +4,7 @@ As of December 2026, There is a developing movement to make the app, more debloa
 
 Previously, in July 8, 2025, Pocket shut down and no longer was under active development.
 
-However.  This repository is preserved for historical reference only and will not receive further updates, bug fixes, or security patches. But this repository, is a reminder of how companies close products, which can then be recycled to something even better.
+However.  This repository is preserved for historical reference only and will not receive further updates, bug fixes, or security patches. But this repository, is a reminder of how companies close products, which can then be recycled into something even better.
 
 For more details, see [Mozilla’s announcement](https://support.mozilla.org/en-US/kb/future-of-pocket).
 
